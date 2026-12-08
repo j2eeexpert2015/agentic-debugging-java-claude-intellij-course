@@ -10,8 +10,8 @@ The warehouse system holds 1,200 units of SKU-311, and nothing appears in the lo
 
 ## Prompt in your own words
 
-The agent works out the rest from the project. The prompt is also in `prompts/warehouse-out-of-stock-debug.txt`;
-`prompts/warehouse-out-of-stock-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows
+The agent works out the rest from the project. The prompt is also in `prompts/exercises/warehouse-out-of-stock-debug.txt`;
+`prompts/exercises/warehouse-out-of-stock-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows
 that it works.
 
 ```

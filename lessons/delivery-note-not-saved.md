@@ -8,8 +8,8 @@
 
 ## Prompt in your own words
 
-The agent works out the rest from the project. The prompt is also in `prompts/delivery-note-not-saved-debug.txt`;
-`prompts/delivery-note-not-saved-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows
+The agent works out the rest from the project. The prompt is also in `prompts/exercises/delivery-note-not-saved-debug.txt`;
+`prompts/exercises/delivery-note-not-saved-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows
 that it works.
 
 ```

@@ -26,7 +26,7 @@ processes 1,000 customers, so only stop where it matters. Don't modify the code 
 ## Prompt in your own words
 
 The same problem, described the way a developer would. The agent works out the rest from the project.
-The prompt is also in `prompts/discount-batch-debug.txt`; `prompts/discount-batch-fix.txt` is the same prompt with one sentence
+The prompt is also in `prompts/lessons/discount-batch-debug.txt`; `prompts/lessons/discount-batch-fix.txt` is the same prompt with one sentence
 changed, so the agent also fixes the problem and shows that it works.
 
 ```

@@ -10,8 +10,8 @@ The shop promises free delivery when the goods are worth 500 rupees or more at l
 
 ## Prompt in your own words
 
-The agent works out the rest from the project. The prompt is also in `prompts/free-shipping-charged-debug.txt`;
-`prompts/free-shipping-charged-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows
+The agent works out the rest from the project. The prompt is also in `prompts/exercises/free-shipping-charged-debug.txt`;
+`prompts/exercises/free-shipping-charged-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows
 that it works.
 
 ```

@@ -10,8 +10,8 @@
 
 ## Prompt in your own words
 
-The agent works out the rest from the project. The prompt is also in `prompts/member-price-debug.txt`;
-`prompts/member-price-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows
+The agent works out the rest from the project. The prompt is also in `prompts/exercises/member-price-debug.txt`;
+`prompts/exercises/member-price-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows
 that it works.
 
 ```

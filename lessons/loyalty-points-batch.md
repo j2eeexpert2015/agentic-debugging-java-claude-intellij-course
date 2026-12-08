@@ -15,7 +15,7 @@ rupees, so member 128 should get 45 points (one point per full 100 rupees).
 ## Prompt in your own words
 
 The same problem, described the way a developer would. The agent works out the rest from the project.
-The prompt is also in `prompts/loyalty-points-batch-debug.txt`; `prompts/loyalty-points-batch-fix.txt` is the same prompt with one sentence
+The prompt is also in `prompts/exercises/loyalty-points-batch-debug.txt`; `prompts/exercises/loyalty-points-batch-fix.txt` is the same prompt with one sentence
 changed, so the agent also fixes the problem and shows that it works.
 
 ```

@@ -13,7 +13,7 @@ Only one buyer should get the watch; the other should see "Sold out".
 ## Prompt in your own words
 
 The same problem, described the way a developer would. The agent works out the rest from the project.
-The prompt is also in `prompts/flash-sale-debug.txt`; `prompts/flash-sale-fix.txt` is the same prompt with one sentence
+The prompt is also in `prompts/exercises/flash-sale-debug.txt`; `prompts/exercises/flash-sale-fix.txt` is the same prompt with one sentence
 changed, so the agent also fixes the problem and shows that it works.
 
 ```

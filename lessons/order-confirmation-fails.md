@@ -11,8 +11,8 @@ confirmed without its audit entry. The log even says "Order ORD-1003 confirmed w
 
 ## Prompt in your own words
 
-The agent works out the rest from the project. The prompt is also in `prompts/order-confirmation-fails-debug.txt`;
-`prompts/order-confirmation-fails-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows
+The agent works out the rest from the project. The prompt is also in `prompts/exercises/order-confirmation-fails-debug.txt`;
+`prompts/exercises/order-confirmation-fails-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows
 that it works.
 
 ```

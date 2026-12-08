@@ -9,8 +9,8 @@ Bronze starts at 0 points, Silver at 500 and Gold at 1,000, so M-1001 should be 
 
 ## Prompt in your own words
 
-The agent works out the rest from the project. The prompt is also in `prompts/membership-tier-debug.txt`;
-`prompts/membership-tier-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows
+The agent works out the rest from the project. The prompt is also in `prompts/exercises/membership-tier-debug.txt`;
+`prompts/exercises/membership-tier-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows
 that it works.
 
 ```

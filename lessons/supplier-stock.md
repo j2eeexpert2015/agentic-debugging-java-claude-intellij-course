@@ -10,8 +10,8 @@ The buying team can't order 5 watches from a supplier who has 1,200.
 
 ## Prompt in your own words
 
-The agent works out the rest from the project. The prompt is also in `prompts/supplier-stock-debug.txt`;
-`prompts/supplier-stock-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows
+The agent works out the rest from the project. The prompt is also in `prompts/exercises/supplier-stock-debug.txt`;
+`prompts/exercises/supplier-stock-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows
 that it works.
 
 ```

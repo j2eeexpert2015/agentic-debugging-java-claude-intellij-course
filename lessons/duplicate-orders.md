@@ -36,7 +36,7 @@ of returning the first one. Don't modify the code. Stop the application when you
 ## Prompt in your own words
 
 The same problem, described the way a developer would. The agent works out the rest from the project.
-The prompt is also in `prompts/duplicate-orders-debug.txt`; `prompts/duplicate-orders-fix.txt` is the same prompt with one sentence
+The prompt is also in `prompts/exercises/duplicate-orders-debug.txt`; `prompts/exercises/duplicate-orders-fix.txt` is the same prompt with one sentence
 changed, so the agent also fixes the problem and shows that it works.
 
 ```

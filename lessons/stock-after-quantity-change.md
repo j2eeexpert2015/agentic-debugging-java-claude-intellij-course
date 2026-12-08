@@ -10,8 +10,8 @@ The order took one more unit, so the stock should be **9**.
 
 ## Prompt in your own words
 
-The agent works out the rest from the project. The prompt is also in `prompts/stock-after-quantity-change-debug.txt`;
-`prompts/stock-after-quantity-change-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows
+The agent works out the rest from the project. The prompt is also in `prompts/exercises/stock-after-quantity-change-debug.txt`;
+`prompts/exercises/stock-after-quantity-change-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows
 that it works.
 
 ```

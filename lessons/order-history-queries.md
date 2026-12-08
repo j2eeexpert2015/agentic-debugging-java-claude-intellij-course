@@ -33,7 +33,7 @@ code. Stop the application when you are done.
 ## Prompt in your own words
 
 The same problem, described the way a developer would. The agent works out the rest from the project.
-The prompt is also in `prompts/order-history-queries-debug.txt`; `prompts/order-history-queries-fix.txt` is the same prompt with one sentence
+The prompt is also in `prompts/exercises/order-history-queries-debug.txt`; `prompts/exercises/order-history-queries-fix.txt` is the same prompt with one sentence
 changed, so the agent also fixes the problem and shows that it works.
 
 ```

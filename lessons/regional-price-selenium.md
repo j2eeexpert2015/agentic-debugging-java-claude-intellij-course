@@ -17,7 +17,7 @@ application's README, "How a browser test runs").
 
 ## Prompt in your own words
 
-Also in `prompts/regional-price-selenium-debug.txt`; `prompts/regional-price-selenium-fix.txt` is the same prompt with
+Also in `prompts/exercises/regional-price-selenium-debug.txt`; `prompts/exercises/regional-price-selenium-fix.txt` is the same prompt with
 one sentence changed, so the agent also fixes it and shows that the test passes.
 
 Debugging:

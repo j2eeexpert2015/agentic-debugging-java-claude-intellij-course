@@ -9,8 +9,8 @@ SKU-208 is a real product code: the Mechanical Keyboard in the warehouse.
 
 ## Prompt in your own words
 
-The agent works out the rest from the project. The prompt is also in `prompts/pick-request-rejected-debug.txt`;
-`prompts/pick-request-rejected-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows
+The agent works out the rest from the project. The prompt is also in `prompts/exercises/pick-request-rejected-debug.txt`;
+`prompts/exercises/pick-request-rejected-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows
 that it works.
 
 ```

@@ -12,7 +12,7 @@ The order file (`debugging-lab/src/main/resources/feebatch/orders.csv`) has diff
 ## Prompt in your own words
 
 The same problem, described the way a developer would. The agent works out the rest from the project.
-The prompt is also in `prompts/handling-fee-batch-debug.txt`; `prompts/handling-fee-batch-fix.txt` is the same prompt with one sentence
+The prompt is also in `prompts/exercises/handling-fee-batch-debug.txt`; `prompts/exercises/handling-fee-batch-fix.txt` is the same prompt with one sentence
 changed, so the agent also fixes the problem and shows that it works.
 
 ```

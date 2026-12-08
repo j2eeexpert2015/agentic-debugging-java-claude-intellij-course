@@ -11,8 +11,8 @@ A cart of exactly 500 rupees should get the coupon.
 
 ## Prompt in your own words
 
-The agent works out the rest from the project. The prompt is also in `prompts/coupon-rejected-debug.txt`;
-`prompts/coupon-rejected-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows
+The agent works out the rest from the project. The prompt is also in `prompts/exercises/coupon-rejected-debug.txt`;
+`prompts/exercises/coupon-rejected-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows
 that it works.
 
 ```

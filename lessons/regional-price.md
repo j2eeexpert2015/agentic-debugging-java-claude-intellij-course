@@ -51,7 +51,7 @@ Stop the application when you are done.
 ## Prompt in your own words
 
 The same problem, described the way a developer would. The agent works out the rest from the project.
-The prompt is also in `prompts/regional-price-debug.txt`; `prompts/regional-price-fix.txt` is the same prompt with one sentence
+The prompt is also in `prompts/lessons/regional-price-debug.txt`; `prompts/lessons/regional-price-fix.txt` is the same prompt with one sentence
 changed, so the agent also fixes the problem and shows that it works.
 
 ```

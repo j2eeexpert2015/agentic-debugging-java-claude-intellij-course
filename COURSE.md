@@ -1,63 +1,55 @@
 # Course order
 
-**Agentic Debugging in Java with Claude Code & IntelliJ IDEA**: which scenario each lesson uses. This is the only
-place with lesson numbers; everything else in this repository is named by scenario, so the order can change without
-renaming files.
+**Agentic Debugging in Java with Claude Code & IntelliJ IDEA**: the lessons and the exercises, and the scenario each
+one uses. This is the only place with lesson numbers; everything else in this repository is named by scenario, so the
+order can change without renaming files.
 
-Each scenario has a page in `lessons/` (what you see, and the prompts), a debugging prompt
-`prompts/<scenario>-debug.txt` and a fix-and-verify prompt `prompts/<scenario>-fix.txt`.
+Each scenario has a page in `lessons/` (what you see, and the prompts) and two prompts: `<scenario>-debug.txt` to
+debug only, and `<scenario>-fix.txt`, the same prompt with one sentence changed so the agent also fixes the problem
+and shows that it works. The prompts of the lessons are in `prompts/lessons/`, those of the exercises in
+`prompts/exercises/`.
 
-## Part 1: Core agentic debugging (debug, fix, verify)
+## Lessons
 
 | Lesson | Title | Scenario |
 |---|---|---|
-| 1 | Agentic Debugging in IntelliJ IDEA: Set Up Claude Code and Let It Use Your Debugger | [regional-price](lessons/regional-price.md) |
-| 2 | Claude Code Debugs and Fixes a Spring Boot Bug in IntelliJ IDEA | [failed-order](lessons/failed-order.md) |
-| 3 | The AI Says "Fixed". Did It Really Check? See Every Step with Agent Debug Recorder | [failed-order](lessons/failed-order.md) |
+| 1 | Agentic Debugging in Java: Let Claude Code Control Your IntelliJ Debugger | [regional-price](lessons/regional-price.md) |
+| 2 | Debugging and Fixing a Spring Boot Transaction Bug with Claude Code | [failed-order](lessons/failed-order.md) |
+| 3 | Visualizing AI Debugging in IntelliJ IDEA: Agent Debug Recorder | [failed-order](lessons/failed-order.md) |
 | 4 | Why Does My JUnit Test Pass Alone but Fail in the Suite? Let AI Investigate | [loyalty-test](lessons/loyalty-test.md) |
 | 5 | Conditional Breakpoints with AI: One Wrong Discount Among 1,000 Customers | [discount-batch](lessons/discount-batch.md) |
-| 6 | Debugging a Java Race Condition: Duplicate Orders After a Retry | [duplicate-orders](lessons/duplicate-orders.md) |
-| 7 | Debugging an Application You've Never Seen: Spring Petclinic with AI | [petclinic-visit-date](lessons/petclinic-visit-date.md), in the repository spring-petclinic-agentic-debugging-by-claude |
-| 8 | From Failing Playwright Test to Verified Bug Fix with Claude Code | [missing-order-playwright](lessons/missing-order.md) |
-| 9 | From Failing Selenium Test to Verified Bug Fix with Claude Code | [regional-price-selenium](lessons/regional-price-selenium.md) |
+| 6 | Exception Breakpoints with AI: Find the Errors Your Java Code Swallows | [transaction-import](lessons/transaction-import.md) |
+| 7 | From Failing Playwright Test to Verified Bug Fix with Claude Code | [missing-order-playwright](lessons/missing-order.md) |
 
-## Part 2: Advanced debugging scenarios
+Lesson 8, Agentic Debugging Best Practices: Accuracy, Token Usage and Human Control, has no prompt of its own: it
+compares model choice, tokens, cost and accuracy across the runs of lessons 1–7.
 
-| Lesson | Title | Scenario |
-|---|---|---|
-| 10 | Exception Breakpoints with AI: Find the Errors Your Java Code Swallows | [transaction-import](lessons/transaction-import.md) |
-| 11 | Order Confirmed, Then Rolled Back: Debugging Spring Transaction Events | [confirmation-email](lessons/confirmation-email.md) |
-| 12 | Debugging Hibernate Lazy Loading and N+1 Query Problems with AI | [invoice](lessons/invoice.md), [order-history-queries](lessons/order-history-queries.md) |
-| 13 | Reduce Claude Code Context Usage: IntelliJ MCP Direct Mode vs Router Mode | Measured on earlier scenarios |
+## Exercises
 
-## Part 3: Skills, optimization and human control
+Scenarios that no lesson shows yet, to investigate on your own. The first six are planned as future lessons.
 
-| Lesson | Title | Scenario |
-|---|---|---|
-| 14 | Debug Only or Debug and Fix? How to Prompt Claude Code for Debugging | [failed-order](lessons/failed-order.md) (debug and fix prompts side by side) |
-| 15 | Improve AI Debugging with Custom Claude Code Skills | Earlier scenarios, with [debug-with-intellij](skills/debug-with-intellij/SKILL.md) |
-| 16 | Automatically Generate Debugging Investigation Reports with Claude Code | Earlier scenarios, with [investigation-report](skills/investigation-report/SKILL.md) |
-| 17 | Autonomous vs Guided AI Debugging: Take Control of Your AI Agent | [regional-price](lessons/regional-price.md) (guided and autonomous prompts), with [guided-debugging](skills/guided-debugging/SKILL.md) |
-| 18 | Agentic Debugging Best Practices: Accuracy, Token Usage and Human Control | — |
+| Scenario | What you see |
+|---|---|
+| [duplicate-orders](lessons/duplicate-orders.md) | A retried checkout creates the same order twice |
+| [petclinic-visit-date](lessons/petclinic-visit-date.md) | Spring Petclinic (its own repository): a visit booked for tomorrow is listed for today |
+| [regional-price-selenium](lessons/regional-price-selenium.md) | A Selenium test: West shows the East price |
+| [confirmation-email](lessons/confirmation-email.md) | An "order confirmed" email for an order that was never placed |
+| [invoice](lessons/invoice.md) | My Orders works, but downloading an invoice fails |
+| [order-history-queries](lessons/order-history-queries.md) | My Orders runs a long list of SQL statements |
+| [missing-order-selenium](lessons/missing-order.md) | The missing order of lesson 7, found by the Selenium tests |
+| [price-test-suite](lessons/price-test-suite.md) | A price test passes alone but fails in the full run |
+| [loyalty-points-batch](lessons/loyalty-points-batch.md) | Members from 128 on get no loyalty points |
+| [flash-sale](lessons/flash-sale.md) | One unit on sale, two buyers: both are confirmed |
+| [handling-fee-batch](lessons/handling-fee-batch.md) | Every order shows the same amount after the handling fee |
+| [member-price](lessons/member-price.md) | Back Office: one customer gets another customer's price |
+| [supplier-stock](lessons/supplier-stock.md) | Back Office: the supplier has 1,200, the Back Office reads 1 |
+| [coupon-rejected](lessons/coupon-rejected.md) | Back Office: a coupon is refused at exactly the minimum |
+| [free-shipping-charged](lessons/free-shipping-charged.md) | Back Office: free delivery, but 50 rupees charged |
+| [pick-request-rejected](lessons/pick-request-rejected.md) | Back Office: a valid product code is rejected |
+| [warehouse-out-of-stock](lessons/warehouse-out-of-stock.md) | Back Office: out of stock, although the warehouse has 1,200 |
+| [membership-tier](lessons/membership-tier.md) | Back Office: 1,000 points, but still Silver |
+| [delivery-note-not-saved](lessons/delivery-note-not-saved.md) | Back Office: a delivery note that doesn't stay |
+| [stock-after-quantity-change](lessons/stock-after-quantity-change.md) | Back Office: one more unit, three units gone |
+| [order-confirmation-fails](lessons/order-confirmation-fails.md) | Back Office: confirming an order fails, and nothing is saved |
 
-## Spare scenarios
-
-Not shown in a lesson; for practice, or as exercises. The Back Office ones run in the `backoffice` module (port 8082).
-
-| Scenario | Technique it practises | After lesson |
-|---|---|---|
-| [missing-order-selenium](lessons/missing-order.md) | The missing-order problem found by the Selenium tests | 8 |
-| [price-test-suite](lessons/price-test-suite.md) | A test that passes alone but fails in the full run | 4 |
-| [loyalty-points-batch](lessons/loyalty-points-batch.md) | Conditional breakpoints in a batch | 5 |
-| [flash-sale](lessons/flash-sale.md) | Two threads at the same breakpoint | 6 |
-| [handling-fee-batch](lessons/handling-fee-batch.md) | Watching values change through a loop | 5 |
-| [member-price](lessons/member-price.md) | Same family as lesson 1 | 1 |
-| [supplier-stock](lessons/supplier-stock.md) | Watching a value from an outside system | 5 |
-| [coupon-rejected](lessons/coupon-rejected.md) | Evaluating expressions at a breakpoint | 5 |
-| [free-shipping-charged](lessons/free-shipping-charged.md) | Following a value through several services | 2 |
-| [pick-request-rejected](lessons/pick-request-rejected.md) | Stepping through a request | 2 |
-| [warehouse-out-of-stock](lessons/warehouse-out-of-stock.md) | Exception breakpoints | 10 |
-| [membership-tier](lessons/membership-tier.md) | Configuration values at run time | 5 |
-| [delivery-note-not-saved](lessons/delivery-note-not-saved.md) | Spring Data and JPA | 12 |
-| [stock-after-quantity-change](lessons/stock-after-quantity-change.md) | Watching a value change | 2 |
-| [order-confirmation-fails](lessons/order-confirmation-fails.md) | Spring transactions | 11 |
+The Back Office runs on port 8082 (module `backoffice` of the demos repository); see [SCENARIOS.md](SCENARIOS.md).

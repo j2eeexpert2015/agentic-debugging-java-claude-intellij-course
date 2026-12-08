@@ -13,10 +13,10 @@ the prompts or the answers there. The Spring Petclinic scenario uses its own rep
 
 | Folder or file | What it is |
 |---|---|
-| [COURSE.md](COURSE.md) | The lessons in order, and the scenario each one uses; the same order with every prompt ready to copy is under [Lessons and prompts](#lessons-and-prompts) below |
+| [COURSE.md](COURSE.md) | The lessons and exercises in order, and the scenario each one uses; the same list with every prompt ready to copy is under [Lessons and exercises](#lessons-and-exercises) below |
 | [SCENARIOS.md](SCENARIOS.md) | All scenarios at a glance, the demo data and the ShopFlow API |
 | `lessons/` | One page per scenario: what you see, and the prompt for Claude Code (detailed, and in your own words) |
-| `prompts/` | The prompts in your own words, one per file: `<scenario>-debug.txt` to debug only, `<scenario>-fix.txt` to debug, fix and show that it works (the agent may change code) |
+| `prompts/` | The prompts in your own words, one per file: `prompts/lessons/` for the lessons, `prompts/exercises/` for the exercises. `<scenario>-debug.txt` debugs only; `<scenario>-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows that it works |
 | `skills/` | Three Claude Code skills you add yourself in lessons 15–17: debugging with the debugger, an investigation report, guided debugging ([skills/README.md](skills/README.md)) |
 | `solutions/` | The intended fix for each scenario (`INSTRUCTOR-NOTES.md`, and the fixed files under the application's paths) |
 
@@ -38,20 +38,20 @@ the prompts or the answers there. The Spring Petclinic scenario uses its own rep
 The prompts were tried on Windows 11 with IntelliJ IDEA 2026.2 and 2026.3.
 
 <!-- lessons:start -->
-## Lessons and prompts
+## Lessons and exercises
 
 Written by `tools/CourseReadme.java` in the course prep kit from [COURSE.md](COURSE.md) and `prompts/`:
 change those, not this section. Paste a prompt into Claude Code in IntelliJ IDEA's terminal, with the
-demos project open. **Debug** prompts only investigate; **Fix** prompts also change the code and show that it
-works.
+demos project open. Each scenario has two prompts that differ only in the last sentence: **Debug** only
+investigates; **Fix and verify** also changes the code and shows that it works.
 
-### Part 1: Core agentic debugging (debug, fix, verify)
+### Lessons
 
-#### Lesson 1: Agentic Debugging in IntelliJ IDEA: Set Up Claude Code and Let It Use Your Debugger
+#### Lesson 1: Agentic Debugging in Java: Let Claude Code Control Your IntelliJ Debugger
 
 Scenario: [regional-price](lessons/regional-price.md)
 
-**Debug** (`prompts/regional-price-debug.txt`):
+**Debug** (`prompts/lessons/regional-price-debug.txt`):
 
 ```text
 In ShopFlow, prices depend on where the order is delivered: West adds 5%.
@@ -62,7 +62,7 @@ debug this with the IntelliJ IDEA debugger and show me why one region shows
 another region's prices? Don't change any code.
 ```
 
-**Fix** (`prompts/regional-price-fix.txt`):
+**Fix and verify** (`prompts/lessons/regional-price-fix.txt`):
 
 ```text
 In ShopFlow, prices depend on where the order is delivered: West adds 5%.
@@ -73,11 +73,11 @@ debug this with the IntelliJ IDEA debugger and show me why one region shows
 another region's prices? Then fix it and show me that it works.
 ```
 
-#### Lesson 2: Claude Code Debugs and Fixes a Spring Boot Bug in IntelliJ IDEA
+#### Lesson 2: Debugging and Fixing a Spring Boot Transaction Bug with Claude Code
 
 Scenario: [failed-order](lessons/failed-order.md)
 
-**Debug** (`prompts/failed-order-debug.txt`):
+**Debug** (`prompts/lessons/failed-order-debug.txt`):
 
 ```text
 Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in
@@ -87,7 +87,7 @@ down. Can you debug this with the IntelliJ IDEA debugger and show me what is
 happening? Don't change any code.
 ```
 
-**Fix** (`prompts/failed-order-fix.txt`):
+**Fix and verify** (`prompts/lessons/failed-order-fix.txt`):
 
 ```text
 Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in
@@ -97,11 +97,11 @@ down. Can you debug this with the IntelliJ IDEA debugger and show me what is
 happening? Then fix it and show me that it works.
 ```
 
-#### Lesson 3: The AI Says "Fixed". Did It Really Check? See Every Step with Agent Debug Recorder
+#### Lesson 3: Visualizing AI Debugging in IntelliJ IDEA: Agent Debug Recorder
 
 Scenario: [failed-order](lessons/failed-order.md)
 
-**Debug** (`prompts/failed-order-debug.txt`):
+**Debug** (`prompts/lessons/failed-order-debug.txt`):
 
 ```text
 Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in
@@ -111,7 +111,7 @@ down. Can you debug this with the IntelliJ IDEA debugger and show me what is
 happening? Don't change any code.
 ```
 
-**Fix** (`prompts/failed-order-fix.txt`):
+**Fix and verify** (`prompts/lessons/failed-order-fix.txt`):
 
 ```text
 Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in
@@ -125,7 +125,7 @@ happening? Then fix it and show me that it works.
 
 Scenario: [loyalty-test](lessons/loyalty-test.md)
 
-**Debug** (`prompts/loyalty-test-debug.txt`):
+**Debug** (`prompts/lessons/loyalty-test-debug.txt`):
 
 ```text
 In ShopFlow, LoyaltyPointsCalculatorTest passes when I run it on its own,
@@ -136,7 +136,7 @@ show me why the same test gives a different result in the full run? Don't
 change any code.
 ```
 
-**Fix** (`prompts/loyalty-test-fix.txt`):
+**Fix and verify** (`prompts/lessons/loyalty-test-fix.txt`):
 
 ```text
 In ShopFlow, LoyaltyPointsCalculatorTest passes when I run it on its own,
@@ -152,7 +152,7 @@ works.
 
 Scenario: [discount-batch](lessons/discount-batch.md)
 
-**Debug** (`prompts/discount-batch-debug.txt`):
+**Debug** (`prompts/lessons/discount-batch-debug.txt`):
 
 ```text
 Our year-end discount batch gives customer CUST-0427 a 2% discount. She is a
@@ -162,7 +162,7 @@ after 5 years), and CUST-0900, also Gold, does get 17%. The batch processes
 me why CUST-0427 gets the wrong discount? Don't change any code or data.
 ```
 
-**Fix** (`prompts/discount-batch-fix.txt`):
+**Fix and verify** (`prompts/lessons/discount-batch-fix.txt`):
 
 ```text
 Our year-end discount batch gives customer CUST-0427 a 2% discount. She is a
@@ -173,120 +173,11 @@ me why CUST-0427 gets the wrong discount? Then fix it in the code, not in
 the data file, and show me that it works.
 ```
 
-#### Lesson 6: Debugging a Java Race Condition: Duplicate Orders After a Retry
-
-Scenario: [duplicate-orders](lessons/duplicate-orders.md)
-
-**Debug** (`prompts/duplicate-orders-debug.txt`):
-
-```text
-In ShopFlow, large checkouts sometimes create the same order twice. Ravi
-Kumar ordered 4 Smart Watches; the shop said it was taking longer than usual
-and retried, and now the order is in his My Orders twice and the watch stock
-went down by 8 instead of 4. Our checkout sends an Idempotency-Key header
-and the retry uses the same key, so the second attempt should get back the
-first order. Can you debug this with the IntelliJ IDEA debugger and show me
-why the retry creates another order? Don't change any code.
-```
-
-**Fix** (`prompts/duplicate-orders-fix.txt`):
-
-```text
-In ShopFlow, large checkouts sometimes create the same order twice. Ravi
-Kumar ordered 4 Smart Watches; the shop said it was taking longer than usual
-and retried, and now the order is in his My Orders twice and the watch stock
-went down by 8 instead of 4. Our checkout sends an Idempotency-Key header
-and the retry uses the same key, so the second attempt should get back the
-first order. Can you debug this with the IntelliJ IDEA debugger and show me
-why the retry creates another order? Then fix it and show me that it works.
-```
-
-#### Lesson 7: Debugging an Application You've Never Seen: Spring Petclinic with AI
-
-Scenario: [petclinic-visit-date](lessons/petclinic-visit-date.md) in the repository spring-petclinic-agentic-debugging-by-claude
-
-**Debug** (`prompts/petclinic-visit-date-debug.txt`):
-
-```text
-This is the Spring Petclinic application, which I don't know well. When I
-book a visit for George Franklin's pet Leo for tomorrow, the booking
-succeeds, but the owner page then lists the visit with today's date, one day
-earlier. Can you debug this with the IntelliJ IDEA debugger and show me
-where the date changes? Don't change any code.
-```
-
-**Fix** (`prompts/petclinic-visit-date-fix.txt`):
-
-```text
-This is the Spring Petclinic application, which I don't know well. When I
-book a visit for George Franklin's pet Leo for tomorrow, the booking
-succeeds, but the owner page then lists the visit with today's date, one day
-earlier. Can you debug this with the IntelliJ IDEA debugger and show me
-where the date changes? Then fix it and show me that a visit booked for
-tomorrow is listed with tomorrow's date.
-```
-
-#### Lesson 8: From Failing Playwright Test to Verified Bug Fix with Claude Code
-
-Scenario: [missing-order-playwright](lessons/missing-order.md)
-
-**Debug** (`prompts/missing-order-playwright-debug.txt`):
-
-```text
-In our browser tests,
-FunctionalPlaywrightTest.cartOrderAppearsInMyOrdersForAsha fails: Asha
-places an order, the shop says it was placed, but the order is missing from
-her My Orders. The same test for Ravi passes. Can you debug this with the
-IntelliJ IDEA debugger and show me why it fails for Asha but not for Ravi?
-Don't change any code.
-```
-
-**Fix** (`prompts/missing-order-playwright-fix.txt`):
-
-```text
-In our browser tests,
-FunctionalPlaywrightTest.cartOrderAppearsInMyOrdersForAsha fails: Asha
-places an order, the shop says it was placed, but the order is missing from
-her My Orders. The same test for Ravi passes. Can you debug this with the
-IntelliJ IDEA debugger and show me why it fails for Asha but not for Ravi?
-Then fix it in ShopFlow without changing the test, and show me that both
-tests pass afterwards.
-```
-
-#### Lesson 9: From Failing Selenium Test to Verified Bug Fix with Claude Code
-
-Scenario: [regional-price-selenium](lessons/regional-price-selenium.md)
-
-**Debug** (`prompts/regional-price-selenium-debug.txt`):
-
-```text
-In our Selenium browser tests,
-FunctionalSeleniumTest.westShowsWestPricesAfterEast fails: after the catalog
-is shown for East, West shows the Wireless Headphones at the East price of
-2,999 rupees instead of 3,149 rupees. Can you debug this with the IntelliJ
-IDEA debugger and show me why West shows the East price? Don't change any
-code.
-```
-
-**Fix** (`prompts/regional-price-selenium-fix.txt`):
-
-```text
-In our Selenium browser tests,
-FunctionalSeleniumTest.westShowsWestPricesAfterEast fails: after the catalog
-is shown for East, West shows the Wireless Headphones at the East price of
-2,999 rupees instead of 3,149 rupees. Can you debug this with the IntelliJ
-IDEA debugger and show me why West shows the East price? Then fix it in
-ShopFlow without changing the test, and show me that the test passes
-afterwards.
-```
-
-### Part 2: Advanced debugging scenarios
-
-#### Lesson 10: Exception Breakpoints with AI: Find the Errors Your Java Code Swallows
+#### Lesson 6: Exception Breakpoints with AI: Find the Errors Your Java Code Swallows
 
 Scenario: [transaction-import](lessons/transaction-import.md)
 
-**Debug** (`prompts/transaction-import-debug.txt`):
+**Debug** (`prompts/lessons/transaction-import-debug.txt`):
 
 ```text
 Our daily transaction import in the Debugging Lab reports: read 200,
@@ -296,7 +187,7 @@ IntelliJ IDEA debugger and find out which transaction goes missing and why?
 Don't change any code or data.
 ```
 
-**Fix** (`prompts/transaction-import-fix.txt`):
+**Fix and verify** (`prompts/lessons/transaction-import-fix.txt`):
 
 ```text
 Our daily transaction import in the Debugging Lab reports: read 200,
@@ -308,11 +199,120 @@ lost. Then fix it in the code, not in the data file, and show me that it
 works.
 ```
 
-#### Lesson 11: Order Confirmed, Then Rolled Back: Debugging Spring Transaction Events
+#### Lesson 7: From Failing Playwright Test to Verified Bug Fix with Claude Code
 
-Scenario: [confirmation-email](lessons/confirmation-email.md)
+Scenario: [missing-order-playwright](lessons/missing-order.md)
 
-**Debug** (`prompts/confirmation-email-debug.txt`):
+**Debug** (`prompts/lessons/missing-order-playwright-debug.txt`):
+
+```text
+In our browser tests,
+FunctionalPlaywrightTest.cartOrderAppearsInMyOrdersForAsha fails: Asha
+places an order, the shop says it was placed, but the order is missing from
+her My Orders. The same test for Ravi passes. Can you debug this with the
+IntelliJ IDEA debugger and show me why it fails for Asha but not for Ravi?
+Don't change any code.
+```
+
+**Fix and verify** (`prompts/lessons/missing-order-playwright-fix.txt`):
+
+```text
+In our browser tests,
+FunctionalPlaywrightTest.cartOrderAppearsInMyOrdersForAsha fails: Asha
+places an order, the shop says it was placed, but the order is missing from
+her My Orders. The same test for Ravi passes. Can you debug this with the
+IntelliJ IDEA debugger and show me why it fails for Asha but not for Ravi?
+Then fix it in ShopFlow without changing the test, and show me that both
+tests pass afterwards.
+```
+
+### Exercises
+
+#### duplicate-orders
+
+Scenario: [duplicate-orders](lessons/duplicate-orders.md). What you see: A retried checkout creates the same order twice
+
+**Debug** (`prompts/exercises/duplicate-orders-debug.txt`):
+
+```text
+In ShopFlow, large checkouts sometimes create the same order twice. Ravi
+Kumar ordered 4 Smart Watches; the shop said it was taking longer than usual
+and retried, and now the order is in his My Orders twice and the watch stock
+went down by 8 instead of 4. Our checkout sends an Idempotency-Key header
+and the retry uses the same key, so the second attempt should get back the
+first order. Can you debug this with the IntelliJ IDEA debugger and show me
+why the retry creates another order? Don't change any code.
+```
+
+**Fix and verify** (`prompts/exercises/duplicate-orders-fix.txt`):
+
+```text
+In ShopFlow, large checkouts sometimes create the same order twice. Ravi
+Kumar ordered 4 Smart Watches; the shop said it was taking longer than usual
+and retried, and now the order is in his My Orders twice and the watch stock
+went down by 8 instead of 4. Our checkout sends an Idempotency-Key header
+and the retry uses the same key, so the second attempt should get back the
+first order. Can you debug this with the IntelliJ IDEA debugger and show me
+why the retry creates another order? Then fix it and show me that it works.
+```
+
+#### petclinic-visit-date
+
+Scenario: [petclinic-visit-date](lessons/petclinic-visit-date.md). What you see: Spring Petclinic (its own repository): a visit booked for tomorrow is listed for today
+
+**Debug** (`prompts/exercises/petclinic-visit-date-debug.txt`):
+
+```text
+This is the Spring Petclinic application, which I don't know well. When I
+book a visit for George Franklin's pet Leo for tomorrow, the booking
+succeeds, but the owner page then lists the visit with today's date, one day
+earlier. Can you debug this with the IntelliJ IDEA debugger and show me
+where the date changes? Don't change any code.
+```
+
+**Fix and verify** (`prompts/exercises/petclinic-visit-date-fix.txt`):
+
+```text
+This is the Spring Petclinic application, which I don't know well. When I
+book a visit for George Franklin's pet Leo for tomorrow, the booking
+succeeds, but the owner page then lists the visit with today's date, one day
+earlier. Can you debug this with the IntelliJ IDEA debugger and show me
+where the date changes? Then fix it and show me that a visit booked for
+tomorrow is listed with tomorrow's date.
+```
+
+#### regional-price-selenium
+
+Scenario: [regional-price-selenium](lessons/regional-price-selenium.md). What you see: A Selenium test: West shows the East price
+
+**Debug** (`prompts/exercises/regional-price-selenium-debug.txt`):
+
+```text
+In our Selenium browser tests,
+FunctionalSeleniumTest.westShowsWestPricesAfterEast fails: after the catalog
+is shown for East, West shows the Wireless Headphones at the East price of
+2,999 rupees instead of 3,149 rupees. Can you debug this with the IntelliJ
+IDEA debugger and show me why West shows the East price? Don't change any
+code.
+```
+
+**Fix and verify** (`prompts/exercises/regional-price-selenium-fix.txt`):
+
+```text
+In our Selenium browser tests,
+FunctionalSeleniumTest.westShowsWestPricesAfterEast fails: after the catalog
+is shown for East, West shows the Wireless Headphones at the East price of
+2,999 rupees instead of 3,149 rupees. Can you debug this with the IntelliJ
+IDEA debugger and show me why West shows the East price? Then fix it in
+ShopFlow without changing the test, and show me that the test passes
+afterwards.
+```
+
+#### confirmation-email
+
+Scenario: [confirmation-email](lessons/confirmation-email.md). What you see: An "order confirmed" email for an order that was never placed
+
+**Debug** (`prompts/exercises/confirmation-email-debug.txt`):
 
 ```text
 In ShopFlow, Ravi Kumar tried Buy now on a Smart Watch. His card was
@@ -322,7 +322,7 @@ debugger and show me why a confirmation email goes out for an order that was
 never placed? Don't change any code.
 ```
 
-**Fix** (`prompts/confirmation-email-fix.txt`):
+**Fix and verify** (`prompts/exercises/confirmation-email-fix.txt`):
 
 ```text
 In ShopFlow, Ravi Kumar tried Buy now on a Smart Watch. His card was
@@ -332,11 +332,11 @@ debugger and show me why a confirmation email goes out for an order that was
 never placed? Then fix it and show me that it works.
 ```
 
-#### Lesson 12: Debugging Hibernate Lazy Loading and N+1 Query Problems with AI
+#### invoice
 
-Scenario: [invoice](lessons/invoice.md), [order-history-queries](lessons/order-history-queries.md)
+Scenario: [invoice](lessons/invoice.md). What you see: My Orders works, but downloading an invoice fails
 
-**Debug** (`prompts/invoice-debug.txt`):
+**Debug** (`prompts/exercises/invoice-debug.txt`):
 
 ```text
 In ShopFlow, My Orders shows every order correctly, but when Ravi Kumar
@@ -345,7 +345,7 @@ Can you debug this with the IntelliJ IDEA debugger and show me why the
 invoice fails while the order list works? Don't change any code.
 ```
 
-**Fix** (`prompts/invoice-fix.txt`):
+**Fix and verify** (`prompts/exercises/invoice-fix.txt`):
 
 ```text
 In ShopFlow, My Orders shows every order correctly, but when Ravi Kumar
@@ -355,7 +355,11 @@ invoice fails while the order list works? Then fix it and show me that it
 works.
 ```
 
-**Debug** (`prompts/order-history-queries-debug.txt`):
+#### order-history-queries
+
+Scenario: [order-history-queries](lessons/order-history-queries.md). What you see: My Orders runs a long list of SQL statements
+
+**Debug** (`prompts/exercises/order-history-queries-debug.txt`):
 
 ```text
 In ShopFlow, My Orders shows the right data, but for Asha Verma, who has 40
@@ -365,7 +369,7 @@ needs only a few. Can you debug this with the IntelliJ IDEA debugger and
 show me where the extra queries come from? Don't change any code.
 ```
 
-**Fix** (`prompts/order-history-queries-fix.txt`):
+**Fix and verify** (`prompts/exercises/order-history-queries-fix.txt`):
 
 ```text
 In ShopFlow, My Orders shows the right data, but for Asha Verma, who has 40
@@ -377,81 +381,11 @@ queries no longer grows with the number of orders, and show me that it
 works.
 ```
 
-#### Lesson 13: Reduce Claude Code Context Usage: IntelliJ MCP Direct Mode vs Router Mode
-
-Measured on earlier scenarios
-
-### Part 3: Skills, optimization and human control
-
-#### Lesson 14: Debug Only or Debug and Fix? How to Prompt Claude Code for Debugging
-
-Scenario: [failed-order](lessons/failed-order.md) (debug and fix prompts side by side)
-
-**Debug** (`prompts/failed-order-debug.txt`):
-
-```text
-Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in
-ShopFlow. Checkout failed because the headphones are out of stock, but the
-order still shows in his My Orders as Placed, and the backpack's stock went
-down. Can you debug this with the IntelliJ IDEA debugger and show me what is
-happening? Don't change any code.
-```
-
-**Fix** (`prompts/failed-order-fix.txt`):
-
-```text
-Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in
-ShopFlow. Checkout failed because the headphones are out of stock, but the
-order still shows in his My Orders as Placed, and the backpack's stock went
-down. Can you debug this with the IntelliJ IDEA debugger and show me what is
-happening? Then fix it and show me that it works.
-```
-
-#### Lesson 15: Improve AI Debugging with Custom Claude Code Skills
-
-Earlier scenarios, with [debug-with-intellij](skills/debug-with-intellij/SKILL.md)
-
-#### Lesson 16: Automatically Generate Debugging Investigation Reports with Claude Code
-
-Earlier scenarios, with [investigation-report](skills/investigation-report/SKILL.md)
-
-#### Lesson 17: Autonomous vs Guided AI Debugging: Take Control of Your AI Agent
-
-Scenario: [regional-price](lessons/regional-price.md) (guided and autonomous prompts), with [guided-debugging](skills/guided-debugging/SKILL.md)
-
-**Debug** (`prompts/regional-price-debug.txt`):
-
-```text
-In ShopFlow, prices depend on where the order is delivered: West adds 5%.
-When I look at the catalog for East and then switch to West, the Wireless
-Headphones still show the East price of 2,999 rupees instead of 3,149
-rupees. If I look at West first, East then shows the West price. Can you
-debug this with the IntelliJ IDEA debugger and show me why one region shows
-another region's prices? Don't change any code.
-```
-
-**Fix** (`prompts/regional-price-fix.txt`):
-
-```text
-In ShopFlow, prices depend on where the order is delivered: West adds 5%.
-When I look at the catalog for East and then switch to West, the Wireless
-Headphones still show the East price of 2,999 rupees instead of 3,149
-rupees. If I look at West first, East then shows the West price. Can you
-debug this with the IntelliJ IDEA debugger and show me why one region shows
-another region's prices? Then fix it and show me that it works.
-```
-
-#### Lesson 18: Agentic Debugging Best Practices: Accuracy, Token Usage and Human Control
-
-No prompt of its own.
-
-### Spare scenarios
-
 #### missing-order-selenium
 
-Scenario: [missing-order-selenium](lessons/missing-order.md). Practises: The missing-order problem found by the Selenium tests
+Scenario: [missing-order-selenium](lessons/missing-order.md). What you see: The missing order of lesson 7, found by the Selenium tests
 
-**Debug** (`prompts/missing-order-selenium-debug.txt`):
+**Debug** (`prompts/exercises/missing-order-selenium-debug.txt`):
 
 ```text
 In our Selenium browser tests,
@@ -462,7 +396,7 @@ IDEA debugger and show me why it fails for Asha but not for Ravi? Don't
 change any code.
 ```
 
-**Fix** (`prompts/missing-order-selenium-fix.txt`):
+**Fix and verify** (`prompts/exercises/missing-order-selenium-fix.txt`):
 
 ```text
 In our Selenium browser tests,
@@ -476,9 +410,9 @@ afterwards.
 
 #### price-test-suite
 
-Scenario: [price-test-suite](lessons/price-test-suite.md). Practises: A test that passes alone but fails in the full run
+Scenario: [price-test-suite](lessons/price-test-suite.md). What you see: A price test passes alone but fails in the full run
 
-**Debug** (`prompts/price-test-suite-debug.txt`):
+**Debug** (`prompts/exercises/price-test-suite-debug.txt`):
 
 ```text
 In the debugging-lab module, PriceCalculatorTest passes when I run it on its
@@ -488,7 +422,7 @@ debug this with the IntelliJ IDEA debugger and show me why the same test
 gives a different result in the full run? Don't change any code.
 ```
 
-**Fix** (`prompts/price-test-suite-fix.txt`):
+**Fix and verify** (`prompts/exercises/price-test-suite-fix.txt`):
 
 ```text
 In the debugging-lab module, PriceCalculatorTest passes when I run it on its
@@ -501,9 +435,9 @@ without weakening any test, and show me that it works.
 
 #### loyalty-points-batch
 
-Scenario: [loyalty-points-batch](lessons/loyalty-points-batch.md). Practises: Conditional breakpoints in a batch
+Scenario: [loyalty-points-batch](lessons/loyalty-points-batch.md). What you see: Members from 128 on get no loyalty points
 
-**Debug** (`prompts/loyalty-points-batch-debug.txt`):
+**Debug** (`prompts/exercises/loyalty-points-batch-debug.txt`):
 
 ```text
 Our month-end loyalty points batch gives member 128, Priya Kulkarni, 0
@@ -514,7 +448,7 @@ IntelliJ IDEA debugger and show me why member 128 gets nothing? Don't change
 any code or data.
 ```
 
-**Fix** (`prompts/loyalty-points-batch-fix.txt`):
+**Fix and verify** (`prompts/exercises/loyalty-points-batch-fix.txt`):
 
 ```text
 Our month-end loyalty points batch gives member 128, Priya Kulkarni, 0
@@ -527,9 +461,9 @@ in the code, not in the data files, and show me that it works.
 
 #### flash-sale
 
-Scenario: [flash-sale](lessons/flash-sale.md). Practises: Two threads at the same breakpoint
+Scenario: [flash-sale](lessons/flash-sale.md). What you see: One unit on sale, two buyers: both are confirmed
 
-**Debug** (`prompts/flash-sale-debug.txt`):
+**Debug** (`prompts/exercises/flash-sale-debug.txt`):
 
 ```text
 In our flash sale program, one Smart Watch is on sale and two buyers click
@@ -539,7 +473,7 @@ IntelliJ IDEA debugger and show me how both buyers get the last unit? Don't
 change any code.
 ```
 
-**Fix** (`prompts/flash-sale-fix.txt`):
+**Fix and verify** (`prompts/exercises/flash-sale-fix.txt`):
 
 ```text
 In our flash sale program, one Smart Watch is on sale and two buyers click
@@ -551,9 +485,9 @@ fix it so only one buyer gets the last unit, and show me that it works.
 
 #### handling-fee-batch
 
-Scenario: [handling-fee-batch](lessons/handling-fee-batch.md). Practises: Watching values change through a loop
+Scenario: [handling-fee-batch](lessons/handling-fee-batch.md). What you see: Every order shows the same amount after the handling fee
 
-**Debug** (`prompts/handling-fee-batch-debug.txt`):
+**Debug** (`prompts/exercises/handling-fee-batch-debug.txt`):
 
 ```text
 Our handling fee batch should add 49 rupees to each order of the day, but
@@ -563,7 +497,7 @@ debugger and show me why every order ends up with the same amount? Don't
 change any code or data.
 ```
 
-**Fix** (`prompts/handling-fee-batch-fix.txt`):
+**Fix and verify** (`prompts/exercises/handling-fee-batch-fix.txt`):
 
 ```text
 Our handling fee batch should add 49 rupees to each order of the day, but
@@ -575,9 +509,9 @@ it in the code, not in the data file, and show me that it works.
 
 #### member-price
 
-Scenario: [member-price](lessons/member-price.md). Practises: Same family as lesson 1
+Scenario: [member-price](lessons/member-price.md). What you see: Back Office: one customer gets another customer's price
 
-**Debug** (`prompts/member-price-debug.txt`):
+**Debug** (`prompts/exercises/member-price-debug.txt`):
 
 ```text
 In our Back Office, the Wireless Headphones cost 2,999 rupees, and ShopFlow
@@ -588,7 +522,7 @@ this with the IntelliJ IDEA debugger and show me why one customer gets
 another customer's price? Don't change any code.
 ```
 
-**Fix** (`prompts/member-price-fix.txt`):
+**Fix and verify** (`prompts/exercises/member-price-fix.txt`):
 
 ```text
 In our Back Office, the Wireless Headphones cost 2,999 rupees, and ShopFlow
@@ -602,9 +536,9 @@ for them, and show me that it works.
 
 #### supplier-stock
 
-Scenario: [supplier-stock](lessons/supplier-stock.md). Practises: Watching a value from an outside system
+Scenario: [supplier-stock](lessons/supplier-stock.md). What you see: Back Office: the supplier has 1,200, the Back Office reads 1
 
-**Debug** (`prompts/supplier-stock-debug.txt`):
+**Debug** (`prompts/exercises/supplier-stock-debug.txt`):
 
 ```text
 Our Back Office says our supplier can't deliver 5 Smart Watches, because
@@ -613,7 +547,7 @@ debug this with the IntelliJ IDEA debugger and show me why the Back Office
 reads 1 instead of 1,200? Don't change any code or data.
 ```
 
-**Fix** (`prompts/supplier-stock-fix.txt`):
+**Fix and verify** (`prompts/exercises/supplier-stock-fix.txt`):
 
 ```text
 Our Back Office says our supplier can't deliver 5 Smart Watches, because
@@ -625,9 +559,9 @@ report, and show me that it works.
 
 #### coupon-rejected
 
-Scenario: [coupon-rejected](lessons/coupon-rejected.md). Practises: Evaluating expressions at a breakpoint
+Scenario: [coupon-rejected](lessons/coupon-rejected.md). What you see: Back Office: a coupon is refused at exactly the minimum
 
-**Debug** (`prompts/coupon-rejected-debug.txt`):
+**Debug** (`prompts/exercises/coupon-rejected-debug.txt`):
 
 ```text
 In our Back Office, the coupon WELCOME100 gives 100 rupees off orders of 500
@@ -638,7 +572,7 @@ cart of exactly 500 rupees is refused? Don't change any code or
 configuration.
 ```
 
-**Fix** (`prompts/coupon-rejected-fix.txt`):
+**Fix and verify** (`prompts/exercises/coupon-rejected-fix.txt`):
 
 ```text
 In our Back Office, the coupon WELCOME100 gives 100 rupees off orders of 500
@@ -651,9 +585,9 @@ works.
 
 #### free-shipping-charged
 
-Scenario: [free-shipping-charged](lessons/free-shipping-charged.md). Practises: Following a value through several services
+Scenario: [free-shipping-charged](lessons/free-shipping-charged.md). What you see: Back Office: free delivery, but 50 rupees charged
 
-**Debug** (`prompts/free-shipping-charged-debug.txt`):
+**Debug** (`prompts/exercises/free-shipping-charged-debug.txt`):
 
 ```text
 Our shop promises free delivery when the goods are worth 500 rupees or more
@@ -663,7 +597,7 @@ quote charges 50 rupees for delivery. Can you debug this with the IntelliJ
 IDEA debugger and show me why delivery is charged? Don't change any code.
 ```
 
-**Fix** (`prompts/free-shipping-charged-fix.txt`):
+**Fix and verify** (`prompts/exercises/free-shipping-charged-fix.txt`):
 
 ```text
 Our shop promises free delivery when the goods are worth 500 rupees or more
@@ -676,9 +610,9 @@ that it works.
 
 #### pick-request-rejected
 
-Scenario: [pick-request-rejected](lessons/pick-request-rejected.md). Practises: Stepping through a request
+Scenario: [pick-request-rejected](lessons/pick-request-rejected.md). What you see: Back Office: a valid product code is rejected
 
-**Debug** (`prompts/pick-request-rejected-debug.txt`):
+**Debug** (`prompts/exercises/pick-request-rejected-debug.txt`):
 
 ```text
 When our customer service team sends a pick request to the warehouse for
@@ -688,7 +622,7 @@ this with the IntelliJ IDEA debugger and show me why a valid product code is
 rejected? Don't change any code.
 ```
 
-**Fix** (`prompts/pick-request-rejected-fix.txt`):
+**Fix and verify** (`prompts/exercises/pick-request-rejected-fix.txt`):
 
 ```text
 When our customer service team sends a pick request to the warehouse for
@@ -700,9 +634,9 @@ rejected? Then fix it and show me that it works.
 
 #### warehouse-out-of-stock
 
-Scenario: [warehouse-out-of-stock](lessons/warehouse-out-of-stock.md). Practises: Exception breakpoints
+Scenario: [warehouse-out-of-stock](lessons/warehouse-out-of-stock.md). What you see: Back Office: out of stock, although the warehouse has 1,200
 
-**Debug** (`prompts/warehouse-out-of-stock-debug.txt`):
+**Debug** (`prompts/exercises/warehouse-out-of-stock-debug.txt`):
 
 ```text
 In our Back Office, reserving 5 units of SKU-311 fails with Out of stock,
@@ -712,7 +646,7 @@ debugger and show me why SKU-311 is out of stock? Don't change any code or
 data.
 ```
 
-**Fix** (`prompts/warehouse-out-of-stock-fix.txt`):
+**Fix and verify** (`prompts/exercises/warehouse-out-of-stock-fix.txt`):
 
 ```text
 In our Back Office, reserving 5 units of SKU-311 fails with Out of stock,
@@ -724,9 +658,9 @@ stock is used, and show me that it works.
 
 #### membership-tier
 
-Scenario: [membership-tier](lessons/membership-tier.md). Practises: Configuration values at run time
+Scenario: [membership-tier](lessons/membership-tier.md). What you see: Back Office: 1,000 points, but still Silver
 
-**Debug** (`prompts/membership-tier-debug.txt`):
+**Debug** (`prompts/exercises/membership-tier-debug.txt`):
 
 ```text
 In our Back Office, member M-1001 has 1,000 points, which makes them Gold
@@ -735,7 +669,7 @@ Silver. Can you debug this with the IntelliJ IDEA debugger and show me why
 M-1001 isn't Gold? Don't change any code or configuration.
 ```
 
-**Fix** (`prompts/membership-tier-fix.txt`):
+**Fix and verify** (`prompts/exercises/membership-tier-fix.txt`):
 
 ```text
 In our Back Office, member M-1001 has 1,000 points, which makes them Gold
@@ -746,9 +680,9 @@ M-1001 isn't Gold? Then fix it and show me that it works.
 
 #### delivery-note-not-saved
 
-Scenario: [delivery-note-not-saved](lessons/delivery-note-not-saved.md). Practises: Spring Data and JPA
+Scenario: [delivery-note-not-saved](lessons/delivery-note-not-saved.md). What you see: Back Office: a delivery note that doesn't stay
 
-**Debug** (`prompts/delivery-note-not-saved-debug.txt`):
+**Debug** (`prompts/exercises/delivery-note-not-saved-debug.txt`):
 
 ```text
 In our Back Office, when I change the delivery note of order ORD-1001 to
@@ -758,7 +692,7 @@ debug this with the IntelliJ IDEA debugger and show me why the new note
 isn't kept? Don't change any code.
 ```
 
-**Fix** (`prompts/delivery-note-not-saved-fix.txt`):
+**Fix and verify** (`prompts/exercises/delivery-note-not-saved-fix.txt`):
 
 ```text
 In our Back Office, when I change the delivery note of order ORD-1001 to
@@ -770,9 +704,9 @@ isn't kept? Then fix it and show me that it works.
 
 #### stock-after-quantity-change
 
-Scenario: [stock-after-quantity-change](lessons/stock-after-quantity-change.md). Practises: Watching a value change
+Scenario: [stock-after-quantity-change](lessons/stock-after-quantity-change.md). What you see: Back Office: one more unit, three units gone
 
-**Debug** (`prompts/stock-after-quantity-change-debug.txt`):
+**Debug** (`prompts/exercises/stock-after-quantity-change-debug.txt`):
 
 ```text
 In our Back Office, order ORD-1002 has 2 Mechanical Keyboards, and 10 more
@@ -782,7 +716,7 @@ debug this with the IntelliJ IDEA debugger and show me why? Don't change any
 code.
 ```
 
-**Fix** (`prompts/stock-after-quantity-change-fix.txt`):
+**Fix and verify** (`prompts/exercises/stock-after-quantity-change-fix.txt`):
 
 ```text
 In our Back Office, order ORD-1002 has 2 Mechanical Keyboards, and 10 more
@@ -794,9 +728,9 @@ show me that it works.
 
 #### order-confirmation-fails
 
-Scenario: [order-confirmation-fails](lessons/order-confirmation-fails.md). Practises: Spring transactions
+Scenario: [order-confirmation-fails](lessons/order-confirmation-fails.md). What you see: Back Office: confirming an order fails, and nothing is saved
 
-**Debug** (`prompts/order-confirmation-fails-debug.txt`):
+**Debug** (`prompts/exercises/order-confirmation-fails-debug.txt`):
 
 ```text
 In our Back Office, confirming order ORD-1003 fails with HTTP 500 and the
@@ -807,7 +741,7 @@ and show me why the confirmation still fails? Don't change any code or
 configuration.
 ```
 
-**Fix** (`prompts/order-confirmation-fails-fix.txt`):
+**Fix and verify** (`prompts/exercises/order-confirmation-fails-fix.txt`):
 
 ```text
 In our Back Office, confirming order ORD-1003 fails with HTTP 500 and the

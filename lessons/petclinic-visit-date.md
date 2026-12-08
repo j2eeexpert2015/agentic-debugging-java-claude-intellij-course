@@ -31,8 +31,8 @@ find out where it changes. Don't modify the code. Stop the application when you 
 
 ## Prompt in your own words
 
-The same problem, described the way a developer would. The prompt is also in `prompts/petclinic-visit-date-debug.txt`;
-`prompts/petclinic-visit-date-fix.txt` is the same prompt with one sentence changed, so the agent also fixes it and
+The same problem, described the way a developer would. The prompt is also in `prompts/exercises/petclinic-visit-date-debug.txt`;
+`prompts/exercises/petclinic-visit-date-fix.txt` is the same prompt with one sentence changed, so the agent also fixes it and
 shows that it works.
 
 ```

@@ -38,9 +38,10 @@ the browser test and the application run in the same JVM.
 ## Prompt in your own words
 
 The same problem, described the way a developer would. Two prompts: the first only debugs; the second is the same
-prompt with one sentence changed, so the agent also fixes it and shows that it works. They are also in `prompts/`:
-`missing-order-playwright-debug.txt` and `missing-order-playwright-fix.txt`, and the same pair for Selenium,
-`missing-order-selenium-debug.txt` and `missing-order-selenium-fix.txt`.
+prompt with one sentence changed, so the agent also fixes it and shows that it works. They are also in
+`prompts/lessons/missing-order-playwright-debug.txt` and `prompts/lessons/missing-order-playwright-fix.txt`, and the
+same pair for Selenium (an exercise) in `prompts/exercises/missing-order-selenium-debug.txt` and
+`prompts/exercises/missing-order-selenium-fix.txt`.
 
 Debugging:
 
