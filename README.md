@@ -9,6 +9,50 @@ They are kept apart on purpose: Claude Code works inside the application's folde
 the prompts or the answers there. The Spring Petclinic scenario uses its own repository,
 `spring-petclinic-agentic-debugging-by-claude`.
 
+<!-- index:start -->
+## Contents
+
+Each name links to its prompts further down, under [Lessons and exercises](#lessons-and-exercises).
+
+### Lessons
+
+| # | Lesson | What you see |
+|---|---|---|
+| 1 | [Agentic Debugging in Java: Let Claude Code Control Your IntelliJ Debugger](#lesson-1-agentic-debugging-in-java-let-claude-code-control-your-intellij-debugger) | West shows the East price, or the other way round |
+| 2 | [Debugging and Fixing a Spring Boot Transaction Bug with Claude Code](#lesson-2-debugging-and-fixing-a-spring-boot-transaction-bug-with-claude-code) | A checkout fails for stock, yet the order is saved and the stock goes down |
+| 3 | [Visualizing AI Debugging in IntelliJ IDEA: Agent Debug Recorder](#lesson-3-visualizing-ai-debugging-in-intellij-idea-agent-debug-recorder) | The same bug: the agent says "fixed"; the recording shows what it really checked |
+| 4 | [Why Does My JUnit Test Pass Alone but Fail in the Suite? Let AI Investigate](#lesson-4-why-does-my-junit-test-pass-alone-but-fail-in-the-suite-let-ai-investigate) | `LoyaltyPointsCalculatorTest` passes alone but fails in the full run |
+| 5 | [Conditional Breakpoints with AI: One Wrong Discount Among 1,000 Customers](#lesson-5-conditional-breakpoints-with-ai-one-wrong-discount-among-1000-customers) | One Gold customer of 1,000 gets 2% instead of 17% |
+| 6 | [Exception Breakpoints with AI: Find the Errors Your Java Code Swallows](#lesson-6-exception-breakpoints-with-ai-find-the-errors-your-java-code-swallows) | 200 transactions read, 199 imported, 0 rejected, and no error |
+| 7 | [From Failing Playwright Test to Verified Bug Fix with Claude Code](#lesson-7-from-failing-playwright-test-to-verified-bug-fix-with-claude-code) | A Playwright test fails: Asha's new order is missing from My Orders |
+
+### Exercises
+
+| Exercise | What you see |
+|---|---|
+| [duplicate-orders](#duplicate-orders) | A retried checkout creates the same order twice |
+| [petclinic-visit-date](#petclinic-visit-date) | Spring Petclinic (its own repository): a visit booked for tomorrow is listed for today |
+| [regional-price-selenium](#regional-price-selenium) | A Selenium test: West shows the East price |
+| [confirmation-email](#confirmation-email) | An "order confirmed" email for an order that was never placed |
+| [invoice](#invoice) | My Orders works, but downloading an invoice fails |
+| [order-history-queries](#order-history-queries) | My Orders runs a long list of SQL statements |
+| [missing-order-selenium](#missing-order-selenium) | The missing order of lesson 7, found by the Selenium tests |
+| [price-test-suite](#price-test-suite) | A price test passes alone but fails in the full run |
+| [loyalty-points-batch](#loyalty-points-batch) | Members from 128 on get no loyalty points |
+| [flash-sale](#flash-sale) | One unit on sale, two buyers: both are confirmed |
+| [handling-fee-batch](#handling-fee-batch) | Every order shows the same amount after the handling fee |
+| [member-price](#member-price) | Back Office: one customer gets another customer's price |
+| [supplier-stock](#supplier-stock) | Back Office: the supplier has 1,200, the Back Office reads 1 |
+| [coupon-rejected](#coupon-rejected) | Back Office: a coupon is refused at exactly the minimum |
+| [free-shipping-charged](#free-shipping-charged) | Back Office: free delivery, but 50 rupees charged |
+| [pick-request-rejected](#pick-request-rejected) | Back Office: a valid product code is rejected |
+| [warehouse-out-of-stock](#warehouse-out-of-stock) | Back Office: out of stock, although the warehouse has 1,200 |
+| [membership-tier](#membership-tier) | Back Office: 1,000 points, but still Silver |
+| [delivery-note-not-saved](#delivery-note-not-saved) | Back Office: a delivery note that doesn't stay |
+| [stock-after-quantity-change](#stock-after-quantity-change) | Back Office: one more unit, three units gone |
+| [order-confirmation-fails](#order-confirmation-fails) | Back Office: confirming an order fails, and nothing is saved |
+<!-- index:end -->
+
 ## What's inside
 
 | Folder or file | What it is |
@@ -49,7 +93,7 @@ investigates; **Fix and verify** also changes the code and shows that it works.
 
 #### Lesson 1: Agentic Debugging in Java: Let Claude Code Control Your IntelliJ Debugger
 
-Scenario: [regional-price](lessons/regional-price.md)
+Scenario: [regional-price](lessons/regional-price.md). What you see: West shows the East price, or the other way round
 
 **Debug** (`prompts/lessons/regional-price-debug.txt`):
 
@@ -75,7 +119,7 @@ another region's prices? Then fix it and show me that it works.
 
 #### Lesson 2: Debugging and Fixing a Spring Boot Transaction Bug with Claude Code
 
-Scenario: [failed-order](lessons/failed-order.md)
+Scenario: [failed-order](lessons/failed-order.md). What you see: A checkout fails for stock, yet the order is saved and the stock goes down
 
 **Debug** (`prompts/lessons/failed-order-debug.txt`):
 
@@ -99,7 +143,7 @@ happening? Then fix it and show me that it works.
 
 #### Lesson 3: Visualizing AI Debugging in IntelliJ IDEA: Agent Debug Recorder
 
-Scenario: [failed-order](lessons/failed-order.md)
+Scenario: [failed-order](lessons/failed-order.md). What you see: The same bug: the agent says "fixed"; the recording shows what it really checked
 
 **Debug** (`prompts/lessons/failed-order-debug.txt`):
 
@@ -123,7 +167,7 @@ happening? Then fix it and show me that it works.
 
 #### Lesson 4: Why Does My JUnit Test Pass Alone but Fail in the Suite? Let AI Investigate
 
-Scenario: [loyalty-test](lessons/loyalty-test.md)
+Scenario: [loyalty-test](lessons/loyalty-test.md). What you see: `LoyaltyPointsCalculatorTest` passes alone but fails in the full run
 
 **Debug** (`prompts/lessons/loyalty-test-debug.txt`):
 
@@ -150,7 +194,7 @@ works.
 
 #### Lesson 5: Conditional Breakpoints with AI: One Wrong Discount Among 1,000 Customers
 
-Scenario: [discount-batch](lessons/discount-batch.md)
+Scenario: [discount-batch](lessons/discount-batch.md). What you see: One Gold customer of 1,000 gets 2% instead of 17%
 
 **Debug** (`prompts/lessons/discount-batch-debug.txt`):
 
@@ -175,7 +219,7 @@ the data file, and show me that it works.
 
 #### Lesson 6: Exception Breakpoints with AI: Find the Errors Your Java Code Swallows
 
-Scenario: [transaction-import](lessons/transaction-import.md)
+Scenario: [transaction-import](lessons/transaction-import.md). What you see: 200 transactions read, 199 imported, 0 rejected, and no error
 
 **Debug** (`prompts/lessons/transaction-import-debug.txt`):
 
@@ -201,7 +245,7 @@ works.
 
 #### Lesson 7: From Failing Playwright Test to Verified Bug Fix with Claude Code
 
-Scenario: [missing-order-playwright](lessons/missing-order.md)
+Scenario: [missing-order-playwright](lessons/missing-order.md). What you see: A Playwright test fails: Asha's new order is missing from My Orders
 
 **Debug** (`prompts/lessons/missing-order-playwright-debug.txt`):
 

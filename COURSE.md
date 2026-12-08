@@ -11,15 +11,15 @@ and shows that it works. The prompts of the lessons are in `prompts/lessons/`, t
 
 ## Lessons
 
-| Lesson | Title | Scenario |
-|---|---|---|
-| 1 | Agentic Debugging in Java: Let Claude Code Control Your IntelliJ Debugger | [regional-price](lessons/regional-price.md) |
-| 2 | Debugging and Fixing a Spring Boot Transaction Bug with Claude Code | [failed-order](lessons/failed-order.md) |
-| 3 | Visualizing AI Debugging in IntelliJ IDEA: Agent Debug Recorder | [failed-order](lessons/failed-order.md) |
-| 4 | Why Does My JUnit Test Pass Alone but Fail in the Suite? Let AI Investigate | [loyalty-test](lessons/loyalty-test.md) |
-| 5 | Conditional Breakpoints with AI: One Wrong Discount Among 1,000 Customers | [discount-batch](lessons/discount-batch.md) |
-| 6 | Exception Breakpoints with AI: Find the Errors Your Java Code Swallows | [transaction-import](lessons/transaction-import.md) |
-| 7 | From Failing Playwright Test to Verified Bug Fix with Claude Code | [missing-order-playwright](lessons/missing-order.md) |
+| Lesson | Title | Scenario | What you see |
+|---|---|---|---|
+| 1 | Agentic Debugging in Java: Let Claude Code Control Your IntelliJ Debugger | [regional-price](lessons/regional-price.md) | West shows the East price, or the other way round |
+| 2 | Debugging and Fixing a Spring Boot Transaction Bug with Claude Code | [failed-order](lessons/failed-order.md) | A checkout fails for stock, yet the order is saved and the stock goes down |
+| 3 | Visualizing AI Debugging in IntelliJ IDEA: Agent Debug Recorder | [failed-order](lessons/failed-order.md) | The same bug: the agent says "fixed"; the recording shows what it really checked |
+| 4 | Why Does My JUnit Test Pass Alone but Fail in the Suite? Let AI Investigate | [loyalty-test](lessons/loyalty-test.md) | `LoyaltyPointsCalculatorTest` passes alone but fails in the full run |
+| 5 | Conditional Breakpoints with AI: One Wrong Discount Among 1,000 Customers | [discount-batch](lessons/discount-batch.md) | One Gold customer of 1,000 gets 2% instead of 17% |
+| 6 | Exception Breakpoints with AI: Find the Errors Your Java Code Swallows | [transaction-import](lessons/transaction-import.md) | 200 transactions read, 199 imported, 0 rejected, and no error |
+| 7 | From Failing Playwright Test to Verified Bug Fix with Claude Code | [missing-order-playwright](lessons/missing-order.md) | A Playwright test fails: Asha's new order is missing from My Orders |
 
 Lesson 8, Agentic Debugging Best Practices: Accuracy, Token Usage and Human Control, has no prompt of its own: it
 compares model choice, tokens, cost and accuracy across the runs of lessons 1–7.
