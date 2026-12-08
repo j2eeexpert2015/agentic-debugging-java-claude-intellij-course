@@ -35,9 +35,9 @@ Each scenario has a page in `lessons/` (what you see, and the prompts), a debugg
 | Lesson | Title | Scenario |
 |---|---|---|
 | 14 | Debug Only or Debug and Fix? How to Prompt Claude Code for Debugging | [failed-order](lessons/failed-order.md) (debug and fix prompts side by side) |
-| 15 | Improve AI Debugging with Custom Claude Code Skills | Earlier scenarios |
-| 16 | Automatically Generate Debugging Investigation Reports with Claude Code | Earlier scenarios |
-| 17 | Autonomous vs Guided AI Debugging: Take Control of Your AI Agent | [regional-price](lessons/regional-price.md) (guided and autonomous prompts) |
+| 15 | Improve AI Debugging with Custom Claude Code Skills | Earlier scenarios, with [debug-with-intellij](skills/debug-with-intellij/SKILL.md) |
+| 16 | Automatically Generate Debugging Investigation Reports with Claude Code | Earlier scenarios, with [investigation-report](skills/investigation-report/SKILL.md) |
+| 17 | Autonomous vs Guided AI Debugging: Take Control of Your AI Agent | [regional-price](lessons/regional-price.md) (guided and autonomous prompts), with [guided-debugging](skills/guided-debugging/SKILL.md) |
 | 18 | Agentic Debugging Best Practices: Accuracy, Token Usage and Human Control | — |
 
 ## Spare scenario

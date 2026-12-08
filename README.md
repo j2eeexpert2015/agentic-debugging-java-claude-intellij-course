@@ -17,6 +17,7 @@ the prompts or the answers there. The Spring Petclinic scenario uses its own rep
 | [SCENARIOS.md](SCENARIOS.md) | All scenarios at a glance, the demo data and the ShopFlow API |
 | `lessons/` | One page per scenario: what you see, and the prompt for Claude Code (detailed, and in your own words) |
 | `prompts/` | The prompts in your own words, one per file: `<scenario>-debug.txt` to debug only, `<scenario>-fix.txt` to debug, fix and show that it works (the agent may change code) |
+| `skills/` | Three Claude Code skills you add yourself in lessons 15–17: debugging with the debugger, an investigation report, guided debugging ([skills/README.md](skills/README.md)) |
 | `solutions/` | The intended fix for each scenario (`INSTRUCTOR-NOTES.md`, and the fixed files under the application's paths) |
 
 ## How to use it
