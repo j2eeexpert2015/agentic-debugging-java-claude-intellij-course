@@ -25,10 +25,14 @@ processes 1,000 customers, so only stop where it matters. Don't modify the code 
 
 ## Prompt in your own words
 
-The same problem, described the way a developer would. The agent works out the rest from the project.
-The prompt is also in `prompts/lessons/discount-batch-debug.txt`; `prompts/lessons/discount-batch-fix.txt` is the same prompt with one sentence
-changed, so the agent also fixes the problem and shows that it works.
+The same problem, described the way a developer would. The agent works out the rest from the project; the prompt only
+names the debugger feature this lesson is about (a conditional breakpoint), not where to look or what is wrong. The prompt is also in
+`prompts/lessons/discount-batch-debug.txt`; `prompts/lessons/discount-batch-fix.txt` is the same prompt with one sentence changed, so the agent
+also fixes the problem and shows that it works.
 
 ```
-Our year-end discount batch gives customer CUST-0427 a 2% discount. She is a Gold customer with 7 years, so she should get 17% (Gold is 15%, plus 2% after 5 years), and CUST-0900, also Gold, does get 17%. The batch processes 1,000 customers. Can you debug it with the IntelliJ IDEA debugger and show me why CUST-0427 gets the wrong discount? Don't change any code or data.
+Our year-end discount batch gives customer CUST-0427 a 2% discount. She is a Gold customer with 7 years, so she should get 17% (Gold is 15%, plus 2% after 5 years), and CUST-0900, also Gold, does get 17%. The batch processes 1,000 customers. Can you debug it with the IntelliJ IDEA debugger and show me why CUST-0427 gets the wrong discount? Use a conditional breakpoint, so the debugger only stops for that customer. Don't change any code or data.
 ```
+
+Without naming the conditional breakpoint, the same prompt is an exercise: `prompts/exercises/discount-batch-open-debug.txt` and
+`prompts/exercises/discount-batch-open-fix.txt`. Compare the two runs: does the agent find the conditional breakpoint on its own?

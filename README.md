@@ -36,6 +36,8 @@ Each name links to its prompts further down, under [Lessons and exercises](#less
 | [confirmation-email](#confirmation-email) | An "order confirmed" email for an order that was never placed |
 | [invoice](#invoice) | My Orders works, but downloading an invoice fails |
 | [order-history-queries](#order-history-queries) | My Orders runs a long list of SQL statements |
+| [discount-batch-open](#discount-batch-open) | Lesson 5's problem, without being told to use a conditional breakpoint |
+| [transaction-import-open](#transaction-import-open) | Lesson 6's problem, without being told to use an exception breakpoint |
 | [missing-order-selenium](#missing-order-selenium) | The missing order of lesson 7, found by the Selenium tests |
 | [price-test-suite](#price-test-suite) | A price test passes alone but fails in the full run |
 | [loyalty-points-batch](#loyalty-points-batch) | Members from 128 on get no loyalty points |
@@ -203,7 +205,8 @@ Our year-end discount batch gives customer CUST-0427 a 2% discount. She is a
 Gold customer with 7 years, so she should get 17% (Gold is 15%, plus 2%
 after 5 years), and CUST-0900, also Gold, does get 17%. The batch processes
 1,000 customers. Can you debug it with the IntelliJ IDEA debugger and show
-me why CUST-0427 gets the wrong discount? Don't change any code or data.
+me why CUST-0427 gets the wrong discount? Use a conditional breakpoint, so
+the debugger only stops for that customer. Don't change any code or data.
 ```
 
 **Fix and verify** (`prompts/lessons/discount-batch-fix.txt`):
@@ -213,7 +216,8 @@ Our year-end discount batch gives customer CUST-0427 a 2% discount. She is a
 Gold customer with 7 years, so she should get 17% (Gold is 15%, plus 2%
 after 5 years), and CUST-0900, also Gold, does get 17%. The batch processes
 1,000 customers. Can you debug it with the IntelliJ IDEA debugger and show
-me why CUST-0427 gets the wrong discount? Then fix it in the code, not in
+me why CUST-0427 gets the wrong discount? Use a conditional breakpoint, so
+the debugger only stops for that customer. Then fix it in the code, not in
 the data file, and show me that it works.
 ```
 
@@ -228,7 +232,7 @@ Our daily transaction import in the Debugging Lab reports: read 200,
 imported 199, rejected 0. One transaction is missing from the ledger, but it
 wasn't rejected and there is no error anywhere. Can you debug it with the
 IntelliJ IDEA debugger and find out which transaction goes missing and why?
-Don't change any code or data.
+Use an exception breakpoint to find it. Don't change any code or data.
 ```
 
 **Fix and verify** (`prompts/lessons/transaction-import-fix.txt`):
@@ -239,8 +243,8 @@ imported 199, rejected 0. One transaction is missing from the ledger, but it
 wasn't rejected and there is no error anywhere. Can you debug it with the
 IntelliJ IDEA debugger and find out which transaction goes missing and why?
 A transaction that can't be imported should be rejected and reported, not
-lost. Then fix it in the code, not in the data file, and show me that it
-works.
+lost. Use an exception breakpoint to find it. Then fix it in the code, not
+in the data file, and show me that it works.
 ```
 
 #### Lesson 7: From Failing Playwright Test to Verified Bug Fix with Claude Code
@@ -422,6 +426,57 @@ number grows with the number of orders. For Ravi Kumar, with one order, it
 needs only a few. Can you debug this with the IntelliJ IDEA debugger and
 show me where the extra queries come from? Then fix it so the number of
 queries no longer grows with the number of orders, and show me that it
+works.
+```
+
+#### discount-batch-open
+
+Scenario: [discount-batch-open](lessons/discount-batch.md). What you see: Lesson 5's problem, without being told to use a conditional breakpoint
+
+**Debug** (`prompts/exercises/discount-batch-open-debug.txt`):
+
+```text
+Our year-end discount batch gives customer CUST-0427 a 2% discount. She is a
+Gold customer with 7 years, so she should get 17% (Gold is 15%, plus 2%
+after 5 years), and CUST-0900, also Gold, does get 17%. The batch processes
+1,000 customers. Can you debug it with the IntelliJ IDEA debugger and show
+me why CUST-0427 gets the wrong discount? Don't change any code or data.
+```
+
+**Fix and verify** (`prompts/exercises/discount-batch-open-fix.txt`):
+
+```text
+Our year-end discount batch gives customer CUST-0427 a 2% discount. She is a
+Gold customer with 7 years, so she should get 17% (Gold is 15%, plus 2%
+after 5 years), and CUST-0900, also Gold, does get 17%. The batch processes
+1,000 customers. Can you debug it with the IntelliJ IDEA debugger and show
+me why CUST-0427 gets the wrong discount? Then fix it in the code, not in
+the data file, and show me that it works.
+```
+
+#### transaction-import-open
+
+Scenario: [transaction-import-open](lessons/transaction-import.md). What you see: Lesson 6's problem, without being told to use an exception breakpoint
+
+**Debug** (`prompts/exercises/transaction-import-open-debug.txt`):
+
+```text
+Our daily transaction import in the Debugging Lab reports: read 200,
+imported 199, rejected 0. One transaction is missing from the ledger, but it
+wasn't rejected and there is no error anywhere. Can you debug it with the
+IntelliJ IDEA debugger and find out which transaction goes missing and why?
+Don't change any code or data.
+```
+
+**Fix and verify** (`prompts/exercises/transaction-import-open-fix.txt`):
+
+```text
+Our daily transaction import in the Debugging Lab reports: read 200,
+imported 199, rejected 0. One transaction is missing from the ledger, but it
+wasn't rejected and there is no error anywhere. Can you debug it with the
+IntelliJ IDEA debugger and find out which transaction goes missing and why?
+A transaction that can't be imported should be rejected and reported, not
+lost. Then fix it in the code, not in the data file, and show me that it
 works.
 ```
 

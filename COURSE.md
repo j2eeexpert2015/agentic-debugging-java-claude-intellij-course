@@ -36,6 +36,8 @@ Scenarios that no lesson shows yet, to investigate on your own. The first six ar
 | [confirmation-email](lessons/confirmation-email.md) | An "order confirmed" email for an order that was never placed |
 | [invoice](lessons/invoice.md) | My Orders works, but downloading an invoice fails |
 | [order-history-queries](lessons/order-history-queries.md) | My Orders runs a long list of SQL statements |
+| [discount-batch-open](lessons/discount-batch.md) | Lesson 5's problem, without being told to use a conditional breakpoint |
+| [transaction-import-open](lessons/transaction-import.md) | Lesson 6's problem, without being told to use an exception breakpoint |
 | [missing-order-selenium](lessons/missing-order.md) | The missing order of lesson 7, found by the Selenium tests |
 | [price-test-suite](lessons/price-test-suite.md) | A price test passes alone but fails in the full run |
 | [loyalty-points-batch](lessons/loyalty-points-batch.md) | Members from 128 on get no loyalty points |
