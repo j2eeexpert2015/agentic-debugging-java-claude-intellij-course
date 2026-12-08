@@ -1,0 +1,4 @@
+In our Back Office, the coupon WELCOME100 gives 100 rupees off orders of 500 rupees or more. A
+customer with a cart of exactly 500.00 rupees is refused: the message says the order must be at
+least 500 rupees. With 500.01 it works. Can you debug this with the IntelliJ IDEA debugger and show
+me why a cart of exactly 500 rupees is refused? Then fix it and show me that it works.

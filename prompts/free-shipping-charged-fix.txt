@@ -1,0 +1,4 @@
+Our shop promises free delivery when the goods are worth 500 rupees or more at list price, before
+any discount. A customer ordered 2 items at 300 rupees with a 20% discount, so the goods are worth
+600 rupees, but our Back Office quote charges 50 rupees for delivery. Can you debug this with the
+IntelliJ IDEA debugger and show me why delivery is charged? Then fix it and show me that it works.

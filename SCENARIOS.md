@@ -27,6 +27,16 @@ Until then a reset is refused with `503`.
 | flash-sale | Debugging Lab: flash sale | One unit on sale, two buyers at once: both are confirmed and the stock ends at -1 | [flash-sale.md](lessons/flash-sale.md) |
 | handling-fee-batch | Debugging Lab: handling fee batch | Every order shows 3,559 rupees after the 49-rupee handling fee, whatever its own amount | [handling-fee-batch.md](lessons/handling-fee-batch.md) |
 | price-test-suite | Debugging Lab tests | `PriceCalculatorTest` passes on its own but fails in the full test run (expected 1200.00, was 960.00) | [price-test-suite.md](lessons/price-test-suite.md) |
+| member-price | ShopFlow Back Office | After Asha (member) looks up the headphones, Ravi (not a member) gets her member price of 2,699.10 | [member-price.md](lessons/member-price.md) |
+| supplier-stock | ShopFlow Back Office | The supplier reports 1,200 Smart Watches; the Back Office reads 1 and says 5 can't be delivered | [supplier-stock.md](lessons/supplier-stock.md) |
+| coupon-rejected | ShopFlow Back Office | WELCOME100 (from 500 rupees) is refused for a cart of exactly 500.00 | [coupon-rejected.md](lessons/coupon-rejected.md) |
+| free-shipping-charged | ShopFlow Back Office | Goods worth 600 with a 20% discount are charged 50 for delivery, although delivery is free from 500 | [free-shipping-charged.md](lessons/free-shipping-charged.md) |
+| pick-request-rejected | ShopFlow Back Office | A pick request for the valid product code SKU-208 gets HTTP 400, Unknown product code | [pick-request-rejected.md](lessons/pick-request-rejected.md) |
+| warehouse-out-of-stock | ShopFlow Back Office | 5 units of SKU-311 are out of stock although the warehouse holds 1,200; no error in the log | [warehouse-out-of-stock.md](lessons/warehouse-out-of-stock.md) |
+| membership-tier | ShopFlow Back Office | Member M-1001 has 1,000 points but is SILVER instead of GOLD | [membership-tier.md](lessons/membership-tier.md) |
+| delivery-note-not-saved | ShopFlow Back Office | A new delivery note is shown in the answer, but the order keeps its old note | [delivery-note-not-saved.md](lessons/delivery-note-not-saved.md) |
+| stock-after-quantity-change | ShopFlow Back Office | Changing an order from 2 to 3 units takes 3 units out of stock instead of 1 | [stock-after-quantity-change.md](lessons/stock-after-quantity-change.md) |
+| order-confirmation-fails | ShopFlow Back Office | Confirming ORD-1003 fails with HTTP 500 and the order stays unconfirmed, although the audit error is caught | [order-confirmation-fails.md](lessons/order-confirmation-fails.md) |
 | petclinic-visit-date | Spring Petclinic (separate repository) | A visit booked for tomorrow is listed with today's date | [petclinic-visit-date.md](lessons/petclinic-visit-date.md) |
 
 [COURSE.md](COURSE.md) says which lesson uses each scenario.
@@ -86,6 +96,27 @@ Plain Java programs without a server. Run them with the IntelliJ IDEA run config
 Loyalty points: one point per full 100 rupees spent in the month. Handling fee: 49 rupees per order.
 
 Discount rules: Gold 15%, Silver 10%, Bronze 5%, no tier 0%; plus 2% for customers with 5 or more years.
+
+## ShopFlow Back Office
+
+A second Spring Boot application for the shop's staff, in the module `backoffice`: run configuration **Back Office**,
+or `mvnw.cmd -pl backoffice spring-boot:run`, then http://localhost:8082. Each card on its page calls one endpoint and
+shows the answer. Before each scenario, click **Reset demo data** (or `POST http://localhost:8082/api/demo/reset`).
+
+| Card | Method and path | Demo data and rules |
+|---|---|---|
+| Customer price | `GET /api/prices/{productId}?customer=C-1001` | C-1001 Asha Verma is a ShopFlow Plus member (10% off); C-1002 Ravi Kumar is not |
+| Supplier stock | `GET /api/supplier-stock/{productId}?quantity=5` | Supplier Rhein Elektronik GmbH: P-WATCH, P-HEADPHONES |
+| Coupon | `GET /api/coupons/{code}/check?cartTotal=500.00` | WELCOME100: 100 off from 500; FESTIVE250: 250 off from 2,000 |
+| Shipping quote | `POST /api/quotes` `{"unitPrice":300.00,"quantity":2,"discountPercent":20}` | Free delivery when the goods are worth 500 or more at list price, before discounts; otherwise 50 |
+| Pick request | `POST /api/pick-requests` `{"productCode":"SKU-208","quantity":1}` | Product codes: `SKU-` and three digits |
+| Warehouse stock order | `POST /api/stock-orders` `{"productCode":"SKU-311","quantity":5}` | The warehouse holds 85 of SKU-310 and 1,200 of SKU-311 |
+| Membership tier | `GET /api/members/{memberId}/tier` | Bronze from 0 points, Silver from 500, Gold from 1,000; M-1001 has 1,000, M-1002 750, M-1003 200 |
+| Order: delivery note | `PUT /api/orders/{orderId}/delivery-note` `{"deliveryNote":"..."}`, `GET /api/orders/{orderId}` | ORD-1001 (Asha, 1 × SKU-310, "Leave with the security desk") |
+| Order: quantity | `PUT /api/orders/{orderId}/quantity` `{"quantity":3}`, `GET /api/stock/SKU-208` | ORD-1002 (Ravi, 2 × SKU-208); 10 more SKU-208 in stock |
+| Order: confirm | `POST /api/orders/{orderId}/confirm` | ORD-1003 (Asha, 1 × SKU-208), not confirmed; the audit service is not reachable |
+
+`GET /api/demo/ready` returns `200` once the demo data is loaded.
 
 ## ShopFlow API
 

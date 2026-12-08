@@ -1,0 +1,4 @@
+Our Back Office says our supplier can't deliver 5 Smart Watches, because only 1 is available. But
+the supplier's stock report says 1,200. Can you debug this with the IntelliJ IDEA debugger and show
+me why the Back Office reads 1 instead of 1,200? Then fix it in the code, not in the supplier's
+report, and show me that it works.

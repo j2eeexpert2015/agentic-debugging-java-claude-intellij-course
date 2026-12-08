@@ -1,0 +1,4 @@
+In our Back Office, reserving 5 units of SKU-311 fails with Out of stock, but the warehouse system
+holds 1,200 units of it. SKU-310 works fine, and there's no error in the log. Can you debug this
+with the IntelliJ IDEA debugger and show me why SKU-311 is out of stock? Then fix it so the real
+stock is used, and show me that it works.

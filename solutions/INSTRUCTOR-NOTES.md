@@ -149,10 +149,12 @@ Separate repository (a copy of Spring Petclinic, port 8081). The problem is not 
 
 - **Symptom:** two buyers, one unit: both confirmed, stock -1.
 - **Root cause:** `FlashSaleCounter.buy` checks `unitsLeft`, then calls the payment provider (about 300 ms), and only
-  then takes the unit. Both threads pass the check before either takes the unit (check-then-act, no lock).
+  then takes the unit. Both threads pass the check before either takes the unit (check-then-act). `unitsLeft` is an
+  `AtomicInteger`, so each step is safe on its own, but the check and the decrement are two separate steps.
 - **Debugger evidence:** breakpoint on the `payments.authorise` line with suspend policy *Thread*: both checkout
-  threads stop there, each with `unitsLeft` = 1.
-- **Fix:** reserve the unit atomically (`synchronized`) before the payment, and give it back if the payment fails.
+  threads stop there, each having seen `unitsLeft` = 1.
+- **Fix:** reserve the unit in one atomic step before the payment (`getAndUpdate`), and give it back if the payment
+  fails.
 
 ### handling-fee-batch: every order shows the same amount
 
@@ -171,4 +173,97 @@ Separate repository (a copy of Spring Petclinic, port 8081). The problem is not 
 - **Debugger evidence:** in the failing test, `PromotionRegistry.bestRate()` is 0.20 and the static `ACTIVE` map
   holds DIWALI20; a breakpoint in `PromotionRegistry.activate` shows `FestivePromotionTest` in the call stack.
 - **Fix:** `FestivePromotionTest` ends its promotions in `@AfterEach`.
+
+## ShopFlow Back Office (module `backoffice`, port 8082)
+
+### member-price: another customer's price
+
+- **Symptom:** after Asha (member) looks up the headphones, Ravi (not a member) gets 2,699.10; the other way round,
+  Asha gets 2,999.00.
+- **Root cause:** `MemberPriceService.priceFor(productId, customerId)` is `@Cacheable` with `key = "#productId"`. The
+  price depends on the customer, but the cache key doesn't, so the first customer's price is served to everyone.
+- **Debugger evidence:** a breakpoint in `priceFor` is hit for the first customer only; for the second, the call
+  returns without entering the method.
+- **Fix:** the key includes the customer (`#productId + ':' + #customerId`).
+
+### supplier-stock: the supplier has 1,200, the Back Office reads 1
+
+- **Symptom:** `available` 1, `reported` "1,200", `canDeliver` false for 5 watches.
+- **Root cause:** `SupplierStockService.parseQuantity` parses with the supplier's locale (`supplier.locale=de-DE`). In
+  German, the comma is the decimal separator, so the integer parser stops at the comma and reads "1,200" as 1. The
+  supplier's API writes numbers in English format.
+- **Debugger evidence:** evaluate `NumberFormat.getIntegerInstance(supplier.locale()).parse("1,200")` → 1, and with
+  `Locale.US` → 1200.
+- **Fix:** parse the API's quantities with `Locale.US`.
+
+### coupon-rejected: a coupon is refused at exactly the minimum
+
+- **Symptom:** WELCOME100 refused for 500.00, accepted for 500.01.
+- **Root cause:** `CouponService.check` tests `compareTo(...) > 0 || equals(...)`. The minimum is bound from
+  `500.0` (scale 1) and the cart total is `500.00` (scale 2): `BigDecimal.equals` compares the scale too.
+- **Debugger evidence:** at the check, `cartTotal.equals(coupon.minimumOrder())` is false and
+  `cartTotal.compareTo(coupon.minimumOrder())` is 0; `scale()` is 2 and 1.
+- **Fix:** `compareTo(...) >= 0`.
+
+### free-shipping-charged: free delivery, but 50 rupees charged
+
+- **Symptom:** goods 600.00, 20% off, delivery 50.00.
+- **Root cause:** `QuoteService.quote` passes the amount after the discount (480.00) to `ShippingService.chargeFor`;
+  the promise is about the goods at list price, before discounts.
+- **Debugger evidence:** breakpoint in `ShippingService.chargeFor`: `amount` is 480.00, not 600.00.
+- **Fix:** `shipping.chargeFor(goods)`.
+
+### pick-request-rejected: a valid product code is rejected
+
+- **Symptom:** SKU-208 → HTTP 400, "Unknown product code".
+- **Root cause:** `ProductCodeNormalizer` removes hyphens, but `ProductCodeValidator` expects `SKU-` and three digits.
+- **Debugger evidence:** in `FulfilmentService.accept`, `productCode` is `SKU208` after `normalize`.
+- **Fix:** the normalizer turns separators into the hyphen instead of removing it.
+
+### warehouse-out-of-stock: out of stock, although the warehouse has 1,200
+
+- **Symptom:** 409 for 5 × SKU-311; SKU-310 works; nothing in the log.
+- **Root cause:** the warehouse wrote SKU-311's `updatedAt` as `2026-12-07 04:10:00` (no `T`, no `Z`).
+  `Instant.parse` throws `DateTimeParseException`; `WarehouseClient.stockFor` catches every `RuntimeException`,
+  logs at debug level (not shown) and returns 0 units.
+- **Debugger evidence:** exception breakpoint on `DateTimeParseException` (caught exceptions on): it stops in
+  `WarehouseResponseParser.parse` for SKU-311.
+- **Fix:** the parser also reads the warehouse's other date format; the client logs a failure as a warning.
+
+### membership-tier: 1,000 points, but still Silver
+
+- **Symptom:** M-1001, 1,000 points, SILVER.
+- **Root cause:** `TierPolicy.tierFor` returns the first tier whose minimum is reached, in the order of
+  `application.properties`: SILVER (500), GOLD (1,000), BRONZE (0). 1,000 ≥ 500 matches SILVER first.
+- **Debugger evidence:** in `tierFor`, `properties.tiers()` lists SILVER, GOLD, BRONZE; the loop returns on its first
+  pass.
+- **Fix:** check the tiers highest first (sorted by minimum points), whatever the configured order.
+
+### delivery-note-not-saved: a delivery note that doesn't stay
+
+- **Symptom:** the answer shows the new note; the order keeps the old one.
+- **Root cause:** `OrderAdminService.updateDeliveryNote` validates the note and builds the answer from it, but never
+  calls `order.setDeliveryNote(...)`; `orders.save(order)` saves the unchanged entity.
+- **Debugger evidence:** at `orders.save(order)`, `order.deliveryNote` is still the old note while `acceptedNote` holds
+  the new one; the SQL log shows no `update`.
+- **Fix:** set the note on the order (and return `OrderView.of(order)`).
+
+### stock-after-quantity-change: one more unit, three units gone
+
+- **Symptom:** ORD-1002 from 2 to 3: SKU-208 stock 10 → 7 instead of 9.
+- **Root cause:** `StockService.adjustForQuantityChange` subtracts the new quantity; the old quantity was already taken
+  out of stock when the order was placed, so only the difference should change it.
+- **Debugger evidence:** in `adjustForQuantityChange`, `oldQuantity` 2, `newQuantity` 3, `item.available` 10 → 7.
+- **Fix:** `available - (newQuantity - oldQuantity)`.
+
+### order-confirmation-fails: confirming an order fails, and nothing is saved
+
+- **Symptom:** HTTP 500 for ORD-1003, `confirmed` stays false; the log says it was confirmed without an audit entry.
+- **Root cause:** `AuditService` is `@Transactional` (REQUIRED), so it joins the confirmation's transaction. Its
+  `AuditUnavailableException` passes through its transactional proxy, which marks the shared transaction
+  rollback-only. `OrderAdminService.confirm` catches the exception, but at its commit Spring finds the transaction
+  rollback-only and throws `UnexpectedRollbackException`.
+- **Debugger evidence:** after the catch, `TransactionAspectSupport.currentTransactionStatus().isRollbackOnly()` is
+  true; an exception breakpoint on `UnexpectedRollbackException` stops at the commit.
+- **Fix:** `AuditService` runs in its own transaction (`Propagation.REQUIRES_NEW`).
 

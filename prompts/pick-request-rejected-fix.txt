@@ -1,0 +1,4 @@
+When our customer service team sends a pick request to the warehouse for product code SKU-208, the
+Back Office answers HTTP 400, Unknown product code. SKU-208 is a valid code: it's the Mechanical
+Keyboard. Can you debug this with the IntelliJ IDEA debugger and show me why a valid product code is
+rejected? Then fix it and show me that it works.

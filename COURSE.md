@@ -42,7 +42,7 @@ Each scenario has a page in `lessons/` (what you see, and the prompts), a debugg
 
 ## Spare scenarios
 
-Not shown in a lesson; for practice, or as exercises.
+Not shown in a lesson; for practice, or as exercises. The Back Office ones run in the `backoffice` module (port 8082).
 
 | Scenario | Technique it practises | After lesson |
 |---|---|---|
@@ -51,3 +51,13 @@ Not shown in a lesson; for practice, or as exercises.
 | [loyalty-points-batch](lessons/loyalty-points-batch.md) | Conditional breakpoints in a batch | 5 |
 | [flash-sale](lessons/flash-sale.md) | Two threads at the same breakpoint | 6 |
 | [handling-fee-batch](lessons/handling-fee-batch.md) | Watching values change through a loop | 5 |
+| [member-price](lessons/member-price.md) | Same family as lesson 1 | 1 |
+| [supplier-stock](lessons/supplier-stock.md) | Watching a value from an outside system | 5 |
+| [coupon-rejected](lessons/coupon-rejected.md) | Evaluating expressions at a breakpoint | 5 |
+| [free-shipping-charged](lessons/free-shipping-charged.md) | Following a value through several services | 2 |
+| [pick-request-rejected](lessons/pick-request-rejected.md) | Stepping through a request | 2 |
+| [warehouse-out-of-stock](lessons/warehouse-out-of-stock.md) | Exception breakpoints | 10 |
+| [membership-tier](lessons/membership-tier.md) | Configuration values at run time | 5 |
+| [delivery-note-not-saved](lessons/delivery-note-not-saved.md) | Spring Data and JPA | 12 |
+| [stock-after-quantity-change](lessons/stock-after-quantity-change.md) | Watching a value change | 2 |
+| [order-confirmation-fails](lessons/order-confirmation-fails.md) | Spring transactions | 11 |
