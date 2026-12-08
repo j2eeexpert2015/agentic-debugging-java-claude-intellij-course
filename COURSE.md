@@ -17,7 +17,7 @@ Each scenario has a page in `lessons/` (what you see, and the prompts), a debugg
 | 4 | Why Does My JUnit Test Pass Alone but Fail in the Suite? Let AI Investigate | [loyalty-test](lessons/loyalty-test.md) |
 | 5 | Conditional Breakpoints with AI: One Wrong Discount Among 1,000 Customers | [discount-batch](lessons/discount-batch.md) |
 | 6 | Debugging a Java Race Condition: Duplicate Orders After a Retry | [duplicate-orders](lessons/duplicate-orders.md) |
-| 7 | Debugging an Application You've Never Seen: Spring Petclinic with AI | [petclinic-visit-date](lessons/petclinic-visit-date.md) |
+| 7 | Debugging an Application You've Never Seen: Spring Petclinic with AI | [petclinic-visit-date](lessons/petclinic-visit-date.md), in the repository spring-petclinic-agentic-debugging-by-claude |
 | 8 | From Failing Playwright Test to Verified Bug Fix with Claude Code | [missing-order-playwright](lessons/missing-order.md) |
 | 9 | From Failing Selenium Test to Verified Bug Fix with Claude Code | [regional-price-selenium](lessons/regional-price-selenium.md) |
 
