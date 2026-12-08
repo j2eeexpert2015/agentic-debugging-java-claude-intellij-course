@@ -54,13 +54,23 @@ Scenario: [regional-price](lessons/regional-price.md)
 **Debug** (`prompts/regional-price-debug.txt`):
 
 ```text
-In ShopFlow, prices depend on where the order is delivered: West adds 5%. When I look at the catalog for East and then switch to West, the Wireless Headphones still show the East price of 2,999 rupees instead of 3,149 rupees. If I look at West first, East then shows the West price. Can you debug this with the IntelliJ IDEA debugger and show me why one region shows another region's prices? Don't change any code.
+In ShopFlow, prices depend on where the order is delivered: West adds 5%.
+When I look at the catalog for East and then switch to West, the Wireless
+Headphones still show the East price of 2,999 rupees instead of 3,149
+rupees. If I look at West first, East then shows the West price. Can you
+debug this with the IntelliJ IDEA debugger and show me why one region shows
+another region's prices? Don't change any code.
 ```
 
 **Fix** (`prompts/regional-price-fix.txt`):
 
 ```text
-In ShopFlow, prices depend on where the order is delivered: West adds 5%. When I look at the catalog for East and then switch to West, the Wireless Headphones still show the East price of 2,999 rupees instead of 3,149 rupees. If I look at West first, East then shows the West price. Can you debug this with the IntelliJ IDEA debugger and show me why one region shows another region's prices? Then fix it and show me that it works.
+In ShopFlow, prices depend on where the order is delivered: West adds 5%.
+When I look at the catalog for East and then switch to West, the Wireless
+Headphones still show the East price of 2,999 rupees instead of 3,149
+rupees. If I look at West first, East then shows the West price. Can you
+debug this with the IntelliJ IDEA debugger and show me why one region shows
+another region's prices? Then fix it and show me that it works.
 ```
 
 #### Lesson 2: Claude Code Debugs and Fixes a Spring Boot Bug in IntelliJ IDEA
@@ -70,13 +80,21 @@ Scenario: [failed-order](lessons/failed-order.md)
 **Debug** (`prompts/failed-order-debug.txt`):
 
 ```text
-Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in ShopFlow. Checkout failed because the headphones are out of stock, but the order still shows in his My Orders as Placed, and the backpack's stock went down. Can you debug this with the IntelliJ IDEA debugger and show me what is happening? Don't change any code.
+Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in
+ShopFlow. Checkout failed because the headphones are out of stock, but the
+order still shows in his My Orders as Placed, and the backpack's stock went
+down. Can you debug this with the IntelliJ IDEA debugger and show me what is
+happening? Don't change any code.
 ```
 
 **Fix** (`prompts/failed-order-fix.txt`):
 
 ```text
-Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in ShopFlow. Checkout failed because the headphones are out of stock, but the order still shows in his My Orders as Placed, and the backpack's stock went down. Can you debug this with the IntelliJ IDEA debugger and show me what is happening? Then fix it and show me that it works.
+Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in
+ShopFlow. Checkout failed because the headphones are out of stock, but the
+order still shows in his My Orders as Placed, and the backpack's stock went
+down. Can you debug this with the IntelliJ IDEA debugger and show me what is
+happening? Then fix it and show me that it works.
 ```
 
 #### Lesson 3: The AI Says "Fixed". Did It Really Check? See Every Step with Agent Debug Recorder
@@ -86,13 +104,21 @@ Scenario: [failed-order](lessons/failed-order.md)
 **Debug** (`prompts/failed-order-debug.txt`):
 
 ```text
-Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in ShopFlow. Checkout failed because the headphones are out of stock, but the order still shows in his My Orders as Placed, and the backpack's stock went down. Can you debug this with the IntelliJ IDEA debugger and show me what is happening? Don't change any code.
+Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in
+ShopFlow. Checkout failed because the headphones are out of stock, but the
+order still shows in his My Orders as Placed, and the backpack's stock went
+down. Can you debug this with the IntelliJ IDEA debugger and show me what is
+happening? Don't change any code.
 ```
 
 **Fix** (`prompts/failed-order-fix.txt`):
 
 ```text
-Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in ShopFlow. Checkout failed because the headphones are out of stock, but the order still shows in his My Orders as Placed, and the backpack's stock went down. Can you debug this with the IntelliJ IDEA debugger and show me what is happening? Then fix it and show me that it works.
+Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in
+ShopFlow. Checkout failed because the headphones are out of stock, but the
+order still shows in his My Orders as Placed, and the backpack's stock went
+down. Can you debug this with the IntelliJ IDEA debugger and show me what is
+happening? Then fix it and show me that it works.
 ```
 
 #### Lesson 4: Why Does My JUnit Test Pass Alone but Fail in the Suite? Let AI Investigate
@@ -102,13 +128,24 @@ Scenario: [loyalty-test](lessons/loyalty-test.md)
 **Debug** (`prompts/loyalty-test-debug.txt`):
 
 ```text
-In ShopFlow, LoyaltyPointsCalculatorTest passes when I run it on its own, but when I run all the ShopFlow tests together, earnsOnePointPerFullHundredRupees fails: expected 72 but was 144. Nothing in the test changed. Can you debug this with the IntelliJ IDEA debugger and show me why the same test gives a different result in the full run? Don't change any code.
+In ShopFlow, LoyaltyPointsCalculatorTest passes when I run it on its own,
+but when I run all the ShopFlow tests together,
+earnsOnePointPerFullHundredRupees fails: expected 72 but was 144. Nothing in
+the test changed. Can you debug this with the IntelliJ IDEA debugger and
+show me why the same test gives a different result in the full run? Don't
+change any code.
 ```
 
 **Fix** (`prompts/loyalty-test-fix.txt`):
 
 ```text
-In ShopFlow, LoyaltyPointsCalculatorTest passes when I run it on its own, but when I run all the ShopFlow tests together, earnsOnePointPerFullHundredRupees fails: expected 72 but was 144. Nothing in the test changed. Can you debug this with the IntelliJ IDEA debugger and show me why the same test gives a different result in the full run? Then fix it so the full run passes without weakening any test, and show me that it works.
+In ShopFlow, LoyaltyPointsCalculatorTest passes when I run it on its own,
+but when I run all the ShopFlow tests together,
+earnsOnePointPerFullHundredRupees fails: expected 72 but was 144. Nothing in
+the test changed. Can you debug this with the IntelliJ IDEA debugger and
+show me why the same test gives a different result in the full run? Then fix
+it so the full run passes without weakening any test, and show me that it
+works.
 ```
 
 #### Lesson 5: Conditional Breakpoints with AI: One Wrong Discount Among 1,000 Customers
@@ -118,13 +155,22 @@ Scenario: [discount-batch](lessons/discount-batch.md)
 **Debug** (`prompts/discount-batch-debug.txt`):
 
 ```text
-Our year-end discount batch gives customer CUST-0427 a 2% discount. She is a Gold customer with 7 years, so she should get 17% (Gold is 15%, plus 2% after 5 years), and CUST-0900, also Gold, does get 17%. The batch processes 1,000 customers. Can you debug it with the IntelliJ IDEA debugger and show me why CUST-0427 gets the wrong discount? Don't change any code or data.
+Our year-end discount batch gives customer CUST-0427 a 2% discount. She is a
+Gold customer with 7 years, so she should get 17% (Gold is 15%, plus 2%
+after 5 years), and CUST-0900, also Gold, does get 17%. The batch processes
+1,000 customers. Can you debug it with the IntelliJ IDEA debugger and show
+me why CUST-0427 gets the wrong discount? Don't change any code or data.
 ```
 
 **Fix** (`prompts/discount-batch-fix.txt`):
 
 ```text
-Our year-end discount batch gives customer CUST-0427 a 2% discount. She is a Gold customer with 7 years, so she should get 17% (Gold is 15%, plus 2% after 5 years), and CUST-0900, also Gold, does get 17%. The batch processes 1,000 customers. Can you debug it with the IntelliJ IDEA debugger and show me why CUST-0427 gets the wrong discount? Then fix it in the code, not in the data file, and show me that it works.
+Our year-end discount batch gives customer CUST-0427 a 2% discount. She is a
+Gold customer with 7 years, so she should get 17% (Gold is 15%, plus 2%
+after 5 years), and CUST-0900, also Gold, does get 17%. The batch processes
+1,000 customers. Can you debug it with the IntelliJ IDEA debugger and show
+me why CUST-0427 gets the wrong discount? Then fix it in the code, not in
+the data file, and show me that it works.
 ```
 
 #### Lesson 6: Debugging a Java Race Condition: Duplicate Orders After a Retry
@@ -134,13 +180,25 @@ Scenario: [duplicate-orders](lessons/duplicate-orders.md)
 **Debug** (`prompts/duplicate-orders-debug.txt`):
 
 ```text
-In ShopFlow, large checkouts sometimes create the same order twice. Ravi Kumar ordered 4 Smart Watches; the shop said it was taking longer than usual and retried, and now the order is in his My Orders twice and the watch stock went down by 8 instead of 4. Our checkout sends an Idempotency-Key header and the retry uses the same key, so the second attempt should get back the first order. Can you debug this with the IntelliJ IDEA debugger and show me why the retry creates another order? Don't change any code.
+In ShopFlow, large checkouts sometimes create the same order twice. Ravi
+Kumar ordered 4 Smart Watches; the shop said it was taking longer than usual
+and retried, and now the order is in his My Orders twice and the watch stock
+went down by 8 instead of 4. Our checkout sends an Idempotency-Key header
+and the retry uses the same key, so the second attempt should get back the
+first order. Can you debug this with the IntelliJ IDEA debugger and show me
+why the retry creates another order? Don't change any code.
 ```
 
 **Fix** (`prompts/duplicate-orders-fix.txt`):
 
 ```text
-In ShopFlow, large checkouts sometimes create the same order twice. Ravi Kumar ordered 4 Smart Watches; the shop said it was taking longer than usual and retried, and now the order is in his My Orders twice and the watch stock went down by 8 instead of 4. Our checkout sends an Idempotency-Key header and the retry uses the same key, so the second attempt should get back the first order. Can you debug this with the IntelliJ IDEA debugger and show me why the retry creates another order? Then fix it and show me that it works.
+In ShopFlow, large checkouts sometimes create the same order twice. Ravi
+Kumar ordered 4 Smart Watches; the shop said it was taking longer than usual
+and retried, and now the order is in his My Orders twice and the watch stock
+went down by 8 instead of 4. Our checkout sends an Idempotency-Key header
+and the retry uses the same key, so the second attempt should get back the
+first order. Can you debug this with the IntelliJ IDEA debugger and show me
+why the retry creates another order? Then fix it and show me that it works.
 ```
 
 #### Lesson 7: Debugging an Application You've Never Seen: Spring Petclinic with AI
@@ -150,13 +208,22 @@ Scenario: [petclinic-visit-date](lessons/petclinic-visit-date.md) in the reposit
 **Debug** (`prompts/petclinic-visit-date-debug.txt`):
 
 ```text
-This is the Spring Petclinic application, which I don't know well. When I book a visit for George Franklin's pet Leo for tomorrow, the booking succeeds, but the owner page then lists the visit with today's date, one day earlier. Can you debug this with the IntelliJ IDEA debugger and show me where the date changes? Don't change any code.
+This is the Spring Petclinic application, which I don't know well. When I
+book a visit for George Franklin's pet Leo for tomorrow, the booking
+succeeds, but the owner page then lists the visit with today's date, one day
+earlier. Can you debug this with the IntelliJ IDEA debugger and show me
+where the date changes? Don't change any code.
 ```
 
 **Fix** (`prompts/petclinic-visit-date-fix.txt`):
 
 ```text
-This is the Spring Petclinic application, which I don't know well. When I book a visit for George Franklin's pet Leo for tomorrow, the booking succeeds, but the owner page then lists the visit with today's date, one day earlier. Can you debug this with the IntelliJ IDEA debugger and show me where the date changes? Then fix it and show me that a visit booked for tomorrow is listed with tomorrow's date.
+This is the Spring Petclinic application, which I don't know well. When I
+book a visit for George Franklin's pet Leo for tomorrow, the booking
+succeeds, but the owner page then lists the visit with today's date, one day
+earlier. Can you debug this with the IntelliJ IDEA debugger and show me
+where the date changes? Then fix it and show me that a visit booked for
+tomorrow is listed with tomorrow's date.
 ```
 
 #### Lesson 8: From Failing Playwright Test to Verified Bug Fix with Claude Code
@@ -166,13 +233,24 @@ Scenario: [missing-order-playwright](lessons/missing-order.md)
 **Debug** (`prompts/missing-order-playwright-debug.txt`):
 
 ```text
-In our browser tests, FunctionalPlaywrightTest.cartOrderAppearsInMyOrdersForAsha fails: Asha places an order, the shop says it was placed, but the order is missing from her My Orders. The same test for Ravi passes. Can you debug this with the IntelliJ IDEA debugger and show me why it fails for Asha but not for Ravi? Don't change any code.
+In our browser tests,
+FunctionalPlaywrightTest.cartOrderAppearsInMyOrdersForAsha fails: Asha
+places an order, the shop says it was placed, but the order is missing from
+her My Orders. The same test for Ravi passes. Can you debug this with the
+IntelliJ IDEA debugger and show me why it fails for Asha but not for Ravi?
+Don't change any code.
 ```
 
 **Fix** (`prompts/missing-order-playwright-fix.txt`):
 
 ```text
-In our browser tests, FunctionalPlaywrightTest.cartOrderAppearsInMyOrdersForAsha fails: Asha places an order, the shop says it was placed, but the order is missing from her My Orders. The same test for Ravi passes. Can you debug this with the IntelliJ IDEA debugger and show me why it fails for Asha but not for Ravi? Then fix it in ShopFlow without changing the test, and show me that both tests pass afterwards.
+In our browser tests,
+FunctionalPlaywrightTest.cartOrderAppearsInMyOrdersForAsha fails: Asha
+places an order, the shop says it was placed, but the order is missing from
+her My Orders. The same test for Ravi passes. Can you debug this with the
+IntelliJ IDEA debugger and show me why it fails for Asha but not for Ravi?
+Then fix it in ShopFlow without changing the test, and show me that both
+tests pass afterwards.
 ```
 
 #### Lesson 9: From Failing Selenium Test to Verified Bug Fix with Claude Code
@@ -182,13 +260,24 @@ Scenario: [regional-price-selenium](lessons/regional-price-selenium.md)
 **Debug** (`prompts/regional-price-selenium-debug.txt`):
 
 ```text
-In our Selenium browser tests, FunctionalSeleniumTest.westShowsWestPricesAfterEast fails: after the catalog is shown for East, West shows the Wireless Headphones at the East price of 2,999 rupees instead of 3,149 rupees. Can you debug this with the IntelliJ IDEA debugger and show me why West shows the East price? Don't change any code.
+In our Selenium browser tests,
+FunctionalSeleniumTest.westShowsWestPricesAfterEast fails: after the catalog
+is shown for East, West shows the Wireless Headphones at the East price of
+2,999 rupees instead of 3,149 rupees. Can you debug this with the IntelliJ
+IDEA debugger and show me why West shows the East price? Don't change any
+code.
 ```
 
 **Fix** (`prompts/regional-price-selenium-fix.txt`):
 
 ```text
-In our Selenium browser tests, FunctionalSeleniumTest.westShowsWestPricesAfterEast fails: after the catalog is shown for East, West shows the Wireless Headphones at the East price of 2,999 rupees instead of 3,149 rupees. Can you debug this with the IntelliJ IDEA debugger and show me why West shows the East price? Then fix it in ShopFlow without changing the test, and show me that the test passes afterwards.
+In our Selenium browser tests,
+FunctionalSeleniumTest.westShowsWestPricesAfterEast fails: after the catalog
+is shown for East, West shows the Wireless Headphones at the East price of
+2,999 rupees instead of 3,149 rupees. Can you debug this with the IntelliJ
+IDEA debugger and show me why West shows the East price? Then fix it in
+ShopFlow without changing the test, and show me that the test passes
+afterwards.
 ```
 
 ### Part 2: Advanced debugging scenarios
@@ -200,13 +289,23 @@ Scenario: [transaction-import](lessons/transaction-import.md)
 **Debug** (`prompts/transaction-import-debug.txt`):
 
 ```text
-Our daily transaction import in the Debugging Lab reports: read 200, imported 199, rejected 0. One transaction is missing from the ledger, but it wasn't rejected and there is no error anywhere. Can you debug it with the IntelliJ IDEA debugger and find out which transaction goes missing and why? Don't change any code or data.
+Our daily transaction import in the Debugging Lab reports: read 200,
+imported 199, rejected 0. One transaction is missing from the ledger, but it
+wasn't rejected and there is no error anywhere. Can you debug it with the
+IntelliJ IDEA debugger and find out which transaction goes missing and why?
+Don't change any code or data.
 ```
 
 **Fix** (`prompts/transaction-import-fix.txt`):
 
 ```text
-Our daily transaction import in the Debugging Lab reports: read 200, imported 199, rejected 0. One transaction is missing from the ledger, but it wasn't rejected and there is no error anywhere. Can you debug it with the IntelliJ IDEA debugger and find out which transaction goes missing and why? A transaction that can't be imported should be rejected and reported, not lost. Then fix it in the code, not in the data file, and show me that it works.
+Our daily transaction import in the Debugging Lab reports: read 200,
+imported 199, rejected 0. One transaction is missing from the ledger, but it
+wasn't rejected and there is no error anywhere. Can you debug it with the
+IntelliJ IDEA debugger and find out which transaction goes missing and why?
+A transaction that can't be imported should be rejected and reported, not
+lost. Then fix it in the code, not in the data file, and show me that it
+works.
 ```
 
 #### Lesson 11: Order Confirmed, Then Rolled Back: Debugging Spring Transaction Events
@@ -216,13 +315,21 @@ Scenario: [confirmation-email](lessons/confirmation-email.md)
 **Debug** (`prompts/confirmation-email-debug.txt`):
 
 ```text
-In ShopFlow, Ravi Kumar tried Buy now on a Smart Watch. His card was declined, so no order was created, which is right, but he still got an email saying his order is confirmed. Can you debug this with the IntelliJ IDEA debugger and show me why a confirmation email goes out for an order that was never placed? Don't change any code.
+In ShopFlow, Ravi Kumar tried Buy now on a Smart Watch. His card was
+declined, so no order was created, which is right, but he still got an email
+saying his order is confirmed. Can you debug this with the IntelliJ IDEA
+debugger and show me why a confirmation email goes out for an order that was
+never placed? Don't change any code.
 ```
 
 **Fix** (`prompts/confirmation-email-fix.txt`):
 
 ```text
-In ShopFlow, Ravi Kumar tried Buy now on a Smart Watch. His card was declined, so no order was created, which is right, but he still got an email saying his order is confirmed. Can you debug this with the IntelliJ IDEA debugger and show me why a confirmation email goes out for an order that was never placed? Then fix it and show me that it works.
+In ShopFlow, Ravi Kumar tried Buy now on a Smart Watch. His card was
+declined, so no order was created, which is right, but he still got an email
+saying his order is confirmed. Can you debug this with the IntelliJ IDEA
+debugger and show me why a confirmation email goes out for an order that was
+never placed? Then fix it and show me that it works.
 ```
 
 #### Lesson 12: Debugging Hibernate Lazy Loading and N+1 Query Problems with AI
@@ -232,25 +339,42 @@ Scenario: [invoice](lessons/invoice.md), [order-history-queries](lessons/order-h
 **Debug** (`prompts/invoice-debug.txt`):
 
 ```text
-In ShopFlow, My Orders shows every order correctly, but when Ravi Kumar clicks Invoice on any of his orders, he gets an error page with status 500. Can you debug this with the IntelliJ IDEA debugger and show me why the invoice fails while the order list works? Don't change any code.
+In ShopFlow, My Orders shows every order correctly, but when Ravi Kumar
+clicks Invoice on any of his orders, he gets an error page with status 500.
+Can you debug this with the IntelliJ IDEA debugger and show me why the
+invoice fails while the order list works? Don't change any code.
 ```
 
 **Fix** (`prompts/invoice-fix.txt`):
 
 ```text
-In ShopFlow, My Orders shows every order correctly, but when Ravi Kumar clicks Invoice on any of his orders, he gets an error page with status 500. Can you debug this with the IntelliJ IDEA debugger and show me why the invoice fails while the order list works? Then fix it and show me that it works.
+In ShopFlow, My Orders shows every order correctly, but when Ravi Kumar
+clicks Invoice on any of his orders, he gets an error page with status 500.
+Can you debug this with the IntelliJ IDEA debugger and show me why the
+invoice fails while the order list works? Then fix it and show me that it
+works.
 ```
 
 **Debug** (`prompts/order-history-queries-debug.txt`):
 
 ```text
-In ShopFlow, My Orders shows the right data, but for Asha Verma, who has 40 orders, loading the page runs far more SQL queries than it should, and the number grows with the number of orders. For Ravi Kumar, with one order, it needs only a few. Can you debug this with the IntelliJ IDEA debugger and show me where the extra queries come from? Don't change any code.
+In ShopFlow, My Orders shows the right data, but for Asha Verma, who has 40
+orders, loading the page runs far more SQL queries than it should, and the
+number grows with the number of orders. For Ravi Kumar, with one order, it
+needs only a few. Can you debug this with the IntelliJ IDEA debugger and
+show me where the extra queries come from? Don't change any code.
 ```
 
 **Fix** (`prompts/order-history-queries-fix.txt`):
 
 ```text
-In ShopFlow, My Orders shows the right data, but for Asha Verma, who has 40 orders, loading the page runs far more SQL queries than it should, and the number grows with the number of orders. For Ravi Kumar, with one order, it needs only a few. Can you debug this with the IntelliJ IDEA debugger and show me where the extra queries come from? Then fix it so the number of queries no longer grows with the number of orders, and show me that it works.
+In ShopFlow, My Orders shows the right data, but for Asha Verma, who has 40
+orders, loading the page runs far more SQL queries than it should, and the
+number grows with the number of orders. For Ravi Kumar, with one order, it
+needs only a few. Can you debug this with the IntelliJ IDEA debugger and
+show me where the extra queries come from? Then fix it so the number of
+queries no longer grows with the number of orders, and show me that it
+works.
 ```
 
 #### Lesson 13: Reduce Claude Code Context Usage: IntelliJ MCP Direct Mode vs Router Mode
@@ -266,13 +390,21 @@ Scenario: [failed-order](lessons/failed-order.md) (debug and fix prompts side by
 **Debug** (`prompts/failed-order-debug.txt`):
 
 ```text
-Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in ShopFlow. Checkout failed because the headphones are out of stock, but the order still shows in his My Orders as Placed, and the backpack's stock went down. Can you debug this with the IntelliJ IDEA debugger and show me what is happening? Don't change any code.
+Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in
+ShopFlow. Checkout failed because the headphones are out of stock, but the
+order still shows in his My Orders as Placed, and the backpack's stock went
+down. Can you debug this with the IntelliJ IDEA debugger and show me what is
+happening? Don't change any code.
 ```
 
 **Fix** (`prompts/failed-order-fix.txt`):
 
 ```text
-Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in ShopFlow. Checkout failed because the headphones are out of stock, but the order still shows in his My Orders as Placed, and the backpack's stock went down. Can you debug this with the IntelliJ IDEA debugger and show me what is happening? Then fix it and show me that it works.
+Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in
+ShopFlow. Checkout failed because the headphones are out of stock, but the
+order still shows in his My Orders as Placed, and the backpack's stock went
+down. Can you debug this with the IntelliJ IDEA debugger and show me what is
+happening? Then fix it and show me that it works.
 ```
 
 #### Lesson 15: Improve AI Debugging with Custom Claude Code Skills
@@ -290,13 +422,23 @@ Scenario: [regional-price](lessons/regional-price.md) (guided and autonomous pro
 **Debug** (`prompts/regional-price-debug.txt`):
 
 ```text
-In ShopFlow, prices depend on where the order is delivered: West adds 5%. When I look at the catalog for East and then switch to West, the Wireless Headphones still show the East price of 2,999 rupees instead of 3,149 rupees. If I look at West first, East then shows the West price. Can you debug this with the IntelliJ IDEA debugger and show me why one region shows another region's prices? Don't change any code.
+In ShopFlow, prices depend on where the order is delivered: West adds 5%.
+When I look at the catalog for East and then switch to West, the Wireless
+Headphones still show the East price of 2,999 rupees instead of 3,149
+rupees. If I look at West first, East then shows the West price. Can you
+debug this with the IntelliJ IDEA debugger and show me why one region shows
+another region's prices? Don't change any code.
 ```
 
 **Fix** (`prompts/regional-price-fix.txt`):
 
 ```text
-In ShopFlow, prices depend on where the order is delivered: West adds 5%. When I look at the catalog for East and then switch to West, the Wireless Headphones still show the East price of 2,999 rupees instead of 3,149 rupees. If I look at West first, East then shows the West price. Can you debug this with the IntelliJ IDEA debugger and show me why one region shows another region's prices? Then fix it and show me that it works.
+In ShopFlow, prices depend on where the order is delivered: West adds 5%.
+When I look at the catalog for East and then switch to West, the Wireless
+Headphones still show the East price of 2,999 rupees instead of 3,149
+rupees. If I look at West first, East then shows the West price. Can you
+debug this with the IntelliJ IDEA debugger and show me why one region shows
+another region's prices? Then fix it and show me that it works.
 ```
 
 #### Lesson 18: Agentic Debugging Best Practices: Accuracy, Token Usage and Human Control
@@ -312,13 +454,24 @@ Scenario: [missing-order-selenium](lessons/missing-order.md). Practises: The mis
 **Debug** (`prompts/missing-order-selenium-debug.txt`):
 
 ```text
-In our Selenium browser tests, FunctionalSeleniumTest.cartOrderAppearsInMyOrdersForAsha fails: Asha places an order, the shop says it was placed, but the order is missing from her My Orders. The same test for Ravi passes. Can you debug this with the IntelliJ IDEA debugger and show me why it fails for Asha but not for Ravi? Don't change any code.
+In our Selenium browser tests,
+FunctionalSeleniumTest.cartOrderAppearsInMyOrdersForAsha fails: Asha places
+an order, the shop says it was placed, but the order is missing from her My
+Orders. The same test for Ravi passes. Can you debug this with the IntelliJ
+IDEA debugger and show me why it fails for Asha but not for Ravi? Don't
+change any code.
 ```
 
 **Fix** (`prompts/missing-order-selenium-fix.txt`):
 
 ```text
-In our Selenium browser tests, FunctionalSeleniumTest.cartOrderAppearsInMyOrdersForAsha fails: Asha places an order, the shop says it was placed, but the order is missing from her My Orders. The same test for Ravi passes. Can you debug this with the IntelliJ IDEA debugger and show me why it fails for Asha but not for Ravi? Then fix it in ShopFlow without changing the test, and show me that both tests pass afterwards.
+In our Selenium browser tests,
+FunctionalSeleniumTest.cartOrderAppearsInMyOrdersForAsha fails: Asha places
+an order, the shop says it was placed, but the order is missing from her My
+Orders. The same test for Ravi passes. Can you debug this with the IntelliJ
+IDEA debugger and show me why it fails for Asha but not for Ravi? Then fix
+it in ShopFlow without changing the test, and show me that both tests pass
+afterwards.
 ```
 
 #### price-test-suite
@@ -328,13 +481,22 @@ Scenario: [price-test-suite](lessons/price-test-suite.md). Practises: A test tha
 **Debug** (`prompts/price-test-suite-debug.txt`):
 
 ```text
-In the debugging-lab module, PriceCalculatorTest passes when I run it on its own, but when I run all the Debugging Lab tests, customersPayTheListPrice fails: expected 1200.00 but was 960.00. Nothing in the test changed. Can you debug this with the IntelliJ IDEA debugger and show me why the same test gives a different result in the full run? Don't change any code.
+In the debugging-lab module, PriceCalculatorTest passes when I run it on its
+own, but when I run all the Debugging Lab tests, customersPayTheListPrice
+fails: expected 1200.00 but was 960.00. Nothing in the test changed. Can you
+debug this with the IntelliJ IDEA debugger and show me why the same test
+gives a different result in the full run? Don't change any code.
 ```
 
 **Fix** (`prompts/price-test-suite-fix.txt`):
 
 ```text
-In the debugging-lab module, PriceCalculatorTest passes when I run it on its own, but when I run all the Debugging Lab tests, customersPayTheListPrice fails: expected 1200.00 but was 960.00. Nothing in the test changed. Can you debug this with the IntelliJ IDEA debugger and show me why the same test gives a different result in the full run? Then fix it so the full run passes without weakening any test, and show me that it works.
+In the debugging-lab module, PriceCalculatorTest passes when I run it on its
+own, but when I run all the Debugging Lab tests, customersPayTheListPrice
+fails: expected 1200.00 but was 960.00. Nothing in the test changed. Can you
+debug this with the IntelliJ IDEA debugger and show me why the same test
+gives a different result in the full run? Then fix it so the full run passes
+without weakening any test, and show me that it works.
 ```
 
 #### loyalty-points-batch
@@ -344,13 +506,23 @@ Scenario: [loyalty-points-batch](lessons/loyalty-points-batch.md). Practises: Co
 **Debug** (`prompts/loyalty-points-batch-debug.txt`):
 
 ```text
-Our month-end loyalty points batch gives member 128, Priya Kulkarni, 0 points. She bought for 4,530 rupees this month, so she should get 45 points (one point per full 100 rupees), but the batch says it found no purchases for her. Member 127 gets the right points. Can you debug it with the IntelliJ IDEA debugger and show me why member 128 gets nothing? Don't change any code or data.
+Our month-end loyalty points batch gives member 128, Priya Kulkarni, 0
+points. She bought for 4,530 rupees this month, so she should get 45 points
+(one point per full 100 rupees), but the batch says it found no purchases
+for her. Member 127 gets the right points. Can you debug it with the
+IntelliJ IDEA debugger and show me why member 128 gets nothing? Don't change
+any code or data.
 ```
 
 **Fix** (`prompts/loyalty-points-batch-fix.txt`):
 
 ```text
-Our month-end loyalty points batch gives member 128, Priya Kulkarni, 0 points. She bought for 4,530 rupees this month, so she should get 45 points (one point per full 100 rupees), but the batch says it found no purchases for her. Member 127 gets the right points. Can you debug it with the IntelliJ IDEA debugger and show me why member 128 gets nothing? Then fix it in the code, not in the data files, and show me that it works.
+Our month-end loyalty points batch gives member 128, Priya Kulkarni, 0
+points. She bought for 4,530 rupees this month, so she should get 45 points
+(one point per full 100 rupees), but the batch says it found no purchases
+for her. Member 127 gets the right points. Can you debug it with the
+IntelliJ IDEA debugger and show me why member 128 gets nothing? Then fix it
+in the code, not in the data files, and show me that it works.
 ```
 
 #### flash-sale
@@ -360,13 +532,21 @@ Scenario: [flash-sale](lessons/flash-sale.md). Practises: Two threads at the sam
 **Debug** (`prompts/flash-sale-debug.txt`):
 
 ```text
-In our flash sale program, one Smart Watch is on sale and two buyers click Buy at the same moment. Both get a confirmation and the stock ends at -1, but only one of them should get the watch. Can you debug it with the IntelliJ IDEA debugger and show me how both buyers get the last unit? Don't change any code.
+In our flash sale program, one Smart Watch is on sale and two buyers click
+Buy at the same moment. Both get a confirmation and the stock ends at -1,
+but only one of them should get the watch. Can you debug it with the
+IntelliJ IDEA debugger and show me how both buyers get the last unit? Don't
+change any code.
 ```
 
 **Fix** (`prompts/flash-sale-fix.txt`):
 
 ```text
-In our flash sale program, one Smart Watch is on sale and two buyers click Buy at the same moment. Both get a confirmation and the stock ends at -1, but only one of them should get the watch. Can you debug it with the IntelliJ IDEA debugger and show me how both buyers get the last unit? Then fix it so only one buyer gets the last unit, and show me that it works.
+In our flash sale program, one Smart Watch is on sale and two buyers click
+Buy at the same moment. Both get a confirmation and the stock ends at -1,
+but only one of them should get the watch. Can you debug it with the
+IntelliJ IDEA debugger and show me how both buyers get the last unit? Then
+fix it so only one buyer gets the last unit, and show me that it works.
 ```
 
 #### handling-fee-batch
@@ -376,13 +556,21 @@ Scenario: [handling-fee-batch](lessons/handling-fee-batch.md). Practises: Watchi
 **Debug** (`prompts/handling-fee-batch-debug.txt`):
 
 ```text
-Our handling fee batch should add 49 rupees to each order of the day, but every order comes out at 3,559 rupees. The first order in the file is 1,299 rupees, so it should be 1,348. Can you debug it with the IntelliJ IDEA debugger and show me why every order ends up with the same amount? Don't change any code or data.
+Our handling fee batch should add 49 rupees to each order of the day, but
+every order comes out at 3,559 rupees. The first order in the file is 1,299
+rupees, so it should be 1,348. Can you debug it with the IntelliJ IDEA
+debugger and show me why every order ends up with the same amount? Don't
+change any code or data.
 ```
 
 **Fix** (`prompts/handling-fee-batch-fix.txt`):
 
 ```text
-Our handling fee batch should add 49 rupees to each order of the day, but every order comes out at 3,559 rupees. The first order in the file is 1,299 rupees, so it should be 1,348. Can you debug it with the IntelliJ IDEA debugger and show me why every order ends up with the same amount? Then fix it in the code, not in the data file, and show me that it works.
+Our handling fee batch should add 49 rupees to each order of the day, but
+every order comes out at 3,559 rupees. The first order in the file is 1,299
+rupees, so it should be 1,348. Can you debug it with the IntelliJ IDEA
+debugger and show me why every order ends up with the same amount? Then fix
+it in the code, not in the data file, and show me that it works.
 ```
 
 #### member-price
@@ -392,13 +580,24 @@ Scenario: [member-price](lessons/member-price.md). Practises: Same family as les
 **Debug** (`prompts/member-price-debug.txt`):
 
 ```text
-In our Back Office, the Wireless Headphones cost 2,999 rupees, and ShopFlow Plus members pay 10% less. After I look up the price for Asha Verma, who is a member, Ravi Kumar, who isn't, also gets the member price of 2,699.10 rupees. If I look up Ravi first, Asha gets the full price. Can you debug this with the IntelliJ IDEA debugger and show me why one customer gets another customer's price? Don't change any code.
+In our Back Office, the Wireless Headphones cost 2,999 rupees, and ShopFlow
+Plus members pay 10% less. After I look up the price for Asha Verma, who is
+a member, Ravi Kumar, who isn't, also gets the member price of 2,699.10
+rupees. If I look up Ravi first, Asha gets the full price. Can you debug
+this with the IntelliJ IDEA debugger and show me why one customer gets
+another customer's price? Don't change any code.
 ```
 
 **Fix** (`prompts/member-price-fix.txt`):
 
 ```text
-In our Back Office, the Wireless Headphones cost 2,999 rupees, and ShopFlow Plus members pay 10% less. After I look up the price for Asha Verma, who is a member, Ravi Kumar, who isn't, also gets the member price of 2,699.10 rupees. If I look up Ravi first, Asha gets the full price. Can you debug this with the IntelliJ IDEA debugger and show me why one customer gets another customer's price? Then fix it so every customer sees the price meant for them, and show me that it works.
+In our Back Office, the Wireless Headphones cost 2,999 rupees, and ShopFlow
+Plus members pay 10% less. After I look up the price for Asha Verma, who is
+a member, Ravi Kumar, who isn't, also gets the member price of 2,699.10
+rupees. If I look up Ravi first, Asha gets the full price. Can you debug
+this with the IntelliJ IDEA debugger and show me why one customer gets
+another customer's price? Then fix it so every customer sees the price meant
+for them, and show me that it works.
 ```
 
 #### supplier-stock
@@ -408,13 +607,20 @@ Scenario: [supplier-stock](lessons/supplier-stock.md). Practises: Watching a val
 **Debug** (`prompts/supplier-stock-debug.txt`):
 
 ```text
-Our Back Office says our supplier can't deliver 5 Smart Watches, because only 1 is available. But the supplier's stock report says 1,200. Can you debug this with the IntelliJ IDEA debugger and show me why the Back Office reads 1 instead of 1,200? Don't change any code or data.
+Our Back Office says our supplier can't deliver 5 Smart Watches, because
+only 1 is available. But the supplier's stock report says 1,200. Can you
+debug this with the IntelliJ IDEA debugger and show me why the Back Office
+reads 1 instead of 1,200? Don't change any code or data.
 ```
 
 **Fix** (`prompts/supplier-stock-fix.txt`):
 
 ```text
-Our Back Office says our supplier can't deliver 5 Smart Watches, because only 1 is available. But the supplier's stock report says 1,200. Can you debug this with the IntelliJ IDEA debugger and show me why the Back Office reads 1 instead of 1,200? Then fix it in the code, not in the supplier's report, and show me that it works.
+Our Back Office says our supplier can't deliver 5 Smart Watches, because
+only 1 is available. But the supplier's stock report says 1,200. Can you
+debug this with the IntelliJ IDEA debugger and show me why the Back Office
+reads 1 instead of 1,200? Then fix it in the code, not in the supplier's
+report, and show me that it works.
 ```
 
 #### coupon-rejected
@@ -424,13 +630,23 @@ Scenario: [coupon-rejected](lessons/coupon-rejected.md). Practises: Evaluating e
 **Debug** (`prompts/coupon-rejected-debug.txt`):
 
 ```text
-In our Back Office, the coupon WELCOME100 gives 100 rupees off orders of 500 rupees or more. A customer with a cart of exactly 500.00 rupees is refused: the message says the order must be at least 500 rupees. With 500.01 it works. Can you debug this with the IntelliJ IDEA debugger and show me why a cart of exactly 500 rupees is refused? Don't change any code or configuration.
+In our Back Office, the coupon WELCOME100 gives 100 rupees off orders of 500
+rupees or more. A customer with a cart of exactly 500.00 rupees is refused:
+the message says the order must be at least 500 rupees. With 500.01 it
+works. Can you debug this with the IntelliJ IDEA debugger and show me why a
+cart of exactly 500 rupees is refused? Don't change any code or
+configuration.
 ```
 
 **Fix** (`prompts/coupon-rejected-fix.txt`):
 
 ```text
-In our Back Office, the coupon WELCOME100 gives 100 rupees off orders of 500 rupees or more. A customer with a cart of exactly 500.00 rupees is refused: the message says the order must be at least 500 rupees. With 500.01 it works. Can you debug this with the IntelliJ IDEA debugger and show me why a cart of exactly 500 rupees is refused? Then fix it and show me that it works.
+In our Back Office, the coupon WELCOME100 gives 100 rupees off orders of 500
+rupees or more. A customer with a cart of exactly 500.00 rupees is refused:
+the message says the order must be at least 500 rupees. With 500.01 it
+works. Can you debug this with the IntelliJ IDEA debugger and show me why a
+cart of exactly 500 rupees is refused? Then fix it and show me that it
+works.
 ```
 
 #### free-shipping-charged
@@ -440,13 +656,22 @@ Scenario: [free-shipping-charged](lessons/free-shipping-charged.md). Practises: 
 **Debug** (`prompts/free-shipping-charged-debug.txt`):
 
 ```text
-Our shop promises free delivery when the goods are worth 500 rupees or more at list price, before any discount. A customer ordered 2 items at 300 rupees with a 20% discount, so the goods are worth 600 rupees, but our Back Office quote charges 50 rupees for delivery. Can you debug this with the IntelliJ IDEA debugger and show me why delivery is charged? Don't change any code.
+Our shop promises free delivery when the goods are worth 500 rupees or more
+at list price, before any discount. A customer ordered 2 items at 300 rupees
+with a 20% discount, so the goods are worth 600 rupees, but our Back Office
+quote charges 50 rupees for delivery. Can you debug this with the IntelliJ
+IDEA debugger and show me why delivery is charged? Don't change any code.
 ```
 
 **Fix** (`prompts/free-shipping-charged-fix.txt`):
 
 ```text
-Our shop promises free delivery when the goods are worth 500 rupees or more at list price, before any discount. A customer ordered 2 items at 300 rupees with a 20% discount, so the goods are worth 600 rupees, but our Back Office quote charges 50 rupees for delivery. Can you debug this with the IntelliJ IDEA debugger and show me why delivery is charged? Then fix it and show me that it works.
+Our shop promises free delivery when the goods are worth 500 rupees or more
+at list price, before any discount. A customer ordered 2 items at 300 rupees
+with a 20% discount, so the goods are worth 600 rupees, but our Back Office
+quote charges 50 rupees for delivery. Can you debug this with the IntelliJ
+IDEA debugger and show me why delivery is charged? Then fix it and show me
+that it works.
 ```
 
 #### pick-request-rejected
@@ -456,13 +681,21 @@ Scenario: [pick-request-rejected](lessons/pick-request-rejected.md). Practises: 
 **Debug** (`prompts/pick-request-rejected-debug.txt`):
 
 ```text
-When our customer service team sends a pick request to the warehouse for product code SKU-208, the Back Office answers HTTP 400, Unknown product code. SKU-208 is a valid code: it's the Mechanical Keyboard. Can you debug this with the IntelliJ IDEA debugger and show me why a valid product code is rejected? Don't change any code.
+When our customer service team sends a pick request to the warehouse for
+product code SKU-208, the Back Office answers HTTP 400, Unknown product
+code. SKU-208 is a valid code: it's the Mechanical Keyboard. Can you debug
+this with the IntelliJ IDEA debugger and show me why a valid product code is
+rejected? Don't change any code.
 ```
 
 **Fix** (`prompts/pick-request-rejected-fix.txt`):
 
 ```text
-When our customer service team sends a pick request to the warehouse for product code SKU-208, the Back Office answers HTTP 400, Unknown product code. SKU-208 is a valid code: it's the Mechanical Keyboard. Can you debug this with the IntelliJ IDEA debugger and show me why a valid product code is rejected? Then fix it and show me that it works.
+When our customer service team sends a pick request to the warehouse for
+product code SKU-208, the Back Office answers HTTP 400, Unknown product
+code. SKU-208 is a valid code: it's the Mechanical Keyboard. Can you debug
+this with the IntelliJ IDEA debugger and show me why a valid product code is
+rejected? Then fix it and show me that it works.
 ```
 
 #### warehouse-out-of-stock
@@ -472,13 +705,21 @@ Scenario: [warehouse-out-of-stock](lessons/warehouse-out-of-stock.md). Practises
 **Debug** (`prompts/warehouse-out-of-stock-debug.txt`):
 
 ```text
-In our Back Office, reserving 5 units of SKU-311 fails with Out of stock, but the warehouse system holds 1,200 units of it. SKU-310 works fine, and there's no error in the log. Can you debug this with the IntelliJ IDEA debugger and show me why SKU-311 is out of stock? Don't change any code or data.
+In our Back Office, reserving 5 units of SKU-311 fails with Out of stock,
+but the warehouse system holds 1,200 units of it. SKU-310 works fine, and
+there's no error in the log. Can you debug this with the IntelliJ IDEA
+debugger and show me why SKU-311 is out of stock? Don't change any code or
+data.
 ```
 
 **Fix** (`prompts/warehouse-out-of-stock-fix.txt`):
 
 ```text
-In our Back Office, reserving 5 units of SKU-311 fails with Out of stock, but the warehouse system holds 1,200 units of it. SKU-310 works fine, and there's no error in the log. Can you debug this with the IntelliJ IDEA debugger and show me why SKU-311 is out of stock? Then fix it so the real stock is used, and show me that it works.
+In our Back Office, reserving 5 units of SKU-311 fails with Out of stock,
+but the warehouse system holds 1,200 units of it. SKU-310 works fine, and
+there's no error in the log. Can you debug this with the IntelliJ IDEA
+debugger and show me why SKU-311 is out of stock? Then fix it so the real
+stock is used, and show me that it works.
 ```
 
 #### membership-tier
@@ -488,13 +729,19 @@ Scenario: [membership-tier](lessons/membership-tier.md). Practises: Configuratio
 **Debug** (`prompts/membership-tier-debug.txt`):
 
 ```text
-In our Back Office, member M-1001 has 1,000 points, which makes them Gold (Bronze from 0, Silver from 500, Gold from 1,000), but the Back Office shows Silver. Can you debug this with the IntelliJ IDEA debugger and show me why M-1001 isn't Gold? Don't change any code or configuration.
+In our Back Office, member M-1001 has 1,000 points, which makes them Gold
+(Bronze from 0, Silver from 500, Gold from 1,000), but the Back Office shows
+Silver. Can you debug this with the IntelliJ IDEA debugger and show me why
+M-1001 isn't Gold? Don't change any code or configuration.
 ```
 
 **Fix** (`prompts/membership-tier-fix.txt`):
 
 ```text
-In our Back Office, member M-1001 has 1,000 points, which makes them Gold (Bronze from 0, Silver from 500, Gold from 1,000), but the Back Office shows Silver. Can you debug this with the IntelliJ IDEA debugger and show me why M-1001 isn't Gold? Then fix it and show me that it works.
+In our Back Office, member M-1001 has 1,000 points, which makes them Gold
+(Bronze from 0, Silver from 500, Gold from 1,000), but the Back Office shows
+Silver. Can you debug this with the IntelliJ IDEA debugger and show me why
+M-1001 isn't Gold? Then fix it and show me that it works.
 ```
 
 #### delivery-note-not-saved
@@ -504,13 +751,21 @@ Scenario: [delivery-note-not-saved](lessons/delivery-note-not-saved.md). Practis
 **Debug** (`prompts/delivery-note-not-saved-debug.txt`):
 
 ```text
-In our Back Office, when I change the delivery note of order ORD-1001 to Ring the bell on arrival, the answer shows the new note, but when I open the order again it still has the old note, Leave with the security desk. Can you debug this with the IntelliJ IDEA debugger and show me why the new note isn't kept? Don't change any code.
+In our Back Office, when I change the delivery note of order ORD-1001 to
+Ring the bell on arrival, the answer shows the new note, but when I open the
+order again it still has the old note, Leave with the security desk. Can you
+debug this with the IntelliJ IDEA debugger and show me why the new note
+isn't kept? Don't change any code.
 ```
 
 **Fix** (`prompts/delivery-note-not-saved-fix.txt`):
 
 ```text
-In our Back Office, when I change the delivery note of order ORD-1001 to Ring the bell on arrival, the answer shows the new note, but when I open the order again it still has the old note, Leave with the security desk. Can you debug this with the IntelliJ IDEA debugger and show me why the new note isn't kept? Then fix it and show me that it works.
+In our Back Office, when I change the delivery note of order ORD-1001 to
+Ring the bell on arrival, the answer shows the new note, but when I open the
+order again it still has the old note, Leave with the security desk. Can you
+debug this with the IntelliJ IDEA debugger and show me why the new note
+isn't kept? Then fix it and show me that it works.
 ```
 
 #### stock-after-quantity-change
@@ -520,13 +775,21 @@ Scenario: [stock-after-quantity-change](lessons/stock-after-quantity-change.md).
 **Debug** (`prompts/stock-after-quantity-change-debug.txt`):
 
 ```text
-In our Back Office, order ORD-1002 has 2 Mechanical Keyboards, and 10 more are in stock. When I change the order to 3, the stock drops to 7 instead of 9: one more keyboard went into the order, but three left the stock. Can you debug this with the IntelliJ IDEA debugger and show me why? Don't change any code.
+In our Back Office, order ORD-1002 has 2 Mechanical Keyboards, and 10 more
+are in stock. When I change the order to 3, the stock drops to 7 instead of
+9: one more keyboard went into the order, but three left the stock. Can you
+debug this with the IntelliJ IDEA debugger and show me why? Don't change any
+code.
 ```
 
 **Fix** (`prompts/stock-after-quantity-change-fix.txt`):
 
 ```text
-In our Back Office, order ORD-1002 has 2 Mechanical Keyboards, and 10 more are in stock. When I change the order to 3, the stock drops to 7 instead of 9: one more keyboard went into the order, but three left the stock. Can you debug this with the IntelliJ IDEA debugger and show me why? Then fix it and show me that it works.
+In our Back Office, order ORD-1002 has 2 Mechanical Keyboards, and 10 more
+are in stock. When I change the order to 3, the stock drops to 7 instead of
+9: one more keyboard went into the order, but three left the stock. Can you
+debug this with the IntelliJ IDEA debugger and show me why? Then fix it and
+show me that it works.
 ```
 
 #### order-confirmation-fails
@@ -536,13 +799,23 @@ Scenario: [order-confirmation-fails](lessons/order-confirmation-fails.md). Pract
 **Debug** (`prompts/order-confirmation-fails-debug.txt`):
 
 ```text
-In our Back Office, confirming order ORD-1003 fails with HTTP 500 and the order stays unconfirmed. The audit service is down, but our code catches that error and logs that the order was confirmed without an audit entry, and that log line is there. Can you debug this with the IntelliJ IDEA debugger and show me why the confirmation still fails? Don't change any code or configuration.
+In our Back Office, confirming order ORD-1003 fails with HTTP 500 and the
+order stays unconfirmed. The audit service is down, but our code catches
+that error and logs that the order was confirmed without an audit entry, and
+that log line is there. Can you debug this with the IntelliJ IDEA debugger
+and show me why the confirmation still fails? Don't change any code or
+configuration.
 ```
 
 **Fix** (`prompts/order-confirmation-fails-fix.txt`):
 
 ```text
-In our Back Office, confirming order ORD-1003 fails with HTTP 500 and the order stays unconfirmed. The audit service is down, but our code catches that error and logs that the order was confirmed without an audit entry, and that log line is there. Can you debug this with the IntelliJ IDEA debugger and show me why the confirmation still fails? Then fix it so the order is confirmed even when the audit service is down, and show me that it works.
+In our Back Office, confirming order ORD-1003 fails with HTTP 500 and the
+order stays unconfirmed. The audit service is down, but our code catches
+that error and logs that the order was confirmed without an audit entry, and
+that log line is there. Can you debug this with the IntelliJ IDEA debugger
+and show me why the confirmation still fails? Then fix it so the order is
+confirmed even when the audit service is down, and show me that it works.
 ```
 <!-- lessons:end -->
 
