@@ -1,0 +1,6 @@
+In ShopFlow, large checkouts sometimes create the same order twice. Ravi Kumar ordered 4 Smart
+Watches; the shop said it was taking longer than usual and retried, and now the order is in his My
+Orders twice and the watch stock went down by 8 instead of 4. Our checkout sends an Idempotency-Key
+header and the retry uses the same key, so the second attempt should get back the first order. Can
+you debug this with the IntelliJ IDEA debugger and show me why the retry creates another order?
+Don't change any code.

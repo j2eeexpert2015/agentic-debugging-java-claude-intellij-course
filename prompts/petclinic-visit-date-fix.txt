@@ -1,0 +1,5 @@
+This is the Spring Petclinic application, which I don't know well. When I book a visit for George
+Franklin's pet Leo for tomorrow, the booking succeeds, but the owner page then lists the visit with
+today's date, one day earlier. Can you debug this with the IntelliJ IDEA debugger and show me where
+the date changes? Then fix it and show me that a visit booked for tomorrow is listed with tomorrow's
+date.

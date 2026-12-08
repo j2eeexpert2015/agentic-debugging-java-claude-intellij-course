@@ -1,0 +1,4 @@
+Our daily transaction import in the Debugging Lab reports: read 200, imported 199, rejected 0. One
+transaction is missing from the ledger, but it wasn't rejected and there is no error anywhere. Can
+you debug it with the IntelliJ IDEA debugger and find out which transaction goes missing and why?
+Don't change any code or data.

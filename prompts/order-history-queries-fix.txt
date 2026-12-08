@@ -1,0 +1,5 @@
+In ShopFlow, My Orders shows the right data, but for Asha Verma, who has 40 orders, loading the page
+runs far more SQL queries than it should, and the number grows with the number of orders. For Ravi
+Kumar, with one order, it needs only a few. Can you debug this with the IntelliJ IDEA debugger and
+show me where the extra queries come from? Then fix it so the number of queries no longer grows with
+the number of orders, and show me that it works.

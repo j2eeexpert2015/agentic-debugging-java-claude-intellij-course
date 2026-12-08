@@ -1,0 +1,5 @@
+In our Selenium browser tests, FunctionalSeleniumTest.cartOrderAppearsInMyOrdersForAsha fails: Asha
+places an order, the shop says it was placed, but the order is missing from her My Orders. The same
+test for Ravi passes. Can you debug this with the IntelliJ IDEA debugger and show me why it fails
+for Asha but not for Ravi? Then fix it in ShopFlow without changing the test, and show me that both
+tests pass afterwards.

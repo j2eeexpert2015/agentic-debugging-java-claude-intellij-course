@@ -1,0 +1,4 @@
+Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in ShopFlow. Checkout failed
+because the headphones are out of stock, but the order still shows in his My Orders as Placed, and
+the backpack's stock went down. Can you debug this with the IntelliJ IDEA debugger and show me what
+is happening? Then fix it and show me that it works.

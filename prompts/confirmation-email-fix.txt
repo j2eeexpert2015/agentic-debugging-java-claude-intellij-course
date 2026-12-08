@@ -1,0 +1,4 @@
+In ShopFlow, Ravi Kumar tried Buy now on a Smart Watch. His card was declined, so no order was
+created, which is right, but he still got an email saying his order is confirmed. Can you debug this
+with the IntelliJ IDEA debugger and show me why a confirmation email goes out for an order that was
+never placed? Then fix it and show me that it works.

@@ -1,0 +1,4 @@
+In our browser tests, FunctionalPlaywrightTest.cartOrderAppearsInMyOrdersForAsha fails: Asha places
+an order, the shop says it was placed, but the order is missing from her My Orders. The same test
+for Ravi passes. Can you debug this with the IntelliJ IDEA debugger and show me why it fails for
+Asha but not for Ravi? Don't change any code.

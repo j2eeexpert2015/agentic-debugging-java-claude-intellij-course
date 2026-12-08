@@ -1,0 +1,3 @@
+In ShopFlow, My Orders shows every order correctly, but when Ravi Kumar clicks Invoice on any of his
+orders, he gets an error page with status 500. Can you debug this with the IntelliJ IDEA debugger
+and show me why the invoice fails while the order list works? Then fix it and show me that it works.
