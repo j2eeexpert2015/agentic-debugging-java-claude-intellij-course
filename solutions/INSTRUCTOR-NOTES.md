@@ -133,3 +133,42 @@ Separate repository (a copy of Spring Petclinic, port 8081). The problem is not 
   newest id is not among them.
 - **Fix:** newest first (`order by createdAt desc`), together with the order-history-queries fix.
 - **Verification:** rerun the `checkout` browser tests: both pass.
+
+### loyalty-points-batch: a member gets no loyalty points
+
+- **Symptom:** members 128 and 245 get 0 purchases and 0 points; members up to 127 are right.
+- **Root cause:** `Account.customerId` and `Purchase.customerId` are `Long` objects, and
+  `PointsCalculator.statementFor` compares them with `==`. `Long.valueOf` returns cached objects only from -128 to 127,
+  so from 128 on the two ids are different objects and never match.
+- **Debugger evidence:** conditional breakpoint in `statementFor` on `account.customerId() == 128L`: for the matching
+  purchase, `purchase.customerId().equals(account.customerId())` is `true` but `purchase.customerId() ==
+  account.customerId()` is `false`; the object ids of the two `Long` values differ (for 127 they are the same).
+- **Fix:** `PointsCalculator`: compare with `equals()`.
+
+### flash-sale: the last unit is sold twice
+
+- **Symptom:** two buyers, one unit: both confirmed, stock -1.
+- **Root cause:** `FlashSaleCounter.buy` checks `unitsLeft`, then calls the payment provider (about 300 ms), and only
+  then takes the unit. Both threads pass the check before either takes the unit (check-then-act, no lock).
+- **Debugger evidence:** breakpoint on the `payments.authorise` line with suspend policy *Thread*: both checkout
+  threads stop there, each with `unitsLeft` = 1.
+- **Fix:** reserve the unit atomically (`synchronized`) before the payment, and give it back if the payment fails.
+
+### handling-fee-batch: every order shows the same amount
+
+- **Symptom:** every order shows 3,559.00 (the last order's 1,599 plus 40 × 49).
+- **Root cause:** `OrderLineParser` keeps one `Amount` and gives the same object to every order; `set()` overwrites it
+  for each line, and `HandlingFeeBatch` adds the fee 40 times to that one object.
+- **Debugger evidence:** in `HandlingFeeBatch.applyFees`, the `amount` of the first and second order has the same
+  object id; after one iteration both orders' amounts changed.
+- **Fix:** `OrderLineParser.parse` creates a new `Amount` for every order.
+
+### price-test-suite: a price test that passes alone but fails in the full run
+
+- **Symptom:** `PriceCalculatorTest` expects 1200.00 and gets 960.00, only in the full run.
+- **Root cause:** `PromotionRegistry` keeps the active promotions in a static map. `FestivePromotionTest` starts
+  DIWALI20 (20% off) and never ends it; it runs first (class-name order), so `PriceCalculatorTest` sees the promotion.
+- **Debugger evidence:** in the failing test, `PromotionRegistry.bestRate()` is 0.20 and the static `ACTIVE` map
+  holds DIWALI20; a breakpoint in `PromotionRegistry.activate` shows `FestivePromotionTest` in the call stack.
+- **Fix:** `FestivePromotionTest` ends its promotions in `@AfterEach`.
+

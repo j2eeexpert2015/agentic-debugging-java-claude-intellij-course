@@ -1,0 +1,4 @@
+Our handling fee batch should add 49 rupees to each order of the day, but every order comes out at
+3,559 rupees. The first order in the file is 1,299 rupees, so it should be 1,348. Can you debug it
+with the IntelliJ IDEA debugger and show me why every order ends up with the same amount? Then fix
+it in the code, not in the data file, and show me that it works.

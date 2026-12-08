@@ -1,0 +1,4 @@
+In our flash sale program, one Smart Watch is on sale and two buyers click Buy at the same moment.
+Both get a confirmation and the stock ends at -1, but only one of them should get the watch. Can you
+debug it with the IntelliJ IDEA debugger and show me how both buyers get the last unit? Don't change
+any code.

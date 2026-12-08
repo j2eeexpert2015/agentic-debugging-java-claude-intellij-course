@@ -1,0 +1,4 @@
+In the debugging-lab module, PriceCalculatorTest passes when I run it on its own, but when I run all
+the Debugging Lab tests, customersPayTheListPrice fails: expected 1200.00 but was 960.00. Nothing in
+the test changed. Can you debug this with the IntelliJ IDEA debugger and show me why the same test
+gives a different result in the full run? Don't change any code.

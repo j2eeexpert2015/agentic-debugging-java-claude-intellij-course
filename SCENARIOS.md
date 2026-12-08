@@ -23,6 +23,10 @@ Until then a reset is refused with `503`.
 | order-history-queries | ShopFlow | My Orders runs a long list of SQL statements for a customer with many orders | [order-history-queries.md](lessons/order-history-queries.md) |
 | duplicate-orders | ShopFlow | A large checkout that is retried creates the same order twice | [duplicate-orders.md](lessons/duplicate-orders.md) |
 | missing-order-playwright, missing-order-selenium | ShopFlow browser tests | The test `cartOrderAppearsInMyOrdersForAsha` fails: Asha's new order is missing from My Orders, while the same test for Ravi passes | [missing-order.md](lessons/missing-order.md) |
+| loyalty-points-batch | Debugging Lab: loyalty points batch | Members 128 and 245 get 0 points and 0 purchases, although the sales file has purchases for them; member 127 is right | [loyalty-points-batch.md](lessons/loyalty-points-batch.md) |
+| flash-sale | Debugging Lab: flash sale | One unit on sale, two buyers at once: both are confirmed and the stock ends at -1 | [flash-sale.md](lessons/flash-sale.md) |
+| handling-fee-batch | Debugging Lab: handling fee batch | Every order shows 3,559 rupees after the 49-rupee handling fee, whatever its own amount | [handling-fee-batch.md](lessons/handling-fee-batch.md) |
+| price-test-suite | Debugging Lab tests | `PriceCalculatorTest` passes on its own but fails in the full test run (expected 1200.00, was 960.00) | [price-test-suite.md](lessons/price-test-suite.md) |
 | petclinic-visit-date | Spring Petclinic (separate repository) | A visit booked for tomorrow is listed with today's date | [petclinic-visit-date.md](lessons/petclinic-visit-date.md) |
 
 [COURSE.md](COURSE.md) says which lesson uses each scenario.
@@ -75,6 +79,11 @@ Plain Java programs without a server. Run them with the IntelliJ IDEA run config
 |---|---|---|---|
 | Discount batch | **Discount batch** | `mvnw.cmd -q -pl debugging-lab exec:java -Dexec.mainClass=org.learningfromexperience.debugginglab.discountbatch.DiscountBatchApplication` | `debugging-lab/src/main/resources/discountbatch/customers.csv` (1,000 customers) |
 | Transaction import | **Transaction import** | `mvnw.cmd -q -pl debugging-lab exec:java -Dexec.mainClass=org.learningfromexperience.debugginglab.transactionimport.TransactionImportApplication` | `debugging-lab/src/main/resources/transactionimport/transactions.csv` (200 transactions) |
+| Loyalty points batch | **Loyalty points batch** | `mvnw.cmd -q -pl debugging-lab exec:java -Dexec.mainClass=org.learningfromexperience.debugginglab.loyaltypoints.PointsBatchApplication` | `debugging-lab/src/main/resources/loyaltypoints/accounts.csv` (300 members), `purchases.csv` |
+| Flash sale | **Flash sale** | `mvnw.cmd -q -pl debugging-lab exec:java -Dexec.mainClass=org.learningfromexperience.debugginglab.flashsale.FlashSaleApplication` | none (1 Smart Watch, 2 buyers) |
+| Handling fee batch | **Handling fee batch** | `mvnw.cmd -q -pl debugging-lab exec:java -Dexec.mainClass=org.learningfromexperience.debugginglab.feebatch.HandlingFeeBatchApplication` | `debugging-lab/src/main/resources/feebatch/orders.csv` (40 orders) |
+
+Loyalty points: one point per full 100 rupees spent in the month. Handling fee: 49 rupees per order.
 
 Discount rules: Gold 15%, Silver 10%, Bronze 5%, no tier 0%; plus 2% for customers with 5 or more years.
 

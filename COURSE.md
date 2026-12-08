@@ -40,7 +40,14 @@ Each scenario has a page in `lessons/` (what you see, and the prompts), a debugg
 | 17 | Autonomous vs Guided AI Debugging: Take Control of Your AI Agent | [regional-price](lessons/regional-price.md) (guided and autonomous prompts), with [guided-debugging](skills/guided-debugging/SKILL.md) |
 | 18 | Agentic Debugging Best Practices: Accuracy, Token Usage and Human Control | — |
 
-## Spare scenario
+## Spare scenarios
 
-[missing-order-selenium](lessons/missing-order.md): the missing-order problem found by the Selenium tests, for
-practice after lesson 8.
+Not shown in a lesson; for practice, or as exercises.
+
+| Scenario | Technique it practises | After lesson |
+|---|---|---|
+| [missing-order-selenium](lessons/missing-order.md) | The missing-order problem found by the Selenium tests | 8 |
+| [price-test-suite](lessons/price-test-suite.md) | A test that passes alone but fails in the full run | 4 |
+| [loyalty-points-batch](lessons/loyalty-points-batch.md) | Conditional breakpoints in a batch | 5 |
+| [flash-sale](lessons/flash-sale.md) | Two threads at the same breakpoint | 6 |
+| [handling-fee-batch](lessons/handling-fee-batch.md) | Watching values change through a loop | 5 |

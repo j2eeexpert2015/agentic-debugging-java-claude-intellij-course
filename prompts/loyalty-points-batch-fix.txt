@@ -1,0 +1,5 @@
+Our month-end loyalty points batch gives member 128, Priya Kulkarni, 0 points. She bought for 4,530
+rupees this month, so she should get 45 points (one point per full 100 rupees), but the batch says
+it found no purchases for her. Member 127 gets the right points. Can you debug it with the IntelliJ
+IDEA debugger and show me why member 128 gets nothing? Then fix it in the code, not in the data
+files, and show me that it works.
