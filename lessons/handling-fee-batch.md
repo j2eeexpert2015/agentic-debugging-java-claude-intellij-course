@@ -2,7 +2,7 @@
 
 ## What you see
 
-1. Run the **Handling fee batch** run configuration (module `debugging-lab`).
+1. Run `HandlingFeeBatchApplication` (module `debugging-lab`).
 2. It reads the 40 orders of the day, adds the handling fee of 49 rupees to each, and prints the first orders:
    every one shows **INR 3,559.00**.
 

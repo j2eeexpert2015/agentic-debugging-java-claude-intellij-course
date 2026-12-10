@@ -2,7 +2,7 @@
 
 ## What you see in the Back Office
 
-1. Start the **Back Office** run configuration and open http://localhost:8082. Click **Reset demo data**.
+1. Start the **Back Office** and open http://localhost:8082. Click **Reset demo data**.
 2. In **Customer price**, show the price of `P-HEADPHONES` for `C-1001` (Asha Verma, a ShopFlow Plus member):
    **2,699.10**, her member price (10% off 2,999.00). Correct.
 3. Now show it for `C-1002` (Ravi Kumar, not a member): **2,699.10** again. He should pay **2,999.00**.

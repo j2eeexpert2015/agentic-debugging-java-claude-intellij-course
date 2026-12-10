@@ -2,7 +2,7 @@
 
 ## What you see
 
-1. Run the **Flash sale** run configuration (module `debugging-lab`).
+1. Run `FlashSaleApplication` (module `debugging-lab`).
 2. One Smart Watch is on sale, and two buyers check out at the same moment. It prints:
    - Asha Verma: **CONFIRMED**
    - Ravi Kumar: **CONFIRMED**

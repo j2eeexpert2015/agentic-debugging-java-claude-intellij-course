@@ -2,7 +2,7 @@
 
 ## What you see
 
-1. Run the **Loyalty points batch** run configuration (module `debugging-lab`).
+1. Run `PointsBatchApplication` (module `debugging-lab`).
 2. It processes 300 members and prints the support team's spot checks:
    - Member 12: 2 purchases, **36** points (correct)
    - Member 127: 2 purchases, **47** points (correct)

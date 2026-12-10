@@ -2,7 +2,7 @@
 
 ## What you see
 
-1. Run the **Discount batch** run configuration (module `debugging-lab`).
+1. Run `DiscountBatchApplication` (module `debugging-lab`).
 2. It processes 1,000 customers and prints the finance team's spot checks:
    - CUST-0001, Silver, 3 years: **10%** (correct)
    - CUST-0427, Gold, 7 years: **2%**
@@ -14,8 +14,7 @@ The customer file looks the same for both customers.
 ## Prompt for Claude Code
 
 ```
-The year-end discount batch in the debugging-lab module (DiscountBatchApplication, run configuration
-"Discount batch") calculates the loyalty discount for 1,000 customers. Gold customers get 15%, plus 2% after
+The year-end discount batch in the debugging-lab module (DiscountBatchApplication) calculates the loyalty discount for 1,000 customers. Gold customers get 15%, plus 2% after
 5 or more years. Customer CUST-0427 is a Gold customer with 7 years, but gets 2% instead of 17%. Customer
 CUST-0900, also Gold, gets the correct 17%.
 

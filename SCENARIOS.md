@@ -83,15 +83,15 @@ More scenarios are added as the course grows.
 
 ## Debugging Lab
 
-Plain Java programs without a server. Run them with the IntelliJ IDEA run configurations, or from a terminal:
+Plain Java programs without a server. Run them in IntelliJ IDEA from their main class, or from a terminal:
 
-| Program | Run configuration | Terminal (Windows) | Data |
+| Program | Main class | Terminal (Windows) | Data |
 |---|---|---|---|
-| Discount batch | **Discount batch** | `mvnw.cmd -q -pl debugging-lab exec:java -Dexec.mainClass=org.learningfromexperience.debugginglab.discountbatch.DiscountBatchApplication` | `debugging-lab/src/main/resources/discountbatch/customers.csv` (1,000 customers) |
-| Transaction import | **Transaction import** | `mvnw.cmd -q -pl debugging-lab exec:java -Dexec.mainClass=org.learningfromexperience.debugginglab.transactionimport.TransactionImportApplication` | `debugging-lab/src/main/resources/transactionimport/transactions.csv` (200 transactions) |
-| Loyalty points batch | **Loyalty points batch** | `mvnw.cmd -q -pl debugging-lab exec:java -Dexec.mainClass=org.learningfromexperience.debugginglab.loyaltypoints.PointsBatchApplication` | `debugging-lab/src/main/resources/loyaltypoints/accounts.csv` (300 members), `purchases.csv` |
-| Flash sale | **Flash sale** | `mvnw.cmd -q -pl debugging-lab exec:java -Dexec.mainClass=org.learningfromexperience.debugginglab.flashsale.FlashSaleApplication` | none (1 Smart Watch, 2 buyers) |
-| Handling fee batch | **Handling fee batch** | `mvnw.cmd -q -pl debugging-lab exec:java -Dexec.mainClass=org.learningfromexperience.debugginglab.feebatch.HandlingFeeBatchApplication` | `debugging-lab/src/main/resources/feebatch/orders.csv` (40 orders) |
+| Discount batch | `DiscountBatchApplication` | `mvnw.cmd -q -pl debugging-lab exec:java -Dexec.mainClass=org.learningfromexperience.debugginglab.discountbatch.DiscountBatchApplication` | `debugging-lab/src/main/resources/discountbatch/customers.csv` (1,000 customers) |
+| Transaction import | `TransactionImportApplication` | `mvnw.cmd -q -pl debugging-lab exec:java -Dexec.mainClass=org.learningfromexperience.debugginglab.transactionimport.TransactionImportApplication` | `debugging-lab/src/main/resources/transactionimport/transactions.csv` (200 transactions) |
+| Loyalty points batch | `PointsBatchApplication` | `mvnw.cmd -q -pl debugging-lab exec:java -Dexec.mainClass=org.learningfromexperience.debugginglab.loyaltypoints.PointsBatchApplication` | `debugging-lab/src/main/resources/loyaltypoints/accounts.csv` (300 members), `purchases.csv` |
+| Flash sale | `FlashSaleApplication` | `mvnw.cmd -q -pl debugging-lab exec:java -Dexec.mainClass=org.learningfromexperience.debugginglab.flashsale.FlashSaleApplication` | none (1 Smart Watch, 2 buyers) |
+| Handling fee batch | `HandlingFeeBatchApplication` | `mvnw.cmd -q -pl debugging-lab exec:java -Dexec.mainClass=org.learningfromexperience.debugginglab.feebatch.HandlingFeeBatchApplication` | `debugging-lab/src/main/resources/feebatch/orders.csv` (40 orders) |
 
 Loyalty points: one point per full 100 rupees spent in the month. Handling fee: 49 rupees per order.
 
@@ -99,7 +99,7 @@ Discount rules: Gold 15%, Silver 10%, Bronze 5%, no tier 0%; plus 2% for custome
 
 ## ShopFlow Back Office
 
-A second Spring Boot application for the shop's staff, in the module `backoffice`: run configuration **Back Office**,
+A second Spring Boot application for the shop's staff, in the module `backoffice`: run `BackOfficeApplication`,
 or `mvnw.cmd -pl backoffice spring-boot:run`, then http://localhost:8082. Each card on its page calls one endpoint and
 shows the answer. Before each scenario, click **Reset demo data** (or `POST http://localhost:8082/api/demo/reset`).
 

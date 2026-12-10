@@ -2,7 +2,7 @@
 
 ## What you see
 
-1. Run the **Transaction import** run configuration (module `debugging-lab`).
+1. Run `TransactionImportApplication` (module `debugging-lab`).
 2. It prints:
    - Read: **200**
    - Imported: **199**
@@ -13,8 +13,7 @@ One transaction was read but neither imported nor rejected, and no error appears
 ## Prompt for Claude Code
 
 ```
-The daily transaction import in the debugging-lab module (TransactionImportApplication, run configuration
-"Transaction import") reports: read 200, imported 199, rejected 0. One transaction is missing from the ledger,
+The daily transaction import in the debugging-lab module (TransactionImportApplication) reports: read 200, imported 199, rejected 0. One transaction is missing from the ledger,
 but it was not rejected and no error is shown.
 
 Debug it with the IntelliJ IDEA debugger, using an exception breakpoint, and find out which transaction goes
