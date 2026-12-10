@@ -3,11 +3,11 @@
 Each scenario of the course is one problem in the demo applications (repository `agentic-debugging-java-claude-intellij-demos`). This page describes what you
 see, not why it happens: finding the cause is the exercise.
 
-Before each scenario, click **Reset demo data** in ShopFlow (or call `POST http://localhost:8081/api/demo/reset`)
+Before each scenario, click **Reset demo data** in ShopFlow (or call `POST http://localhost:8080/api/demo/reset`)
 so the shop is in its known starting state.
 
 Right after a start, ShopFlow already accepts requests while it is still loading the demo data. Scripts and
-agents should first poll `GET http://localhost:8081/api/demo/ready`, with a time limit, until it returns `200`.
+agents should first poll `GET http://localhost:8080/api/demo/ready`, with a time limit, until it returns `200`.
 Until then a reset is refused with `503`.
 
 | Scenario | Application | What you see | Page |

@@ -17,11 +17,11 @@ far more SQL statements than it should; the number grows with the number of orde
 every SQL statement to its console.
 
 Reproduce it yourself: start the ShopFlow application (module shopflow) in debug mode, wait until it is
-ready (see below), then reset the demo data with POST http://localhost:8081/api/demo/reset, then load the
-orders of customer C-1001 (40 orders) with GET http://localhost:8081/api/customers/C-1001/orders and count
+ready (see below), then reset the demo data with POST http://localhost:8080/api/demo/reset, then load the
+orders of customer C-1001 (40 orders) with GET http://localhost:8080/api/customers/C-1001/orders and count
 the select statements in the console.
 
-Ready means that GET http://localhost:8081/api/demo/ready returns HTTP 200 with status READY. Check it about
+Ready means that GET http://localhost:8080/api/demo/ready returns HTTP 200 with status READY. Check it about
 once a second, for at most 60 seconds once the debug session is running, and send no other request before then.
 Don't wait with a fixed sleep instead. If it is still not ready, stop and report the last response and the
 application console.

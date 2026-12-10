@@ -19,11 +19,11 @@ with status Placed, and the stock of the other items in the cart goes down. A fa
 leave no order and no stock change behind.
 
 Reproduce it yourself: start the ShopFlow application (module shopflow) in debug mode, wait until it is
-ready (see below), then reset the demo data with POST http://localhost:8081/api/demo/reset, then place this
-order with POST http://localhost:8081/api/orders:
+ready (see below), then reset the demo data with POST http://localhost:8080/api/demo/reset, then place this
+order with POST http://localhost:8080/api/orders:
 {"customerId":"C-1002","items":[{"productId":"P-BACKPACK","quantity":1},{"productId":"P-HEADPHONES","quantity":2}]}
 
-Ready means that GET http://localhost:8081/api/demo/ready returns HTTP 200 with status READY. Check it about
+Ready means that GET http://localhost:8080/api/demo/ready returns HTTP 200 with status READY. Check it about
 once a second, for at most 60 seconds once the debug session is running, and send no other request before then.
 Don't wait with a fixed sleep instead. If it is still not ready, stop and report the last response and the
 application console.

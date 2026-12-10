@@ -18,13 +18,13 @@ header with each checkout and retries with the same key when the first attempt t
 seconds. The server is supposed to return the existing order for a key it has already seen.
 
 Reproduce it yourself: start the ShopFlow application (module shopflow) in debug mode, wait until it is
-ready (see below), then reset the demo data with POST http://localhost:8081/api/demo/reset, then send this
-request to POST http://localhost:8081/api/orders with the header "Idempotency-Key: checkout-1", and send the
+ready (see below), then reset the demo data with POST http://localhost:8080/api/demo/reset, then send this
+request to POST http://localhost:8080/api/orders with the header "Idempotency-Key: checkout-1", and send the
 same request with the same key again about one second later, while the first one is still running:
 {"customerId":"C-1002","region":"NORTH","items":[{"productId":"P-WATCH","quantity":4}]}
-Then check GET http://localhost:8081/api/customers/C-1002/orders.
+Then check GET http://localhost:8080/api/customers/C-1002/orders.
 
-Ready means that GET http://localhost:8081/api/demo/ready returns HTTP 200 with status READY. Check it about
+Ready means that GET http://localhost:8080/api/demo/ready returns HTTP 200 with status READY. Check it about
 once a second, for at most 60 seconds once the debug session is running, and send no other request before then.
 Don't wait with a fixed sleep instead. If it is still not ready, stop and report the last response and the
 application console.
