@@ -4,7 +4,8 @@
 
 1. Open `debugging-lab/src/test/java/org/learningfromexperience/debugginglab/promotions/PriceCalculatorTest.java`
    and run it: both tests pass.
-2. Run the **All Debugging Lab tests** run configuration: `PriceCalculatorTest.customersPayTheListPrice` fails with
+2. Run all the Debugging Lab tests: in the Project tool window, select the `debugging-lab/src/test/java` folder and
+   press **Ctrl+Shift+F10** (or right-click it and choose Run). `PriceCalculatorTest.customersPayTheListPrice` fails with
    `expected: <1200.00> but was: <960.00>`, and `membersGetFivePercentOff` fails too.
 
 Nothing in `PriceCalculatorTest` changed between the two runs.

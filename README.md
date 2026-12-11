@@ -36,9 +36,9 @@ Each name links to its prompts further down, under [Lessons and exercises](#less
 | [confirmation-email](#confirmation-email) | An "order confirmed" email for an order that was never placed |
 | [invoice](#invoice) | My Orders works, but downloading an invoice fails |
 | [order-history-queries](#order-history-queries) | My Orders runs a long list of SQL statements |
-| [discount-batch-open](#discount-batch-open) | Lesson 5's problem, without being told to use a conditional breakpoint |
-| [transaction-import-open](#transaction-import-open) | Lesson 6's problem, without being told to use an exception breakpoint |
-| [missing-order-selenium](#missing-order-selenium) | The missing order of lesson 7, found by the Selenium tests |
+| [discount-batch-open](#discount-batch-open) | The discount batch problem, without being told to use a conditional breakpoint |
+| [transaction-import-open](#transaction-import-open) | The transaction import problem, without being told to use an exception breakpoint |
+| [missing-order-selenium](#missing-order-selenium) | Asha's missing order, found by the Selenium tests instead of Playwright |
 | [price-test-suite](#price-test-suite) | A price test passes alone but fails in the full run |
 | [loyalty-points-batch](#loyalty-points-batch) | Members from 128 on get no loyalty points |
 | [flash-sale](#flash-sale) | One unit on sale, two buyers: both are confirmed |
@@ -63,7 +63,7 @@ Each name links to its prompts further down, under [Lessons and exercises](#less
 | [SCENARIOS.md](SCENARIOS.md) | All scenarios at a glance, the demo data and the ShopFlow API |
 | `lessons/` | One page per scenario: what you see, and the prompt for Claude Code (detailed, and in your own words) |
 | `prompts/` | The prompts in your own words, one per file: `prompts/lessons/` for the lessons, `prompts/exercises/` for the exercises. `<scenario>-debug.txt` debugs only; `<scenario>-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows that it works |
-| `skills/` | Three Claude Code skills you add yourself in lessons 15–17: debugging with the debugger, an investigation report, guided debugging ([skills/README.md](skills/README.md)) |
+| `skills/` | Three Claude Code skills you add yourself: debugging with the debugger, an investigation report, guided debugging ([skills/README.md](skills/README.md)) |
 | `solutions/` | The intended fix for each scenario (`INSTRUCTOR-NOTES.md`, and the fixed files under the application's paths) |
 
 ## How to use it
@@ -431,7 +431,7 @@ works.
 
 #### discount-batch-open
 
-Scenario: [discount-batch-open](lessons/discount-batch.md). What you see: Lesson 5's problem, without being told to use a conditional breakpoint
+Scenario: [discount-batch-open](lessons/discount-batch.md). What you see: The discount batch problem, without being told to use a conditional breakpoint
 
 **Debug** (`prompts/exercises/discount-batch-open-debug.txt`):
 
@@ -456,7 +456,7 @@ the data file, and show me that it works.
 
 #### transaction-import-open
 
-Scenario: [transaction-import-open](lessons/transaction-import.md). What you see: Lesson 6's problem, without being told to use an exception breakpoint
+Scenario: [transaction-import-open](lessons/transaction-import.md). What you see: The transaction import problem, without being told to use an exception breakpoint
 
 **Debug** (`prompts/exercises/transaction-import-open-debug.txt`):
 
@@ -482,7 +482,7 @@ works.
 
 #### missing-order-selenium
 
-Scenario: [missing-order-selenium](lessons/missing-order.md). What you see: The missing order of lesson 7, found by the Selenium tests
+Scenario: [missing-order-selenium](lessons/missing-order.md). What you see: Asha's missing order, found by the Selenium tests instead of Playwright
 
 **Debug** (`prompts/exercises/missing-order-selenium-debug.txt`):
 

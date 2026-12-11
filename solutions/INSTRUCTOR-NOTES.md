@@ -12,7 +12,7 @@ What to expect:
 | `check-scenarios.cmd browser` (course prep kit; tests tagged `lesson-symptoms`) | Fail | Pass |
 | Browser tests `cartOrderAppearsInMyOrdersForAsha` (missing order) and `westShowsWestPricesAfterEast` (regional price, Selenium) | Fail | Pass |
 | Other browser tests | Pass | Pass |
-| `CampaignServiceTest` + `LoyaltyPointsCalculatorTest` in IntelliJ ("All ShopFlow tests") | `LoyaltyPointsCalculatorTest` fails | Pass |
+| `CampaignServiceTest` + `LoyaltyPointsCalculatorTest` in IntelliJ (all ShopFlow tests: run the folder `shopflow/src/test/java`) | `LoyaltyPointsCalculatorTest` fails | Pass |
 
 ## Scenario by scenario
 
