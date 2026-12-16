@@ -2,3 +2,7 @@ Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in ShopFlo
 because the headphones are out of stock, but the order still shows in his My Orders as Placed, and
 the backpack's stock went down. Can you debug this with the IntelliJ IDEA debugger and show me what
 is happening? Don't change any code.
+
+When you're done, give me a short summary in two parts:
+- Debugging: what you did, step by step, as bullet points (where you paused and what you saw).
+- Root cause: one or two sentences, with the line where it goes wrong.

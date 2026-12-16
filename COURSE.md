@@ -7,14 +7,15 @@ order can change without renaming files.
 Each scenario has a page in `lessons/` (what you see, and the prompts) and two prompts: `<scenario>-debug.txt` to
 debug only, and `<scenario>-fix.txt`, the same prompt with one sentence changed so the agent also fixes the problem
 and shows that it works. The prompts of the lessons are in `prompts/lessons/`, those of the exercises in
-`prompts/exercises/`.
+`prompts/exercises/`. A lesson that works in two steps has a follow-up, `prompts/lessons/followup/<scenario>.txt`:
+first the debugging prompt, then the follow-up in the same Claude Code session.
 
 ## Lessons
 
 | Lesson | Title | Scenario | What you see |
 |---|---|---|---|
 | 1 | Agentic Debugging in Java: Let Claude Code Control Your IntelliJ Debugger | [regional-price](lessons/regional-price.md) | West shows the East price, or the other way round |
-| 2 | Debugging and Fixing a Spring Boot Transaction Bug with Claude Code | [failed-order](lessons/failed-order.md) | A checkout fails for stock, yet the order is saved and the stock goes down |
+| 2 | Agentic Debugging in Java: Let Claude Code Fix and Verify a Spring Boot Bug | [failed-order](lessons/failed-order.md) | A checkout fails for stock, yet the order is saved and the stock goes down |
 | 3 | Visualizing AI Debugging in IntelliJ IDEA: Agent Debug Recorder | [failed-order](lessons/failed-order.md) | The same bug: the agent says "fixed"; the recording shows what it really checked |
 | 4 | Why Does My JUnit Test Pass Alone but Fail in the Suite? Let AI Investigate | [loyalty-test](lessons/loyalty-test.md) | `LoyaltyPointsCalculatorTest` passes alone but fails in the full run |
 | 5 | Conditional Breakpoints with AI: One Wrong Discount Among 1,000 Customers | [discount-batch](lessons/discount-batch.md) | One Gold customer of 1,000 gets 2% instead of 17% |

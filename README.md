@@ -19,7 +19,7 @@ Each name links to its prompts further down, under [Lessons and exercises](#less
 | # | Lesson | What you see |
 |---|---|---|
 | 1 | [Agentic Debugging in Java: Let Claude Code Control Your IntelliJ Debugger](#lesson-1-agentic-debugging-in-java-let-claude-code-control-your-intellij-debugger) | West shows the East price, or the other way round |
-| 2 | [Debugging and Fixing a Spring Boot Transaction Bug with Claude Code](#lesson-2-debugging-and-fixing-a-spring-boot-transaction-bug-with-claude-code) | A checkout fails for stock, yet the order is saved and the stock goes down |
+| 2 | [Agentic Debugging in Java: Let Claude Code Fix and Verify a Spring Boot Bug](#lesson-2-agentic-debugging-in-java-let-claude-code-fix-and-verify-a-spring-boot-bug) | A checkout fails for stock, yet the order is saved and the stock goes down |
 | 3 | [Visualizing AI Debugging in IntelliJ IDEA: Agent Debug Recorder](#lesson-3-visualizing-ai-debugging-in-intellij-idea-agent-debug-recorder) | The same bug: the agent says "fixed"; the recording shows what it really checked |
 | 4 | [Why Does My JUnit Test Pass Alone but Fail in the Suite? Let AI Investigate](#lesson-4-why-does-my-junit-test-pass-alone-but-fail-in-the-suite-let-ai-investigate) | `LoyaltyPointsCalculatorTest` passes alone but fails in the full run |
 | 5 | [Conditional Breakpoints with AI: One Wrong Discount Among 1,000 Customers](#lesson-5-conditional-breakpoints-with-ai-one-wrong-discount-among-1000-customers) | One Gold customer of 1,000 gets 2% instead of 17% |
@@ -62,7 +62,7 @@ Each name links to its prompts further down, under [Lessons and exercises](#less
 | [COURSE.md](COURSE.md) | The lessons and exercises in order, and the scenario each one uses; the same list with every prompt ready to copy is under [Lessons and exercises](#lessons-and-exercises) below |
 | [SCENARIOS.md](SCENARIOS.md) | All scenarios at a glance, the demo data and the ShopFlow API |
 | `lessons/` | One page per scenario: what you see, and the prompt for Claude Code (detailed, and in your own words) |
-| `prompts/` | The prompts in your own words, one per file: `prompts/lessons/` for the lessons, `prompts/exercises/` for the exercises. `<scenario>-debug.txt` debugs only; `<scenario>-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows that it works |
+| `prompts/` | The prompts in your own words, one per file: `prompts/lessons/` for the lessons, `prompts/exercises/` for the exercises. `<scenario>-debug.txt` debugs only; `<scenario>-fix.txt` is the same prompt with one sentence changed, so the agent also fixes the problem and shows that it works; `prompts/lessons/followup/<scenario>.txt` is a second prompt for the same session, after the debugging prompt |
 | `skills/` | Three Claude Code skills you add yourself: debugging with the debugger, an investigation report, guided debugging ([skills/README.md](skills/README.md)) |
 | `solutions/` | The intended fix for each scenario (`INSTRUCTOR-NOTES.md`, and the fixed files under the application's paths) |
 
@@ -89,7 +89,8 @@ The prompts were tried on Windows 11 with IntelliJ IDEA 2026.2 and 2026.3.
 Written by `tools/CourseReadme.java` in the course prep kit from [COURSE.md](COURSE.md) and `prompts/`:
 change those, not this section. Paste a prompt into Claude Code in IntelliJ IDEA's terminal, with the
 demos project open. Each scenario has two prompts that differ only in the last sentence: **Debug** only
-investigates; **Fix and verify** also changes the code and shows that it works.
+investigates; **Fix and verify** also changes the code and shows that it works. Where a scenario has a
+follow-up, **Step 1** and **Step 2** go into the same Claude Code session, one after the other.
 
 ### Lessons
 
@@ -119,11 +120,11 @@ debug this with the IntelliJ IDEA debugger and show me why one region shows
 another region's prices? Then fix it and show me that it works.
 ```
 
-#### Lesson 2: Debugging and Fixing a Spring Boot Transaction Bug with Claude Code
+#### Lesson 2: Agentic Debugging in Java: Let Claude Code Fix and Verify a Spring Boot Bug
 
 Scenario: [failed-order](lessons/failed-order.md). What you see: A checkout fails for stock, yet the order is saved and the stock goes down
 
-**Debug** (`prompts/lessons/failed-order-debug.txt`):
+**Step 1: investigate** (`prompts/lessons/failed-order-debug.txt`):
 
 ```text
 Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in
@@ -131,9 +132,27 @@ ShopFlow. Checkout failed because the headphones are out of stock, but the
 order still shows in his My Orders as Placed, and the backpack's stock went
 down. Can you debug this with the IntelliJ IDEA debugger and show me what is
 happening? Don't change any code.
+
+When you're done, give me a short summary in two parts:
+- Debugging: what you did, step by step, as bullet points (where you paused
+and what you saw).
+- Root cause: one or two sentences, with the line where it goes wrong.
 ```
 
-**Fix and verify** (`prompts/lessons/failed-order-fix.txt`):
+**Step 2: fix and verify, in the same session** (`prompts/lessons/followup/failed-order.txt`):
+
+```text
+Now fix the root cause you found. Then show me that it works: add a test
+that fails without your fix and passes with it, and replay Ravi's checkout
+against the running app. Fix only this root cause. If you notice other
+problems, list them instead of changing them.
+
+When you're done, give me a short summary in two parts:
+- Fix: what you changed and why, in two or three sentences.
+- Verification: what you ran to check the fix, and what the result was.
+```
+
+**Or in one prompt: fix and verify** (`prompts/lessons/failed-order-fix.txt`):
 
 ```text
 Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in
@@ -147,7 +166,7 @@ happening? Then fix it and show me that it works.
 
 Scenario: [failed-order](lessons/failed-order.md). What you see: The same bug: the agent says "fixed"; the recording shows what it really checked
 
-**Debug** (`prompts/lessons/failed-order-debug.txt`):
+**Step 1: investigate** (`prompts/lessons/failed-order-debug.txt`):
 
 ```text
 Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in
@@ -155,9 +174,27 @@ ShopFlow. Checkout failed because the headphones are out of stock, but the
 order still shows in his My Orders as Placed, and the backpack's stock went
 down. Can you debug this with the IntelliJ IDEA debugger and show me what is
 happening? Don't change any code.
+
+When you're done, give me a short summary in two parts:
+- Debugging: what you did, step by step, as bullet points (where you paused
+and what you saw).
+- Root cause: one or two sentences, with the line where it goes wrong.
 ```
 
-**Fix and verify** (`prompts/lessons/failed-order-fix.txt`):
+**Step 2: fix and verify, in the same session** (`prompts/lessons/followup/failed-order.txt`):
+
+```text
+Now fix the root cause you found. Then show me that it works: add a test
+that fails without your fix and passes with it, and replay Ravi's checkout
+against the running app. Fix only this root cause. If you notice other
+problems, list them instead of changing them.
+
+When you're done, give me a short summary in two parts:
+- Fix: what you changed and why, in two or three sentences.
+- Verification: what you ran to check the fix, and what the result was.
+```
+
+**Or in one prompt: fix and verify** (`prompts/lessons/failed-order-fix.txt`):
 
 ```text
 Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in

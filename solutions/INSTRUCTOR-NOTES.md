@@ -28,6 +28,21 @@ The headings are the scenario names, as in `prompts/` and `lessons/`. [COURSE.md
   `TransactionSynchronizationManager.isActualTransactionActive()` evaluates to `false`.
 - **Fix:** `checkout/CheckoutTransaction.placeOrder()` (new bean, `@Transactional`) does the whole checkout;
   `OrderService` calls it through the proxy.
+- **Other correct fixes the agent may choose:** `@Transactional` on the public `placeOrder` method(s) that callers
+  reach through the proxy (and none needed on `saveOrderAndReserveStock`). Rehearsal runs (16 Dec 2026) did both
+  variants: one run annotated only `placeOrder(PlaceOrderRequest, String)`, another annotated both `placeOrder` methods.
+- **Exercise "is every way in covered?":** `placeOrder(PlaceOrderRequest)` calls `this.placeOrder(request, null)`.
+  If only the two-argument method carries `@Transactional`, a call to the one-argument method goes through the proxy
+  without a transaction (that method has none) and then reaches the annotated method through `this`: the bug is back
+  for that entry point. The application itself calls only the two-argument method today, so the browser cannot show
+  it; a test can. Call `orderService.placeOrder(request)` with Ravi's cart in a `@SpringBootTest` after
+  `demoDataService.reset()`, expect `InsufficientStockException`, and assert that the order count and the backpack
+  stock are unchanged: it fails with the one-method fix and passes when both methods (or a separate bean) start the
+  transaction.
+- **Checking the fix with the debugger:** send the order from a terminal, not the browser (the page aborts after
+  2.5 s and retries with the same Idempotency-Key). `TransactionSynchronizationManager.getCurrentTransactionName()`
+  at `InventoryService.reserve` names `…InventoryService.reserve` before the fix and the checkout method after it;
+  the short class name does not evaluate, use the full name.
 
 ### regional-price and regional-price-selenium: the West price is wrong
 

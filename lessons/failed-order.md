@@ -34,10 +34,67 @@ stock change behind. Don't modify the code. Stop the application when you are do
 
 ## Prompt in your own words
 
-The same problem, described the way a developer would. The agent works out the rest from the project.
-The prompt is also in `prompts/lessons/failed-order-debug.txt`; `prompts/lessons/failed-order-fix.txt` is the same prompt with one sentence
-changed, so the agent also fixes the problem and shows that it works.
+The same problem, described the way a developer would. The prompt names no class and no method: the agent works out
+the rest from the project.
+
+### In two steps, in one session
+
+This is how the lesson does it: first the agent investigates without changing anything, then, in the same Claude Code
+session (no `/clear` in between), it fixes what it found and proves the fix.
+
+**Step 1: investigate** (`prompts/lessons/failed-order-debug.txt`):
 
 ```
-Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in ShopFlow. Checkout failed because the headphones are out of stock, but the order still shows in his My Orders as Placed, and the backpack's stock went down. Can you debug this with the IntelliJ IDEA debugger and show me what is happening? Don't change any code.
+Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in ShopFlow. Checkout failed
+because the headphones are out of stock, but the order still shows in his My Orders as Placed, and
+the backpack's stock went down. Can you debug this with the IntelliJ IDEA debugger and show me what
+is happening? Don't change any code.
+
+When you're done, give me a short summary in two parts:
+- Debugging: what you did, step by step, as bullet points (where you paused and what you saw).
+- Root cause: one or two sentences, with the line where it goes wrong.
 ```
+
+**Step 2: fix and verify, in the same session** (`prompts/lessons/followup/failed-order.txt`):
+
+```
+Now fix the root cause you found. Then show me that it works: add a test that fails without your
+fix and passes with it, and replay Ravi's checkout against the running app. Fix only this root
+cause. If you notice other problems, list them instead of changing them.
+
+When you're done, give me a short summary in two parts:
+- Fix: what you changed and why, in two or three sentences.
+- Verification: what you ran to check the fix, and what the result was.
+```
+
+### In one prompt
+
+`prompts/lessons/failed-order-fix.txt` asks for everything at once: the same bug report, ending with "Then fix it and
+show me that it works."
+
+## Check the fix yourself
+
+Set a breakpoint in `InventoryService.reserve`, start ShopFlow in debug mode and send Ravi's order **from a terminal**,
+not from the browser. While the application is paused, the browser's checkout gives up after a few seconds and sends
+the order again, so a paused browser checkout is not a clean test.
+
+Windows Command Prompt, one line:
+
+```
+curl -s -X POST http://localhost:8080/api/orders -H "Content-Type: application/json" -d "{\"customerId\":\"C-1002\",\"items\":[{\"productId\":\"P-BACKPACK\",\"quantity\":1},{\"productId\":\"P-HEADPHONES\",\"quantity\":2}]}"
+```
+
+When IntelliJ pauses, open Evaluate (Alt+F8) and evaluate, with the full class name:
+
+```
+org.springframework.transaction.support.TransactionSynchronizationManager.getCurrentTransactionName()
+```
+
+Before the fix it names `InventoryService.reserve`: each reservation runs in its own transaction. After a correct fix
+it names the checkout method that starts the transaction.
+
+## Exercise: is every way in covered?
+
+`OrderService` has more than one public `placeOrder` method. Open the agent's diff and list them. For each one,
+predict whether the failed order would still leave something behind, then test one: the same failed order, through
+that method, and the same debugger question as above. The answer is in `solutions/INSTRUCTOR-NOTES.md`.
