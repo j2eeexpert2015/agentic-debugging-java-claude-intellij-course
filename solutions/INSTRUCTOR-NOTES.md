@@ -31,19 +31,14 @@ The headings are the scenario names, as in `prompts/` and `lessons/`. [COURSE.md
 - **Other correct fixes the agent may choose:** `@Transactional` on the public `placeOrder` method(s) that callers
   reach through the proxy (and none needed on `saveOrderAndReserveStock`). Rehearsal runs (16 Dec 2026) did both
   variants: one run annotated only `placeOrder(PlaceOrderRequest, String)`, another annotated both `placeOrder` methods.
-- **Exercise "is every way in covered?":** `placeOrder(PlaceOrderRequest)` calls `this.placeOrder(request, null)`.
-  If only the two-argument method carries `@Transactional`, a call to the one-argument method goes through the proxy
-  without a transaction (that method has none) and then reaches the annotated method through `this`: the bug is back
-  for that entry point. The application itself calls only the two-argument method today, so the browser cannot show
-  it; a test can. Call `orderService.placeOrder(request)` with Ravi's cart in a `@SpringBootTest` after
-  `demoDataService.reset()`, expect `InsufficientStockException`, and assert that the order count and the backpack
-  stock are unchanged: it fails with the one-method fix and passes when both methods (or a separate bean) start the
-  transaction.
+- **The regression test:** it must not run inside a transaction of its own (no `@Transactional` on the test class, not
+  `@DataJpaTest`): a test transaction would wrap the whole checkout and hide this bug. On the original code it must fail
+  on the bug itself (order count or stock), not on another error.
 - **Checking the fix with the debugger:** use a non-suspending breakpoint (Suspend off, "Evaluate and log") at the
   stock check in `InventoryService.reserve`, and check out from the browser. A suspending breakpoint makes the page
-  abort after 2.5 s and retry with the same Idempotency-Key. `TransactionSynchronizationManager.getCurrentTransactionName()`
-  logs `…InventoryService.reserve` before the fix and the checkout method after it; the short class name does not
-  evaluate, use the full name.
+  abort after 2.5 s and retry with the same Idempotency-Key. `productId + " → " + TransactionSynchronizationManager.getCurrentTransactionName()`
+  logs one line per item: `…InventoryService.reserve` before the fix, the checkout method after it; the short class
+  name does not evaluate, use the full name.
 
 ### regional-price and regional-price-selenium: the West price is wrong
 

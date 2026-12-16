@@ -84,18 +84,13 @@ Suspend turned off never pauses: it only writes a line to the Debug console each
    with the full class name:
 
    ```
-   org.springframework.transaction.support.TransactionSynchronizationManager.getCurrentTransactionName()
+   productId + " → " + org.springframework.transaction.support.TransactionSynchronizationManager.getCurrentTransactionName()
    ```
 
 4. In the browser: Reset demo data, Ravi Kumar, one backpack and two headphones, Place order.
-5. Read the result in the browser (the checkout fails, no new order in My Orders, backpack still 25) and the reason in
-   IntelliJ's Debug console.
+5. Read the result in the browser (the checkout fails, no new order in My Orders, backpack still 25, headphones still
+   1) and the reason in IntelliJ's Debug console: one line for `P-BACKPACK`, one for `P-HEADPHONES`.
+6. Remove the breakpoint when you're done.
 
-Before the fix the console line names `InventoryService.reserve`: each reservation runs in its own transaction. After a
-correct fix it names the checkout method that starts the transaction.
-
-## Exercise: is every way in covered?
-
-`OrderService` has more than one public `placeOrder` method. Open the agent's diff and list them. For each one,
-predict whether the failed order would still leave something behind, then test one: the same failed order, through
-that method, and the same debugger question as above. The answer is in `solutions/INSTRUCTOR-NOTES.md`.
+Before the fix both lines name `InventoryService.reserve`: each reservation runs in its own transaction. After a correct
+fix both name the checkout method that starts the transaction.
