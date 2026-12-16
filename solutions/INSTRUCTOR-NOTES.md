@@ -39,10 +39,11 @@ The headings are the scenario names, as in `prompts/` and `lessons/`. [COURSE.md
   `demoDataService.reset()`, expect `InsufficientStockException`, and assert that the order count and the backpack
   stock are unchanged: it fails with the one-method fix and passes when both methods (or a separate bean) start the
   transaction.
-- **Checking the fix with the debugger:** send the order from a terminal, not the browser (the page aborts after
-  2.5 s and retries with the same Idempotency-Key). `TransactionSynchronizationManager.getCurrentTransactionName()`
-  at `InventoryService.reserve` names `…InventoryService.reserve` before the fix and the checkout method after it;
-  the short class name does not evaluate, use the full name.
+- **Checking the fix with the debugger:** use a non-suspending breakpoint (Suspend off, "Evaluate and log") at the
+  stock check in `InventoryService.reserve`, and check out from the browser. A suspending breakpoint makes the page
+  abort after 2.5 s and retry with the same Idempotency-Key. `TransactionSynchronizationManager.getCurrentTransactionName()`
+  logs `…InventoryService.reserve` before the fix and the checkout method after it; the short class name does not
+  evaluate, use the full name.
 
 ### regional-price and regional-price-selenium: the West price is wrong
 

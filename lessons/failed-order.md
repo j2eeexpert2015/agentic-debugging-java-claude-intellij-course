@@ -74,24 +74,25 @@ show me that it works."
 
 ## Check the fix yourself
 
-Set a breakpoint in `InventoryService.reserve`, start ShopFlow in debug mode and send Ravi's order **from a terminal**,
-not from the browser. While the application is paused, the browser's checkout gives up after a few seconds and sends
-the order again, so a paused browser checkout is not a clean test.
+Use a breakpoint that **logs instead of pausing**. While the application is paused, the shop's page gives up after a
+few seconds and sends the order again, so a normal breakpoint and a browser checkout don't mix. A breakpoint with
+Suspend turned off never pauses: it only writes a line to the Debug console each time it is hit.
 
-Windows Command Prompt, one line:
+1. Start ShopFlow in debug mode.
+2. In `InventoryService.reserve`, click the gutter at the stock check to set a breakpoint.
+3. Right-click the breakpoint, untick **Suspend**, click **More** (Ctrl+Shift+F8), tick **Evaluate and log** and enter,
+   with the full class name:
 
-```
-curl -s -X POST http://localhost:8080/api/orders -H "Content-Type: application/json" -d "{\"customerId\":\"C-1002\",\"items\":[{\"productId\":\"P-BACKPACK\",\"quantity\":1},{\"productId\":\"P-HEADPHONES\",\"quantity\":2}]}"
-```
+   ```
+   org.springframework.transaction.support.TransactionSynchronizationManager.getCurrentTransactionName()
+   ```
 
-When IntelliJ pauses, open Evaluate (Alt+F8) and evaluate, with the full class name:
+4. In the browser: Reset demo data, Ravi Kumar, one backpack and two headphones, Place order.
+5. Read the result in the browser (the checkout fails, no new order in My Orders, backpack still 25) and the reason in
+   IntelliJ's Debug console.
 
-```
-org.springframework.transaction.support.TransactionSynchronizationManager.getCurrentTransactionName()
-```
-
-Before the fix it names `InventoryService.reserve`: each reservation runs in its own transaction. After a correct fix
-it names the checkout method that starts the transaction.
+Before the fix the console line names `InventoryService.reserve`: each reservation runs in its own transaction. After a
+correct fix it names the checkout method that starts the transaction.
 
 ## Exercise: is every way in covered?
 
