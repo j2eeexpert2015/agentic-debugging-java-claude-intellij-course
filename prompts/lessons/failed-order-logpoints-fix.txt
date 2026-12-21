@@ -1,0 +1,6 @@
+Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in ShopFlow. Checkout failed
+because the headphones are out of stock, but the order still shows in his My Orders as Placed, and
+the backpack's stock went down. Can you debug this with the IntelliJ IDEA debugger and show me what
+is happening? Use logpoints where you only need to see values, so the app keeps running, and a
+breakpoint only where you need to stop and look. Then fix it, add a regression test that fails
+without the fix and passes with it, and show me that it works.
