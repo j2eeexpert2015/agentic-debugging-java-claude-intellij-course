@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Tag("flaky")
-class FestivePromotionTest {
+class NewYearSaleTest {
 
     private final PromotionService promotions = new PromotionService();
     private final PriceCalculator calculator = new PriceCalculator();
@@ -18,22 +18,22 @@ class FestivePromotionTest {
     /** Fix for the price tests scenario: promotions are shared by every class, so end the ones this test started. */
     @AfterEach
     void endPromotions() {
-        promotions.end("DIWALI20");
+        promotions.end("NEWYEAR20");
         promotions.end("WEEKEND10");
     }
 
     @Test
-    void festiveSaleTakesTwentyPercentOff() {
-        promotions.start("DIWALI20", new BigDecimal("0.20"));
+    void newYearSaleTakesTwentyPercentOff() {
+        promotions.start("NEWYEAR20", new BigDecimal("0.20"));
 
-        assertTrue(PromotionRegistry.isActive("DIWALI20"));
+        assertTrue(PromotionRegistry.isActive("NEWYEAR20"));
         assertEquals(new BigDecimal("960.00"), calculator.priceOf(new BigDecimal("1200.00")));
     }
 
     @Test
     void theBestPromotionWins() {
         promotions.start("WEEKEND10", new BigDecimal("0.10"));
-        promotions.start("DIWALI20", new BigDecimal("0.20"));
+        promotions.start("NEWYEAR20", new BigDecimal("0.20"));
 
         assertEquals(new BigDecimal("0.20"), PromotionRegistry.bestRate());
         promotions.end("WEEKEND10");

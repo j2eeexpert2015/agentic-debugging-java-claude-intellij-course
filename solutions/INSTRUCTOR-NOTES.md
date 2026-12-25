@@ -179,11 +179,11 @@ Separate repository (a copy of Spring Petclinic, port 8081). The problem is not 
 ### price-test-suite: a price test that passes alone but fails in the full run
 
 - **Symptom:** `PriceCalculatorTest` expects 1200.00 and gets 960.00, only in the full run.
-- **Root cause:** `PromotionRegistry` keeps the active promotions in a static map. `FestivePromotionTest` starts
-  DIWALI20 (20% off) and never ends it; it runs first (class-name order), so `PriceCalculatorTest` sees the promotion.
+- **Root cause:** `PromotionRegistry` keeps the active promotions in a static map. `NewYearSaleTest` starts
+  NEWYEAR20 (20% off) and never ends it; it runs first (class-name order), so `PriceCalculatorTest` sees the promotion.
 - **Debugger evidence:** in the failing test, `PromotionRegistry.bestRate()` is 0.20 and the static `ACTIVE` map
-  holds DIWALI20; a breakpoint in `PromotionRegistry.activate` shows `FestivePromotionTest` in the call stack.
-- **Fix:** `FestivePromotionTest` ends its promotions in `@AfterEach`.
+  holds NEWYEAR20; a breakpoint in `PromotionRegistry.activate` shows `NewYearSaleTest` in the call stack.
+- **Fix:** `NewYearSaleTest` ends its promotions in `@AfterEach`.
 
 ## ShopFlow Back Office (module `backoffice`, port 8082)
 
