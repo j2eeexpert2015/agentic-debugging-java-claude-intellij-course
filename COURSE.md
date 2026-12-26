@@ -17,7 +17,7 @@ first the debugging prompt, then the follow-up in the same Claude Code session.
 | 1 | Agentic Debugging in Java: Let Claude Code Control Your IntelliJ Debugger | [regional-price](lessons/regional-price.md) | West shows the East price, or the other way round |
 | 2 | Agentic Debugging in Java: Let Claude Code Fix and Verify a Spring Boot Bug | [failed-order](lessons/failed-order.md) | A checkout fails for stock, yet the order is saved and the stock goes down |
 | 3 | Visualizing AI Debugging in IntelliJ IDEA: Agent Debug Recorder | [failed-order](lessons/failed-order.md) | The same bug: the agent says "fixed"; the recording shows what it really checked |
-| 4 | Why Does My JUnit Test Pass Alone but Fail in the Suite? Let AI Investigate | [loyalty-test](lessons/loyalty-test.md) | `LoyaltyPointsCalculatorTest` passes alone but fails in the full run |
+| 4 | Why Does My JUnit Test Pass Alone but Fail in the Suite? Let AI Investigate | [price-test-suite](lessons/price-test-suite.md) | `PriceCalculatorTest` passes alone but fails in the full run: 960.00 instead of 1200.00 |
 | 5 | Conditional Breakpoints with AI: One Wrong Discount Among 1,000 Customers | [discount-batch](lessons/discount-batch.md) | One Gold customer of 1,000 gets 2% instead of 17% |
 | 6 | Exception Breakpoints with AI: Find the Errors Your Java Code Swallows | [transaction-import](lessons/transaction-import.md) | 200 transactions read, 199 imported, 0 rejected, and no error |
 | 7 | From Failing Playwright Test to Verified Bug Fix with Claude Code | [missing-order-playwright](lessons/missing-order.md) | A Playwright test fails: Asha's new order is missing from My Orders |
@@ -40,7 +40,7 @@ Scenarios that no lesson shows yet, to investigate on your own. The first six ar
 | [discount-batch-open](lessons/discount-batch.md) | The discount batch problem, without being told to use a conditional breakpoint |
 | [transaction-import-open](lessons/transaction-import.md) | The transaction import problem, without being told to use an exception breakpoint |
 | [missing-order-selenium](lessons/missing-order.md) | Asha's missing order, found by the Selenium tests instead of Playwright |
-| [price-test-suite](lessons/price-test-suite.md) | A price test passes alone but fails in the full run |
+| [loyalty-test](lessons/loyalty-test.md) | ShopFlow: a loyalty points test passes alone but fails in the full run |
 | [loyalty-points-batch](lessons/loyalty-points-batch.md) | Members from 128 on get no loyalty points |
 | [flash-sale](lessons/flash-sale.md) | One unit on sale, two buyers: both are confirmed |
 | [handling-fee-batch](lessons/handling-fee-batch.md) | Every order shows the same amount after the handling fee |

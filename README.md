@@ -21,7 +21,7 @@ Each name links to its prompts further down, under [Lessons and exercises](#less
 | 1 | [Agentic Debugging in Java: Let Claude Code Control Your IntelliJ Debugger](#lesson-1-agentic-debugging-in-java-let-claude-code-control-your-intellij-debugger) | West shows the East price, or the other way round |
 | 2 | [Agentic Debugging in Java: Let Claude Code Fix and Verify a Spring Boot Bug](#lesson-2-agentic-debugging-in-java-let-claude-code-fix-and-verify-a-spring-boot-bug) | A checkout fails for stock, yet the order is saved and the stock goes down |
 | 3 | [Visualizing AI Debugging in IntelliJ IDEA: Agent Debug Recorder](#lesson-3-visualizing-ai-debugging-in-intellij-idea-agent-debug-recorder) | The same bug: the agent says "fixed"; the recording shows what it really checked |
-| 4 | [Why Does My JUnit Test Pass Alone but Fail in the Suite? Let AI Investigate](#lesson-4-why-does-my-junit-test-pass-alone-but-fail-in-the-suite-let-ai-investigate) | `LoyaltyPointsCalculatorTest` passes alone but fails in the full run |
+| 4 | [Why Does My JUnit Test Pass Alone but Fail in the Suite? Let AI Investigate](#lesson-4-why-does-my-junit-test-pass-alone-but-fail-in-the-suite-let-ai-investigate) | `PriceCalculatorTest` passes alone but fails in the full run: 960.00 instead of 1200.00 |
 | 5 | [Conditional Breakpoints with AI: One Wrong Discount Among 1,000 Customers](#lesson-5-conditional-breakpoints-with-ai-one-wrong-discount-among-1000-customers) | One Gold customer of 1,000 gets 2% instead of 17% |
 | 6 | [Exception Breakpoints with AI: Find the Errors Your Java Code Swallows](#lesson-6-exception-breakpoints-with-ai-find-the-errors-your-java-code-swallows) | 200 transactions read, 199 imported, 0 rejected, and no error |
 | 7 | [From Failing Playwright Test to Verified Bug Fix with Claude Code](#lesson-7-from-failing-playwright-test-to-verified-bug-fix-with-claude-code) | A Playwright test fails: Asha's new order is missing from My Orders |
@@ -39,7 +39,7 @@ Each name links to its prompts further down, under [Lessons and exercises](#less
 | [discount-batch-open](#discount-batch-open) | The discount batch problem, without being told to use a conditional breakpoint |
 | [transaction-import-open](#transaction-import-open) | The transaction import problem, without being told to use an exception breakpoint |
 | [missing-order-selenium](#missing-order-selenium) | Asha's missing order, found by the Selenium tests instead of Playwright |
-| [price-test-suite](#price-test-suite) | A price test passes alone but fails in the full run |
+| [loyalty-test](#loyalty-test) | ShopFlow: a loyalty points test passes alone but fails in the full run |
 | [loyalty-points-batch](#loyalty-points-batch) | Members from 128 on get no loyalty points |
 | [flash-sale](#flash-sale) | One unit on sale, two buyers: both are confirmed |
 | [handling-fee-batch](#handling-fee-batch) | Every order shows the same amount after the handling fee |
@@ -181,29 +181,29 @@ me that it works.
 
 #### Lesson 4: Why Does My JUnit Test Pass Alone but Fail in the Suite? Let AI Investigate
 
-Scenario: [loyalty-test](lessons/loyalty-test.md). What you see: `LoyaltyPointsCalculatorTest` passes alone but fails in the full run
+Scenario: [price-test-suite](lessons/price-test-suite.md). What you see: `PriceCalculatorTest` passes alone but fails in the full run: 960.00 instead of 1200.00
 
-**Debug** (`prompts/lessons/loyalty-test-debug.txt`):
+**Debug** (`prompts/lessons/price-test-suite-debug.txt`):
 
 ```text
-In ShopFlow, LoyaltyPointsCalculatorTest passes when I run it on its own,
-but when I run all the ShopFlow tests together,
-earnsOnePointPerFullHundredRupees fails: expected 72 but was 144. Nothing in
-the test changed. Can you debug this with the IntelliJ IDEA debugger and
-show me why the same test gives a different result in the full run? Don't
-change any code.
+In the debugging-lab module, PriceCalculatorTest passes when I run it on its
+own, but when I run all the tests in debugging-lab/src/test/java together in
+IntelliJ IDEA, customersPayTheListPrice fails: expected 1200.00 but was
+960.00. Nothing in the test changed. Can you debug this with the IntelliJ
+IDEA debugger and show me why the same test gives a different result in the
+full run? Don't change any code.
 ```
 
-**Fix and verify** (`prompts/lessons/loyalty-test-fix.txt`):
+**Fix and verify** (`prompts/lessons/price-test-suite-fix.txt`):
 
 ```text
-In ShopFlow, LoyaltyPointsCalculatorTest passes when I run it on its own,
-but when I run all the ShopFlow tests together,
-earnsOnePointPerFullHundredRupees fails: expected 72 but was 144. Nothing in
-the test changed. Can you debug this with the IntelliJ IDEA debugger and
-show me why the same test gives a different result in the full run? Then fix
-it so the full run passes without weakening any test, and show me that it
-works.
+In the debugging-lab module, PriceCalculatorTest passes when I run it on its
+own, but when I run all the tests in debugging-lab/src/test/java together in
+IntelliJ IDEA, customersPayTheListPrice fails: expected 1200.00 but was
+960.00. Nothing in the test changed. Can you debug this with the IntelliJ
+IDEA debugger and show me why the same test gives a different result in the
+full run? Then fix it without weakening any test, and show me that the same
+full run passes.
 ```
 
 #### Lesson 5: Conditional Breakpoints with AI: One Wrong Discount Among 1,000 Customers
@@ -519,29 +519,31 @@ it in ShopFlow without changing the test, and show me that both tests pass
 afterwards.
 ```
 
-#### price-test-suite
+#### loyalty-test
 
-Scenario: [price-test-suite](lessons/price-test-suite.md). What you see: A price test passes alone but fails in the full run
+Scenario: [loyalty-test](lessons/loyalty-test.md). What you see: ShopFlow: a loyalty points test passes alone but fails in the full run
 
-**Debug** (`prompts/exercises/price-test-suite-debug.txt`):
+**Debug** (`prompts/exercises/loyalty-test-debug.txt`):
 
 ```text
-In the debugging-lab module, PriceCalculatorTest passes when I run it on its
-own, but when I run all the Debugging Lab tests, customersPayTheListPrice
-fails: expected 1200.00 but was 960.00. Nothing in the test changed. Can you
-debug this with the IntelliJ IDEA debugger and show me why the same test
-gives a different result in the full run? Don't change any code.
+In ShopFlow, LoyaltyPointsCalculatorTest passes when I run it on its own,
+but when I run all the ShopFlow tests together,
+earnsOnePointPerFullHundredRupees fails: expected 72 but was 144. Nothing in
+the test changed. Can you debug this with the IntelliJ IDEA debugger and
+show me why the same test gives a different result in the full run? Don't
+change any code.
 ```
 
-**Fix and verify** (`prompts/exercises/price-test-suite-fix.txt`):
+**Fix and verify** (`prompts/exercises/loyalty-test-fix.txt`):
 
 ```text
-In the debugging-lab module, PriceCalculatorTest passes when I run it on its
-own, but when I run all the Debugging Lab tests, customersPayTheListPrice
-fails: expected 1200.00 but was 960.00. Nothing in the test changed. Can you
-debug this with the IntelliJ IDEA debugger and show me why the same test
-gives a different result in the full run? Then fix it so the full run passes
-without weakening any test, and show me that it works.
+In ShopFlow, LoyaltyPointsCalculatorTest passes when I run it on its own,
+but when I run all the ShopFlow tests together,
+earnsOnePointPerFullHundredRupees fails: expected 72 but was 144. Nothing in
+the test changed. Can you debug this with the IntelliJ IDEA debugger and
+show me why the same test gives a different result in the full run? Then fix
+it so the full run passes without weakening any test, and show me that it
+works.
 ```
 
 #### loyalty-points-batch
