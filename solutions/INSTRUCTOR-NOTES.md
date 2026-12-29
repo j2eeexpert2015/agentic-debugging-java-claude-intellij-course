@@ -117,7 +117,9 @@ The headings are the scenario names, as in `prompts/` and `lessons/`. [COURSE.md
 - **Symptom:** a large checkout that the browser retries creates the same order twice.
 - **Root cause:** `OrderService` checks the Idempotency-Key at the start but only stores it after the 3-second risk
   review and the save. A retry that arrives in that window does not find the key.
-- **Debugger evidence:** breakpoint on `checkoutRequests.orderFor(...)`: both requests pass it with an empty result.
+- **Debugger evidence:** logpoints on the lookup (`OrderService`, line 59) and on the storing (line 84): both requests
+  look up the key with an empty result before the first one stores it. Breakpoints with **Suspend: All** can hide the
+  problem: while the first request stands on line 84, the retry cannot run, and afterwards it finds the first order.
 - **Fix:** `CheckoutRequestRegistry.claim()` claims the key atomically (`putIfAbsent`) before any work; a retry
   waits for the first checkout and returns its order.
 

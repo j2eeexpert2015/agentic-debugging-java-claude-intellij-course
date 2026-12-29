@@ -18,7 +18,7 @@ first the debugging prompt, then the follow-up in the same Claude Code session.
 | 2 | Agentic Debugging in Java: Let Claude Code Fix and Verify a Spring Boot Bug | [failed-order](lessons/failed-order.md) | A checkout fails for stock, yet the order is saved and the stock goes down |
 | 3 | Visualizing AI Debugging in IntelliJ IDEA: Agent Debug Recorder | [failed-order](lessons/failed-order.md) | The same bug: the agent says "fixed"; the recording shows what it really checked |
 | 4 | Why Does My JUnit Test Pass Alone but Fail in the Suite? Let AI Investigate | [price-test-suite](lessons/price-test-suite.md) | `PriceCalculatorTest` passes alone but fails in the full run: 960.00 instead of 1200.00 |
-| 5 | Conditional Breakpoints with AI: One Wrong Discount Among 1,000 Customers | [discount-batch](lessons/discount-batch.md) | One Gold customer of 1,000 gets 2% instead of 17% |
+| 5 | One Checkout, Two Orders: Debugging a Java Race Condition with Claude Code & IntelliJ IDEA | [duplicate-orders](lessons/duplicate-orders.md) | One click on Place order, and a large order is in My Orders twice |
 | 6 | Exception Breakpoints with AI: Find the Errors Your Java Code Swallows | [transaction-import](lessons/transaction-import.md) | 200 transactions read, 199 imported, 0 rejected, and no error |
 | 7 | From Failing Playwright Test to Verified Bug Fix with Claude Code | [missing-order-playwright](lessons/missing-order.md) | A Playwright test fails: Asha's new order is missing from My Orders |
 
@@ -31,7 +31,7 @@ Scenarios that no lesson shows yet, to investigate on your own. The first six ar
 
 | Scenario | What you see |
 |---|---|
-| [duplicate-orders](lessons/duplicate-orders.md) | A retried checkout creates the same order twice |
+| [discount-batch](lessons/discount-batch.md) | One Gold customer of 1,000 gets 2% instead of 17% |
 | [petclinic-visit-date](lessons/petclinic-visit-date.md) | Spring Petclinic (its own repository): a visit booked for tomorrow is listed for today |
 | [regional-price-selenium](lessons/regional-price-selenium.md) | A Selenium test: West shows the East price |
 | [confirmation-email](lessons/confirmation-email.md) | An "order confirmed" email for an order that was never placed |

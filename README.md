@@ -22,7 +22,7 @@ Each name links to its prompts further down, under [Lessons and exercises](#less
 | 2 | [Agentic Debugging in Java: Let Claude Code Fix and Verify a Spring Boot Bug](#lesson-2-agentic-debugging-in-java-let-claude-code-fix-and-verify-a-spring-boot-bug) | A checkout fails for stock, yet the order is saved and the stock goes down |
 | 3 | [Visualizing AI Debugging in IntelliJ IDEA: Agent Debug Recorder](#lesson-3-visualizing-ai-debugging-in-intellij-idea-agent-debug-recorder) | The same bug: the agent says "fixed"; the recording shows what it really checked |
 | 4 | [Why Does My JUnit Test Pass Alone but Fail in the Suite? Let AI Investigate](#lesson-4-why-does-my-junit-test-pass-alone-but-fail-in-the-suite-let-ai-investigate) | `PriceCalculatorTest` passes alone but fails in the full run: 960.00 instead of 1200.00 |
-| 5 | [Conditional Breakpoints with AI: One Wrong Discount Among 1,000 Customers](#lesson-5-conditional-breakpoints-with-ai-one-wrong-discount-among-1000-customers) | One Gold customer of 1,000 gets 2% instead of 17% |
+| 5 | [One Checkout, Two Orders: Debugging a Java Race Condition with Claude Code & IntelliJ IDEA](#lesson-5-one-checkout-two-orders-debugging-a-java-race-condition-with-claude-code--intellij-idea) | One click on Place order, and a large order is in My Orders twice |
 | 6 | [Exception Breakpoints with AI: Find the Errors Your Java Code Swallows](#lesson-6-exception-breakpoints-with-ai-find-the-errors-your-java-code-swallows) | 200 transactions read, 199 imported, 0 rejected, and no error |
 | 7 | [From Failing Playwright Test to Verified Bug Fix with Claude Code](#lesson-7-from-failing-playwright-test-to-verified-bug-fix-with-claude-code) | A Playwright test fails: Asha's new order is missing from My Orders |
 
@@ -30,7 +30,7 @@ Each name links to its prompts further down, under [Lessons and exercises](#less
 
 | Exercise | What you see |
 |---|---|
-| [duplicate-orders](#duplicate-orders) | A retried checkout creates the same order twice |
+| [discount-batch](#discount-batch) | One Gold customer of 1,000 gets 2% instead of 17% |
 | [petclinic-visit-date](#petclinic-visit-date) | Spring Petclinic (its own repository): a visit booked for tomorrow is listed for today |
 | [regional-price-selenium](#regional-price-selenium) | A Selenium test: West shows the East price |
 | [confirmation-email](#confirmation-email) | An "order confirmed" email for an order that was never placed |
@@ -206,31 +206,32 @@ full run? Then fix it without weakening any test, and show me that the same
 full run passes.
 ```
 
-#### Lesson 5: Conditional Breakpoints with AI: One Wrong Discount Among 1,000 Customers
+#### Lesson 5: One Checkout, Two Orders: Debugging a Java Race Condition with Claude Code & IntelliJ IDEA
 
-Scenario: [discount-batch](lessons/discount-batch.md). What you see: One Gold customer of 1,000 gets 2% instead of 17%
+Scenario: [duplicate-orders](lessons/duplicate-orders.md). What you see: One click on Place order, and a large order is in My Orders twice
 
-**Debug** (`prompts/lessons/discount-batch-debug.txt`):
+**Debug** (`prompts/lessons/duplicate-orders-debug.txt`):
 
 ```text
-Our year-end discount batch gives customer CUST-0427 a 2% discount. She is a
-Gold customer with 7 years, so she should get 17% (Gold is 15%, plus 2%
-after 5 years), and CUST-0900, also Gold, does get 17%. The batch processes
-1,000 customers. Can you debug it with the IntelliJ IDEA debugger and show
-me why CUST-0427 gets the wrong discount? Use a conditional breakpoint, so
-the debugger only stops for that customer. Don't change any code or data.
+In ShopFlow, large checkouts sometimes create the same order twice. Ravi
+Kumar ordered 4 Smart Watches; the shop said it was taking longer than usual
+and retried, and now the order is in his My Orders twice and the watch stock
+went down by 8 instead of 4. Our checkout sends an Idempotency-Key header
+and the retry uses the same key, so the second attempt should get back the
+first order. Can you debug this with the IntelliJ IDEA debugger and show me
+why the retry creates another order? Don't change any code.
 ```
 
-**Fix and verify** (`prompts/lessons/discount-batch-fix.txt`):
+**Fix and verify** (`prompts/lessons/duplicate-orders-fix.txt`):
 
 ```text
-Our year-end discount batch gives customer CUST-0427 a 2% discount. She is a
-Gold customer with 7 years, so she should get 17% (Gold is 15%, plus 2%
-after 5 years), and CUST-0900, also Gold, does get 17%. The batch processes
-1,000 customers. Can you debug it with the IntelliJ IDEA debugger and show
-me why CUST-0427 gets the wrong discount? Use a conditional breakpoint, so
-the debugger only stops for that customer. Then fix it in the code, not in
-the data file, and show me that it works.
+In ShopFlow, large checkouts sometimes create the same order twice. Ravi
+Kumar ordered 4 Smart Watches; the shop said it was taking longer than usual
+and retried, and now the order is in his My Orders twice and the watch stock
+went down by 8 instead of 4. Our checkout sends an Idempotency-Key header
+and the retry uses the same key, so the second attempt should get back the
+first order. Can you debug this with the IntelliJ IDEA debugger and show me
+why the retry creates another order? Then fix it and show me that it works.
 ```
 
 #### Lesson 6: Exception Breakpoints with AI: Find the Errors Your Java Code Swallows
@@ -288,32 +289,31 @@ tests pass afterwards.
 
 ### Exercises
 
-#### duplicate-orders
+#### discount-batch
 
-Scenario: [duplicate-orders](lessons/duplicate-orders.md). What you see: A retried checkout creates the same order twice
+Scenario: [discount-batch](lessons/discount-batch.md). What you see: One Gold customer of 1,000 gets 2% instead of 17%
 
-**Debug** (`prompts/exercises/duplicate-orders-debug.txt`):
+**Debug** (`prompts/exercises/discount-batch-debug.txt`):
 
 ```text
-In ShopFlow, large checkouts sometimes create the same order twice. Ravi
-Kumar ordered 4 Smart Watches; the shop said it was taking longer than usual
-and retried, and now the order is in his My Orders twice and the watch stock
-went down by 8 instead of 4. Our checkout sends an Idempotency-Key header
-and the retry uses the same key, so the second attempt should get back the
-first order. Can you debug this with the IntelliJ IDEA debugger and show me
-why the retry creates another order? Don't change any code.
+Our year-end discount batch gives customer CUST-0427 a 2% discount. She is a
+Gold customer with 7 years, so she should get 17% (Gold is 15%, plus 2%
+after 5 years), and CUST-0900, also Gold, does get 17%. The batch processes
+1,000 customers. Can you debug it with the IntelliJ IDEA debugger and show
+me why CUST-0427 gets the wrong discount? Use a conditional breakpoint, so
+the debugger only stops for that customer. Don't change any code or data.
 ```
 
-**Fix and verify** (`prompts/exercises/duplicate-orders-fix.txt`):
+**Fix and verify** (`prompts/exercises/discount-batch-fix.txt`):
 
 ```text
-In ShopFlow, large checkouts sometimes create the same order twice. Ravi
-Kumar ordered 4 Smart Watches; the shop said it was taking longer than usual
-and retried, and now the order is in his My Orders twice and the watch stock
-went down by 8 instead of 4. Our checkout sends an Idempotency-Key header
-and the retry uses the same key, so the second attempt should get back the
-first order. Can you debug this with the IntelliJ IDEA debugger and show me
-why the retry creates another order? Then fix it and show me that it works.
+Our year-end discount batch gives customer CUST-0427 a 2% discount. She is a
+Gold customer with 7 years, so she should get 17% (Gold is 15%, plus 2%
+after 5 years), and CUST-0900, also Gold, does get 17%. The batch processes
+1,000 customers. Can you debug it with the IntelliJ IDEA debugger and show
+me why CUST-0427 gets the wrong discount? Use a conditional breakpoint, so
+the debugger only stops for that customer. Then fix it in the code, not in
+the data file, and show me that it works.
 ```
 
 #### petclinic-visit-date
