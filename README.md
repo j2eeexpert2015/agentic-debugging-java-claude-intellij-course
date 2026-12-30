@@ -166,17 +166,42 @@ happening? Then fix it and show me that it works.
 
 Scenario: [failed-order](lessons/failed-order.md). What you see: The same bug: the agent says "fixed"; the recording shows what it really checked
 
-**Prompt** (`prompts/lessons/failed-order-logpoints-fix.txt`):
+**Step 1: investigate** (`prompts/lessons/failed-order-debug.txt`):
 
 ```text
 Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in
 ShopFlow. Checkout failed because the headphones are out of stock, but the
 order still shows in his My Orders as Placed, and the backpack's stock went
 down. Can you debug this with the IntelliJ IDEA debugger and show me what is
-happening? Use logpoints where you only need to see values, so the app keeps
-running, and a breakpoint only where you need to stop and look. Then fix it,
-add a regression test that fails without the fix and passes with it, and show
-me that it works.
+happening? Don't change any code.
+
+When you're done, give me a short summary in two parts:
+- Debugging: what you did, step by step, as bullet points (where you paused
+and what you saw).
+- Root cause: one or two sentences, with the line where it goes wrong.
+```
+
+**Step 2: fix and verify, in the same session** (`prompts/lessons/followup/failed-order.txt`):
+
+```text
+Now fix the root cause you found. Then show me that it works: add a test
+that fails without your fix and passes with it, and replay Ravi's checkout
+against the running app. Fix only this root cause. If you notice other
+problems, list them instead of changing them.
+
+When you're done, give me a short summary in two parts:
+- Fix: what you changed and why, in two or three sentences.
+- Verification: what you ran to check the fix, and what the result was.
+```
+
+**Or in one prompt: fix and verify** (`prompts/lessons/failed-order-fix.txt`):
+
+```text
+Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in
+ShopFlow. Checkout failed because the headphones are out of stock, but the
+order still shows in his My Orders as Placed, and the backpack's stock went
+down. Can you debug this with the IntelliJ IDEA debugger and show me what is
+happening? Then fix it and show me that it works.
 ```
 
 #### Lesson 4: Why Does My JUnit Test Pass Alone but Fail in the Suite? Let AI Investigate
