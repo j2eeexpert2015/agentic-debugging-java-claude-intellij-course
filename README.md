@@ -18,18 +18,18 @@ Each name links to its prompts further down, under [Lessons and exercises](#less
 
 | # | Lesson | What you see |
 |---|---|---|
-| 1 | [Agentic Debugging in Java: Let Claude Code Control Your IntelliJ Debugger](#lesson-1-agentic-debugging-in-java-let-claude-code-control-your-intellij-debugger) | West shows the East price, or the other way round |
-| 2 | [Agentic Debugging in Java: Let Claude Code Fix and Verify a Spring Boot Bug](#lesson-2-agentic-debugging-in-java-let-claude-code-fix-and-verify-a-spring-boot-bug) | A checkout fails for stock, yet the order is saved and the stock goes down |
-| 3 | [Visualizing AI Debugging in IntelliJ IDEA: Agent Debug Recorder](#lesson-3-visualizing-ai-debugging-in-intellij-idea-agent-debug-recorder) | The same bug: the agent says "fixed"; the recording shows what it really checked |
-| 4 | [Why Does My JUnit Test Pass Alone but Fail in the Suite? Let AI Investigate](#lesson-4-why-does-my-junit-test-pass-alone-but-fail-in-the-suite-let-ai-investigate) | `PriceCalculatorTest` passes alone but fails in the full run: 960.00 instead of 1200.00 |
-| 5 | [One Checkout, Two Orders: Debugging a Java Race Condition with Claude Code & IntelliJ IDEA](#lesson-5-one-checkout-two-orders-debugging-a-java-race-condition-with-claude-code--intellij-idea) | One click on Place order, and a large order is in My Orders twice |
-| 6 | [Exception Breakpoints with AI: Find the Errors Your Java Code Swallows](#lesson-6-exception-breakpoints-with-ai-find-the-errors-your-java-code-swallows) | 200 transactions read, 199 imported, 0 rejected, and no error |
-| 7 | [From Failing Playwright Test to Verified Bug Fix with Claude Code](#lesson-7-from-failing-playwright-test-to-verified-bug-fix-with-claude-code) | A Playwright test fails: Asha's new order is missing from My Orders |
+| 1 | [Intro to Agentic Debugging: Let Claude Code Control Your IntelliJ Debugger](#lesson-1-intro-to-agentic-debugging-let-claude-code-control-your-intellij-debugger) | West shows the East price, or the other way round |
+| 2 | [Agentic Debugging in Action: Find, Fix and Verify a Spring Boot Bug](#lesson-2-agentic-debugging-in-action-find-fix-and-verify-a-spring-boot-bug) | A checkout fails for stock, yet the order is saved and the stock goes down |
+| 3 | [Visualize and Review Claude Code's Debugging in IntelliJ IDEA](#lesson-3-visualize-and-review-claude-codes-debugging-in-intellij-idea) | The same bug: the agent says "fixed"; the recording shows what it really checked |
+| 4 | [Why a JUnit Test Passes Alone but Fails in the Suite](#lesson-4-why-a-junit-test-passes-alone-but-fails-in-the-suite) | `PriceCalculatorTest` passes alone but fails in the full run: 960.00 instead of 1200.00 |
+| 5 | [Debugging a Race Condition: Duplicate Orders After a Retry](#lesson-5-debugging-a-race-condition-duplicate-orders-after-a-retry) | One click on Place order, and a large order is in My Orders twice |
 
 ### Exercises
 
 | Exercise | What you see |
 |---|---|
+| [transaction-import](#transaction-import) | 200 transactions read, 199 imported, 0 rejected, and no error |
+| [missing-order-playwright](#missing-order-playwright) | A Playwright test fails: Asha's new order is missing from My Orders |
 | [discount-batch](#discount-batch) | One Gold customer of 1,000 gets 2% instead of 17% |
 | [petclinic-visit-date](#petclinic-visit-date) | Spring Petclinic (its own repository): a visit booked for tomorrow is listed for today |
 | [regional-price-selenium](#regional-price-selenium) | A Selenium test: West shows the East price |
@@ -94,7 +94,7 @@ follow-up, **Step 1** and **Step 2** go into the same Claude Code session, one a
 
 ### Lessons
 
-#### Lesson 1: Agentic Debugging in Java: Let Claude Code Control Your IntelliJ Debugger
+#### Lesson 1: Intro to Agentic Debugging: Let Claude Code Control Your IntelliJ Debugger
 
 Scenario: [regional-price](lessons/regional-price.md). What you see: West shows the East price, or the other way round
 
@@ -120,7 +120,7 @@ debug this with the IntelliJ IDEA debugger and show me why one region shows
 another region's prices? Then fix it and show me that it works.
 ```
 
-#### Lesson 2: Agentic Debugging in Java: Let Claude Code Fix and Verify a Spring Boot Bug
+#### Lesson 2: Agentic Debugging in Action: Find, Fix and Verify a Spring Boot Bug
 
 Scenario: [failed-order](lessons/failed-order.md). What you see: A checkout fails for stock, yet the order is saved and the stock goes down
 
@@ -162,49 +162,24 @@ down. Can you debug this with the IntelliJ IDEA debugger and show me what is
 happening? Then fix it and show me that it works.
 ```
 
-#### Lesson 3: Visualizing AI Debugging in IntelliJ IDEA: Agent Debug Recorder
+#### Lesson 3: Visualize and Review Claude Code's Debugging in IntelliJ IDEA
 
-Scenario: [failed-order](lessons/failed-order.md). What you see: The same bug: the agent says "fixed"; the recording shows what it really checked
+Scenario: [failed-order-logpoints](lessons/failed-order.md). What you see: The same bug: the agent says "fixed"; the recording shows what it really checked
 
-**Step 1: investigate** (`prompts/lessons/failed-order-debug.txt`):
-
-```text
-Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in
-ShopFlow. Checkout failed because the headphones are out of stock, but the
-order still shows in his My Orders as Placed, and the backpack's stock went
-down. Can you debug this with the IntelliJ IDEA debugger and show me what is
-happening? Don't change any code.
-
-When you're done, give me a short summary in two parts:
-- Debugging: what you did, step by step, as bullet points (where you paused
-and what you saw).
-- Root cause: one or two sentences, with the line where it goes wrong.
-```
-
-**Step 2: fix and verify, in the same session** (`prompts/lessons/followup/failed-order.txt`):
-
-```text
-Now fix the root cause you found. Then show me that it works: add a test
-that fails without your fix and passes with it, and replay Ravi's checkout
-against the running app. Fix only this root cause. If you notice other
-problems, list them instead of changing them.
-
-When you're done, give me a short summary in two parts:
-- Fix: what you changed and why, in two or three sentences.
-- Verification: what you ran to check the fix, and what the result was.
-```
-
-**Or in one prompt: fix and verify** (`prompts/lessons/failed-order-fix.txt`):
+**Fix and verify** (`prompts/lessons/failed-order-logpoints-fix.txt`):
 
 ```text
 Ravi Kumar tried to buy a Laptop Backpack and two Wireless Headphones in
 ShopFlow. Checkout failed because the headphones are out of stock, but the
 order still shows in his My Orders as Placed, and the backpack's stock went
 down. Can you debug this with the IntelliJ IDEA debugger and show me what is
-happening? Then fix it and show me that it works.
+happening? Use logpoints where you only need to see values, so the app keeps
+running, and a breakpoint only where you need to stop and look. Then fix it,
+add a regression test that fails without the fix and passes with it, and
+show me that it works.
 ```
 
-#### Lesson 4: Why Does My JUnit Test Pass Alone but Fail in the Suite? Let AI Investigate
+#### Lesson 4: Why a JUnit Test Passes Alone but Fails in the Suite
 
 Scenario: [price-test-suite](lessons/price-test-suite.md). What you see: `PriceCalculatorTest` passes alone but fails in the full run: 960.00 instead of 1200.00
 
@@ -231,7 +206,7 @@ full run? Then fix it without weakening any test, and show me that the same
 full run passes.
 ```
 
-#### Lesson 5: One Checkout, Two Orders: Debugging a Java Race Condition with Claude Code & IntelliJ IDEA
+#### Lesson 5: Debugging a Race Condition: Duplicate Orders After a Retry
 
 Scenario: [duplicate-orders](lessons/duplicate-orders.md). What you see: One click on Place order, and a large order is in My Orders twice
 
@@ -259,7 +234,9 @@ first order. Can you debug this with the IntelliJ IDEA debugger and show me
 why the retry creates another order? Then fix it and show me that it works.
 ```
 
-#### Lesson 6: Exception Breakpoints with AI: Find the Errors Your Java Code Swallows
+### Exercises
+
+#### transaction-import
 
 Scenario: [transaction-import](lessons/transaction-import.md). What you see: 200 transactions read, 199 imported, 0 rejected, and no error
 
@@ -285,7 +262,7 @@ lost. Use an exception breakpoint to find it. Then fix it in the code, not
 in the data file, and show me that it works.
 ```
 
-#### Lesson 7: From Failing Playwright Test to Verified Bug Fix with Claude Code
+#### missing-order-playwright
 
 Scenario: [missing-order-playwright](lessons/missing-order.md). What you see: A Playwright test fails: Asha's new order is missing from My Orders
 
@@ -311,8 +288,6 @@ IntelliJ IDEA debugger and show me why it fails for Asha but not for Ravi?
 Then fix it in ShopFlow without changing the test, and show me that both
 tests pass afterwards.
 ```
-
-### Exercises
 
 #### discount-batch
 
